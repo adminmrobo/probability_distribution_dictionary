@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dictionary.html", "en": "dictionary.en.html", "zh": "dictionary.zh.html", "ja": "dictionary.ja.html", "uz": "dictionary.uz.html", "ru": "dictionary.ru.html", "vi": "dictionary.vi.html"}, "cur": "ja", "auto": true, "key": "probability_distribution_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://adminmrobo.github.io/probability_distribution_dictionary/thumbs/part1.webp">
+<title>確率分布辞書</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 지도 먼저, 사전은 아래: 3D 관계 지도 → 선택 분포 카드 → 관계표 → 파이썬 → 프롬프트 → 내 콘텐츠 */
+:root{
+  --paper:#ffffff; --surface:#ffffff; --ink:#18212c; --muted:#5a6575; --line:#d8dde5;
+  --accent:#1f7a80;
+  --transform:#b8402c; --limit:#2c8a55; --closure:#a23a86;
+  --f-count:#d4693a; --f-normal:#1f7a80; --f-wait:#b98613; --f-unit:#7357b8; --f-test:#2d63b8; --f-tail:#6b7280;
+  --code-bg:#eef2f5;
+  --display:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --paper:#10151c; --surface:#171f29; --ink:#e5e9ef; --muted:#9ba6b4; --line:#2a3441;
+  --accent:#4fb3b9; --transform:#ef7a63; --limit:#5cc48a; --closure:#e58cc9;
+  --f-count:#f0915f; --f-normal:#4fb3b9; --f-wait:#e2b445; --f-unit:#a58ef0; --f-test:#6e9cf0; --f-tail:#a3abb8;
+  --code-bg:#1d2733; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+.byline{color:var(--muted);font-size:14px}
+.lead{max-width:68ch;margin:10px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.sumcard b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sumcard .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+section{padding:26px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* 3D stage */
+.stagebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+button.chip,.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.chip:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.swatch-line{width:22px;height:0;border-top:2.5px solid var(--transform);display:inline-block}
+.swatch-line.dash{border-top:2.5px dashed var(--limit)}
+.swatch-ring{width:12px;height:12px;border:2.5px solid var(--closure);border-radius:50%;display:inline-block}
+.lbl .cl{color:var(--closure);font-weight:700;margin-left:3px}
+.adv{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:5px;white-space:nowrap}
+#t-A[aria-pressed="true"]{outline:2px solid var(--accent)}
+#stage{position:relative;height:min(68vh,620px);min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.dragging{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font:600 12.5px/1.2 var(--body);color:var(--ink);background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:6px;padding:3px 7px;cursor:pointer;will-change:transform}
+.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+.lbl.sel{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lbl.sel small{color:var(--surface);opacity:.75}
+.lbl.dim{opacity:.3}
+.worldlbl{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.worldlbl b{font:700 15px/1.25 var(--display);color:var(--ink)}
+.worldlbl span{font:12px/1.3 var(--body);color:var(--muted)}
+.elbl{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;pointer-events:none;white-space:nowrap;display:none}
+.elbl.T{color:var(--transform)} .elbl.L{color:var(--limit)}
+.ebtn{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;cursor:pointer;white-space:nowrap;display:none}
+.ebtn.T{color:var(--transform)} .ebtn.L{color:var(--limit)}
+.ebtn.dot{width:16px;height:16px;padding:0;border-radius:50%;font-size:0;background:currentColor;border:2px solid var(--surface);opacity:.85}
+.ebtn.dot:hover{opacity:1;transform-origin:center}
+.ebtn.on{background:currentColor}
+.ebtn.on.T,.ebtn.on.L{color:var(--surface)}
+.ebtn.on.T{background:var(--transform);border-color:var(--transform)} .ebtn.on.L{background:var(--limit);border-color:var(--limit)}
+.edgebox{border-top:1px solid var(--line);padding:14px 14px 12px;background:var(--paper)}
+.ebhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ebhead b{font-size:17px}
+.ebhead .sp{flex:1}
+.edgebox .kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.edgebox .kind.T{color:var(--transform);border:1px solid var(--transform)}
+.edgebox .kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.edgebox .kind.B{color:var(--accent);border:1px solid var(--accent)}
+.ebflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ebflow figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px}
+.ebflow canvas{display:block;width:100%;height:90px}
+.ebflow figcaption{font-size:13px;font-weight:700;text-align:center}
+.ebflow figcaption small{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.ebarrow{display:flex;flex-direction:column;align-items:center;max-width:180px;text-align:center;font-size:12.5px;font-weight:600}
+.ebarrow i{font-style:normal;font-size:28px;line-height:1}
+.ebarrow.T{color:var(--transform)} .ebarrow.L{color:var(--limit)}
+.ebdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 8px;font-size:14.5px}
+.ebdl dt{color:var(--muted);font-weight:700}
+.ebdl dd{margin:0}
+.ebdl dd.mono{font-family:var(--mono);font-size:13.5px}
+.ebnote{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ebbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:520px){.ebflow{grid-template-columns:1fr}.ebarrow{flex-direction:row;gap:8px;max-width:none}.ebarrow i{transform:rotate(90deg)}.ebdl{grid-template-columns:1fr}.ebdl dt{margin-top:4px}}
+.tbadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:1px}
+.ix[aria-current="true"] .tbadge{color:var(--surface);border-color:var(--surface)}
+a.tablego{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;margin:0 0 14px}
+a.tablego b{color:var(--accent);display:block}
+a.tablego span{font-size:13.5px;color:var(--muted)}
+a.tablechip{text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:600}
+.infobar{flex-wrap:wrap}
+.layerlbl{position:absolute;left:0;top:0;font:600 11px/1.2 var(--body);color:var(--muted);pointer-events:none;letter-spacing:.03em;white-space:nowrap}
+.infobar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;min-height:52px}
+.infobar .nm{font-weight:700}
+.infobar .sp{flex:1}
+.axisnote{font-size:13.5px;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
+.axisnote b{color:var(--ink)}
+
+/* dictionary index */
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#q{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:220px;flex:1;max-width:360px}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ix{text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fc);border-radius:8px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.ix:hover{border-color:var(--fc)}
+.ix .n{font-weight:700;font-size:15px}
+.ix .e{font-size:12.5px;color:var(--muted);margin-left:4px;font-weight:400}
+.ix .s{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.ix[aria-current="true"]{background:var(--ink);color:var(--surface)}
+.ix[aria-current="true"] .s,.ix[aria-current="true"] .e{color:var(--surface);opacity:.8}
+
+/* detail */
+#detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px;scroll-margin-top:12px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.dhead h2{margin:0}
+.dhead .sym{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.fam{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff;background:var(--fc)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.story{font-size:16.5px;max-width:65ch;margin:0 0 12px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14.5px}
+dl.facts dt{color:var(--muted);font-weight:600}
+dl.facts dd{margin:0;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rel{font:inherit;font-size:13px;border-radius:7px;padding:4px 9px;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left}
+.rel .k{font-weight:700}
+.rel.T{border-left:3px solid var(--transform)} .rel.L{border-left:3px dashed var(--limit)} .rel.C{border-left:3px double var(--closure);cursor:default}
+.rel .c{color:var(--muted);margin-left:4px}
+ul.uses{margin:0 0 14px;padding-left:20px}
+ul.uses li{margin:2px 0}
+.subh{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:16px 0 6px}
+.subh:first-child{margin-top:0}
+#ribbonbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ribbon{position:relative;height:300px;touch-action:pan-y;cursor:grab}
+#ribbon canvas{display:block;width:100%;height:100%}
+.rcap{font-size:13px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.rcap b{color:var(--ink)}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink);tab-size:4}
+.codebox{position:relative}
+.codebox pre{padding-top:34px}
+.copy{position:absolute;top:6px;right:6px;font:600 12px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.prompt pre{white-space:pre-wrap;font-family:var(--body);font-size:14px;line-height:1.6}
+.mylinks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.mylinks a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:14px}
+.mylinks a span{display:block;font-size:12px;color:var(--muted)}
+.none{font-size:14px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+td.easy{min-width:260px;color:var(--muted);font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--paper);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.kind.T{color:var(--transform);border:1px solid var(--transform)}
+.kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.kind.C{color:var(--closure);border:1px double var(--closure)}
+td button.link{font:inherit;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+.prose{max-width:70ch}
+.prose p{margin:0 0 10px}
+.notes{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;position:relative;font-size:14.5px}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--transform);color:#fff;font:700 12px/22px var(--body);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+.step b{display:block;color:var(--accent);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.contentmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
+.cm a{font-weight:700;text-decoration:none}
+.cm .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cm .tags button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:1px 8px;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  .sumcard{font-size:13px;padding:9px 11px}
+  .sumcard .big{font-size:20px}
+  .sumcard.wide{grid-column:1/-1}
+  .wrap{padding:0 16px}
+  #detail{padding:14px}
+  #stage{min-height:400px;height:62vh}
+  .lbl{font-size:11px;padding:2px 5px}
+  .lbl small{display:none}
+  .worldlbl b{font-size:13px}
+  .worldlbl span{display:none}
+  .elbl{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="確率分布辞書">
+<meta name="dc.title" content="確率分布辞書">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="確率分布辞典と分布表研究室">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dictionary.html"><link rel="alternate" hreflang="en" href="dictionary.en.html"><link rel="alternate" hreflang="zh-CN" href="dictionary.zh.html"><link rel="alternate" hreflang="ja" href="dictionary.ja.html"><link rel="alternate" hreflang="uz" href="dictionary.uz.html"><link rel="alternate" hreflang="ru" href="dictionary.ru.html"><link rel="alternate" hreflang="vi" href="dictionary.vi.html"><link rel="alternate" hreflang="x-default" href="dictionary.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"Noto Sans JP",system-ui,sans-serif}</style><style data-i18n-cjk>*{word-break:normal!important;line-break:strict}h1,h2,h3{word-break:auto-phrase!important}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">統計解説 · 確率分布21種の関係マップ · <a href="index.html">目次</a> · <a href="tables.html">分布表の読み方 研究室 →</a></div>
+  <h1>確率分布辞書</h1>
+  <div class="byline">文・安相善（(株)M-Robo 代表）</div>
+  <p class="lead">よく使う分布は互いに無関係ではありません。ある分布の特殊な場合であったり、変数を変えて得られたり、標本が大きくなるときに近づく極限であったりします。3Dマップで分布名のラベルを押すと、つながる道が明るくなり、下の辞書カードに式・用途・Python の呼び方・生成AIのプロンプトが出てきます。</p>
+  <div class="summary" id="summary"></div>
+</header>
+
+<section id="map" aria-labelledby="h-map">
+  <h2 id="h-map">3D関係マップ</h2>
+  <div class="stagebox">
+    <div class="toolbar" role="group" aria-label="マップ表示設定">
+      <button class="chip" id="t-T" aria-pressed="true"><span class="swatch-line"></span>変換・特殊な場合</button>
+      <button class="chip" id="t-L" aria-pressed="true"><span class="swatch-line dash"></span>極限近似</button>
+      <button class="chip" id="t-C" aria-pressed="true"><span class="swatch-ring"></span>閉じている (↻)</button>
+      <button class="chip" id="t-A" aria-pressed="false" title="成立条件がややこしい、または式を知らないと意味が見えない関係">高度な関係を表示</button>
+      <span class="sp"></span>
+      <button class="chip" id="v-front">斜めから</button>
+      <button class="chip" id="v-side">真上から</button>
+      <button class="chip" id="v-spin" aria-pressed="true">自動回転</button>
+      <button class="chip" id="v-reset">選択解除</button>
+    </div>
+    <div id="stage" aria-label="確率分布の関係3Dグラフ。離散確率分布の世界と連続確率分布の世界に分かれており、分布名のラベルを押すと選択されます。"></div>
+    <div id="edgebox" class="edgebox" hidden aria-live="polite"></div>
+    <div class="infobar" id="infobar" aria-live="polite"></div>
+    <div class="axisnote" id="axisnote"></div>
+  </div>
+</section>
+
+<section id="dict" aria-labelledby="h-dict">
+  <h2 id="h-dict">分布辞書</h2>
+  <div class="searchrow">
+    <label for="q" class="eyebrow">検索</label>
+    <input id="q" type="search" placeholder="名前・用途で検索（例：待ち時間、検定、nbinom）" autocomplete="off">
+    <div id="famchips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div class="index" id="index"></div>
+  <article id="detail" aria-live="polite"></article>
+</section>
+
+<section id="table" aria-labelledby="h-table">
+  <h2 id="h-table">関係の要約表</h2>
+  <p class="prose">マップの矢印を一行ずつ解きほぐしました。「高度」の印がついた行は、マップで「高度な関係を表示」をオンにしたときだけ現れます。実線は正確に成立する変換や特殊な場合、点線は条件が極限に向かうときに成立する近似です。分布名を押すと辞書カードに移動します。</p>
+  <div class="tablewrap"><table id="reltable"></table></div>
+  <h3 class="subh" style="margin-top:22px">閉じている：同じ分布に戻ってくる演算</h3>
+  <p class="prose">同じ分布どうしを足す・掛ける・最小値をとっても、結果が再び同じ分布になる場合です。マップでは台座を巡る輪（↻）で示します。いずれも互いに独立な確率変数を前提とします。</p>
+  <div class="tablewrap"><table id="closetable"></table></div>
+</section>
+
+<section id="notes" aria-labelledby="h-notes">
+  <h2 id="h-notes">元の図を読むときに直すべき点</h2>
+  <p class="prose">この辞書の土台となったインフォグラフィック（matharium）は関係を一目で示していますが、いくつかの矢印の向きや条件がずれています。講義資料に移すときは、下のように直して使ってください。各項目は下のPython検証コードで直接確かめられます。</p>
+  <ol class="notes">
+    <li><b>指数 → ラプラス</b>：図の |X₁ − X₂| は再び指数分布になります（無記憶性）。ラプラスは絶対値のない差 X₁ − X₂ です。</li>
+    <li><b>コーシーの矢印の向き</b>：標準正規2つの比 Z₁/Z₂ がコーシーです。図ではコーシーから標準正規に描かれており、向きが逆です。</li>
+    <li><b>コーシーの密度式</b>：正しい式は f(x) = 1 / (πγ[1 + ((x − x₀)/γ)²]) です。</li>
+    <li><b>カイ二乗 ↔ ガンマの「ν = 2r」</b>：レート λ = ½ のときだけ成立します。χ²(ν) = Gamma(r = ν/2, λ = ½)。</li>
+    <li><b>スチューデントの t が抜けている</b>：検定で最もよく使う分布です。t = Z / √(χ²_ν/ν)、t(1) = コーシー、t² ~ F(1, ν)、ν → ∞ で Z。この辞書に補いました。</li>
+    <li><b>指数 → ワイブルの「k = γ」</b>：正確には E ~ Exp(1) のとき λ·E^(1/k) ~ Weibull(k, λ) で、k = 1 なら指数そのものです。</li>
+    <li><b>負の二項 → ポアソン</b>：n → ∞ だけでは足りません。r(1 − p) = λ を固定するには p → 1 が同時に必要です。</li>
+    <li><b>幾何と負の二項の基準</b>：図の幾何は「試行数」(1, 2, …)、負の二項は「失敗数」(0, 1, …)で数えます。r = 1 の負の二項は幾何から1を引いたものです。scipy も同じ基準です。</li>
+    <li><b>超幾何の表記</b>：図の (M, N, K) と scipy の hypergeom(M, n, N) は文字の意味が違います。下の Python の表を見てください。</li>
+  </ol>
+</section>
+
+<section id="python" aria-labelledby="h-py">
+  <h2 id="h-py">Pythonで呼び出す</h2>
+  <div class="prose">
+    <p>scipy.stats の分布はすべて同じ枠組みを使います。パラメータを渡して<b>固定された分布オブジェクト</b>を作り、そのメソッドを呼びます。離散分布は pmf、連続分布は pdf を使います。</p>
+  </div>
+  <div class="codebox"><button class="copy" data-copy="py-common">コピー</button><pre id="py-common">from scipy import stats
+import numpy as np
+
+X = stats.norm(loc=0, scale=1)   # 分布オブジェクトを作る (loc=位置, scale=尺度)
+
+X.pdf(1.0)        # 密度 (離散分布は X.pmf(k))
+X.cdf(1.96)       # 累積確率 P(X ≤ x)
+X.sf(1.96)        # 生存関数 P(X > x) = 1 − cdf、片側 p 値
+X.ppf(0.975)      # 分位点 (cdf の逆関数) → 1.959…
+X.mean(), X.var(), X.interval(0.95)
+X.rvs(size=1000, random_state=42)   # 乱数を引く
+
+# データへの当てはめ（連続分布）
+data = stats.gamma(a=2, scale=3).rvs(500, random_state=1)
+a, loc, scale = stats.gamma.fit(data, floc=0)   # loc を固定するのが通常安全</pre></div>
+
+  <h3 style="margin-top:20px">教科書の表記 → scipy のパラメータ</h3>
+  <p class="prose">生成AIが最も間違えやすい部分です。特に指数・ガンマはレート λ ではなく、尺度 scale = 1/λ を受け取ります。</p>
+  <div class="tablewrap"><table id="paramtable"></table></div>
+
+  <h3 style="margin-top:20px">関係の検証実験</h3>
+  <p class="prose">マップの矢印を乱数で直接確かめます。コルモゴロフ–スミルノフ（KS）検定の p 値が 0.01 より大きければ「目標の分布と違うとみなす根拠がない」という意味です。コーシーのように裾が厚い場合は、実行ごとに p 値が大きく揺れます。</p>
+  <div class="codebox"><button class="copy" data-copy="py-verify">コピー</button><pre id="py-verify">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(42)
+N = 200_000
+
+# 1) 標準正規2つの比 → コーシー
+z1, z2 = rng.standard_normal((2, N))
+print("Z1/Z2 ~ Cauchy      ", stats.kstest(z1 / z2, "cauchy").pvalue)
+
+# 2) 標準正規の二乗4個の和 → χ²(4)
+q = (rng.standard_normal((N, 4)) ** 2).sum(axis=1)
+print("ΣZ² ~ χ²(4)         ", stats.kstest(q, "chi2", args=(4,)).pvalue)
+
+# 3) Z / √(χ²/ν) → t(ν),  t² → F(1, ν)
+c = rng.chisquare(9, N)
+t = rng.standard_normal(N) / np.sqrt(c / 9)
+print("t(9)                ", stats.kstest(t, "t", args=(9,)).pvalue)
+print("t² ~ F(1, 9)        ", stats.kstest(t**2, "f", args=(1, 9)).pvalue)
+
+# 4) 指数2つの差 → ラプラス、差の絶対値 → 再び指数
+e1, e2 = rng.exponential(1.0, (2, N))
+print("E1−E2 ~ Laplace     ", stats.kstest(e1 - e2, "laplace").pvalue)
+print("|E1−E2| ~ Exp       ", stats.kstest(np.abs(e1 - e2), "expon").pvalue)
+
+# 5) −ln U → 指数 (逆変換法)
+u = rng.uniform(size=N)
+print("−ln U ~ Exp(1)      ", stats.kstest(-np.log(u), "expon").pvalue)
+
+# 6) ガンマの比 → ベータ
+x, y = rng.gamma(2, 1, N), rng.gamma(5, 1, N)
+print("X/(X+Y) ~ Beta(2,5) ", stats.kstest(x / (x + y), "beta", args=(2, 5)).pvalue)
+
+# 7) 二項(1000, 0.004) ≈ ポアソン(4): pmf の最大差
+k = np.arange(15)
+gap = np.abs(stats.binom.pmf(k, 1000, 0.004) - stats.poisson.pmf(k, 4)).max()
+print("max |Bin − Poi|     ", gap)   # 約 0.0004</pre></div>
+  <p class="prose" style="margin-top:8px;font-size:14px;color:var(--muted)">scipy 1.18.1 で実行して確認しました。コーシーの項目だけ p ≈ 0.03 と低く出ましたが、別のシードで回すと大きく変わります。</p>
+</section>
+
+<section id="prompt" aria-labelledby="h-prompt">
+  <h2 id="h-prompt">生成AIへのプロンプトの書き方</h2>
+  <div class="prose">
+    <p>「このデータ何の分布？」とだけ尋ねると、AIはまず正規分布を持ち出します。分布は形ではなく、<b>データが生まれた物語</b>で選ぶのが正しいです。その物語をまずプロンプトに書いてください。</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 · 役割と読み手</b>誰が読む結果か（講義用、報告書用、コードだけ）</div>
+    <div class="step"><b>2 · データの生成物語</b>数えたのか測ったのか、単位、範囲（0以上？0〜1？）、独立か</div>
+    <div class="step"><b>3 · 候補と理由</b>候補を2〜3個、マップ上の関係とともに説明させる</div>
+    <div class="step"><b>4 · 検証の要求</b>平均・分散の比較、QQプロット、AIC、scipyのパラメータ化表を先に</div>
+    <div class="step"><b>5 · 出力形式</b>コードと解釈を分け、長さを決める</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>基本の枠組み</h3>
+      <div class="codebox prompt"><button class="copy" data-copy="pr-base">コピー</button><pre id="pr-base">あなたは統計分析者です。結果は [非専門の管理者 / 受講生] が読みます。
+
+[データの物語]
+- 何を: [1日のコールセンター受付件数 / 修理完了までの時間 …]
+- 数えたか測ったか: [整数の件数 / 連続の時間（分）]
+- 範囲: [0以上、上限なし]
+- 独立性: [日どうしは独立と仮定 / 曜日効果あり]
+
+[依頼]
+1. 候補の分布を2〜3個、それぞれが上の物語に合う理由とともに
+2. 候補どうしの関係（特殊な場合・極限）を一行ずつ
+3. scipy.stats のパラメータ表を先に（特に scale = 1/λ かどうか）
+4. 当てはめコード、QQプロット、AIC比較
+5. 結論は3行、仮定が崩れたときの代替案1つ
+
+分からない値は推測せず、質問として残してください。</pre></div>
+    </div>
+    <div>
+      <h3>よくある間違いを先に防ぐ一行</h3>
+      <ul class="uses">
+        <li>「指数・ガンマは rate か scale か、表で明示して。」</li>
+        <li>「幾何分布が1から数えるか0から数えるか書いて。」</li>
+        <li>「hypergeom(M, n, N) の引数の意味を、私たちの問題の数字に当てはめて見せて。」</li>
+        <li>「lognorm は s=σ, scale=e^μ で書いて。」</li>
+        <li>「平均と分散が大きく違うなら、ポアソンの代わりに負の二項を検討して。」</li>
+        <li>「正規近似を使うなら、近似が妥当な条件（np ≥ 10 など）も一緒に書いて。」</li>
+      </ul>
+      <p class="prose" style="font-size:14px">各分布カードには、その分布に合わせたプロンプト例があります。プロンプト設計全般は<a href="https://adminmrobo.github.io/generative-ai-prompt-strategy/">生成型AI活用戦略の解説</a>へ続きます。</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">講義準備用の例</h3>
+  <div class="codebox prompt"><button class="copy" data-copy="pr-lecture">コピー</button><pre id="pr-lecture">統計学入門の受講生向けに10分の活動を作って。
+テーマ：二項分布がポアソンと正規に近づく過程。
+- n = 10, 50, 500 で p = 0.01, 0.3 の2通りを表に
+- 各場合どちらの近似が良いかを学生が当てるクイズ4問（正解・解説つき）
+- 確認用の Python コード（scipy.stats の binom, poisson, norm のみ、20行以内）
+- 近似条件（np, n(1−p)）は数字で見せ、暗記させないこと</pre></div>
+</section>
+
+<section id="mine" aria-labelledby="h-mine">
+  <h2 id="h-mine">あわせて見る自分のコンテンツ</h2>
+  <p class="prose">各解説ページがどの分布とつながるかをまとめました。分布名を押すと、マップ上でその分布が選択されます。</p>
+  <div class="contentmap" id="contentmap"></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>知識索引 — このページで探す</h2>
+<p class="kgx-sub">このページに出てきた概念・方法・生物の対応・主張・未解決の問いをひとつにまとめました。検索し、項目を押して隣との関係を見て、「本文に戻る」で本文へ戻れます。</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>オントロジー・書誌パッケージ — このページの知識を持ち帰る</h2>
+<p class="kgx-sub">知識索引を出典つきでファイルに書き出します。Zotero（BibTeX・RIS）、Protégé（Turtle）、Neo4j・Gephi（CSV）、複数ページの統合（kg.json）に使えます。</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dictionary", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector", "ja": "矢印（ベクトル）"}, "page": "dictionary", "anchor": "#h-notes", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "ja": "場所ではなく移動。同じ位置どうしを足す。"}}, {"id": "lab:concept/pmf", "type": "Concept", "label": {"ko": "확률질량함수", "en": "PMF", "ja": "確率質量関数"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions", "ja": "確率分布（正規・ポアソン・指数・一様・二項）"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이", "ja": "データの形の名札。確率 = 面積"}}, {"id": "lab:concept/independence", "type": "Concept", "label": {"ko": "독립", "en": "Independence", "ja": "独立"}, "page": "dictionary", "anchor": "#reltable", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cdf", "type": "Concept", "label": {"ko": "누적분포함수", "en": "CDF", "ja": "累積分布関数"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/p-value", "type": "Concept", "label": {"ko": "p값", "en": "p-value", "ja": "p値"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.", "ja": "差がないと仮定したとき、この結果以上に極端な結果が出る確率。仮説が正しい確率ではない。"}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm", "ja": "長さ（ノルム）"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "피타고라스로 잰 화살표 길이", "ja": "ピタゴラスで測った矢印の長さ"}}, {"id": "lab:concept/pdf", "type": "Concept", "label": {"ko": "확률밀도함수", "en": "PDF", "ja": "確率密度関数"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/qq-plot", "type": "Method", "label": {"ko": "QQ 플롯", "en": "Quantile-Quantile plot", "ja": "QQプロット"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.", "ja": "手元のデータは正規分布（または基準の分布）に従うか？点が対角線上にあれば基準の分布に似ています。"}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "ja": "分散"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.", "ja": "値が平均からどれだけ散らばっているか。主成分が担う分散の割合で情報量を見積もる。"}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ja": "平均"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "ja": "すべての値を足して個数で割った値。データの中心を表す。"}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products", "ja": "ベクトルと内積の幾何"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/discrete-distributions", "type": "Topic", "label": {"ko": "이산분포", "en": "Discrete distributions", "ja": "離散分布"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions", "ja": "分布どうしの関係"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/independence", "type": "Topic", "label": {"ko": "독립", "en": "Independence", "ja": "独立"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions", "ja": "連続分布"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/p-value", "type": "Topic", "label": {"ko": "p값", "en": "p-value", "ja": "p値"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics", "ja": "ノルム空間と距離"}, "page": "dictionary", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics", "ja": "確率・統計"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "ja": "散らばり"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ja": "代表値"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#h-notes", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:broader", "o": "lab:topic/discrete-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/independence", "p": "lab:broader", "o": "lab:topic/independence", "anchor": "#reltable", "confidence": "medium"}, {"s": "lab:concept/cdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/p-value", "p": "lab:broader", "o": "lab:topic/p-value", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/pdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:method/qq-plot", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:prerequisiteOf", "o": "lab:concept/pdf", "anchor": "#h-py", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"확률분포 딕셔너리","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"확률분포 딕셔너리와 분포표 연구실","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/pmf"},{"@id":"lab:concept/distributions"},{"@id":"lab:concept/independence"},{"@id":"lab:concept/cdf"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-notes","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/pmf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률질량함수","@language":"ko"},{"@value":"PMF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/discrete-distributions"}],"skos:broader":[{"@id":"lab:topic/discrete-distributions"}],"lab:prerequisiteOf":[{"@id":"lab:concept/pdf"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:concept/independence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#reltable","lab:broader":[{"@id":"lab:topic/independence"}],"skos:broader":[{"@id":"lab:topic/independence"}]},{"@id":"lab:concept/cdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"누적분포함수","@language":"ko"},{"@value":"CDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/p-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"skos:definition":[{"@value":"차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/p-value"}],"skos:broader":[{"@id":"lab:topic/p-value"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"피타고라스로 잰 화살표 길이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/pdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률밀도함수","@language":"ko"},{"@value":"PDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:method/qq-plot","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"QQ 플롯","@language":"ko"},{"@value":"Quantile-Quantile plot","@language":"en"}],"skos:definition":[{"@value":"내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/discrete-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"이산분포","@language":"ko"},{"@value":"Discrete distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/independence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/p-value","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "確率分布辞書", "number": "01", "series": "確率分布辞典と分布表研究室", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/pmf", "lab:concept/distributions", "lab:concept/independence", "lab:concept/cdf"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "アン・サンソン（2026）．確率分布辞書．確率分布辞書と分布表の研究室，v1.1．", "title_ko": "확률분포 딕셔너리", "series_ko": "확률분포 딕셔너리와 분포표 연구실", "suggestedCitation_ko": "안상선 (2026). 확률분포 딕셔너리. 확률분포 딕셔너리와 분포표 연구실, v1.1.", "language": ["ja"], "translationOf": "dictionary.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div>元の図：「How Probability Distributions Are Connected」（matharium）インフォグラフィックを土台に関係を整理し直し、スチューデントの t とその他いくつかの関係を補いました。</div>
+  <div style="margin-top:6px"><a href="tables.html">次へ：分布表の読み方 研究室（第1章 Z · 第2章 t · 第3章 カイ二乗 · 第4章 F · 付録 自由度 · 解釈の落とし穴）</a></div>
+  <div style="margin-top:6px">文・安相善（(株)M-Robo 代表）· <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">著者紹介</a></div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- math ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function lgam(x){ if(x<0.5) return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x); x-=1; let a=LG[0]; const t=x+7.5; for(let i=1;i<9;i++) a+=LG[i]/(x+i); return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a); }
+const lbeta=(a,b)=>lgam(a)+lgam(b)-lgam(a+b);
+const lch=(n,k)=>(k<0||k>n)?-Infinity:lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const E=Math.exp, LN=Math.log, SQ=Math.sqrt, PI=Math.PI;
+const nrm=(x,m,s)=>E(-((x-m)**2)/(2*s*s))/(s*SQ(2*PI));
+const tpdf=(x,v)=>E(lgam((v+1)/2)-lgam(v/2))/SQ(v*PI)*Math.pow(1+x*x/v,-(v+1)/2);
+const gpdf=(x,r,l)=>x<=0?0:E(r*LN(l)+(r-1)*LN(x)-l*x-lgam(r));
+function irwinMean(m,n){ const s=m*n; let tot=0; for(let k=0;k<=n;k++){ const d=s-k; tot+=((k%2)?-1:1)*E(lch(n,k))*Math.pow(d,n-1)*Math.sign(d);} return n*tot/(2*E(lgam(n))); }
+
+/* ---------- content links ---------- */
+const G="https://adminmrobo.github.io/";
+const C={
+  ch03:[G+"statistics_note_ch03_discrete-probability-distribution/1-1_discrete_distributions.html","統計ノート 第3章 · 離散確率分布","statistics_note_ch03"],
+  ch03b:[G+"statistics_note_ch03_discrete-probability-distribution/1-2_pmf_pdf.html","統計ノート 第3章 · 確率質量関数と確率密度関数","statistics_note_ch03"],
+  normal:[G+"statistics_note_ch04_statistical-estimation/2-2_normal_distribution.html","統計ノート 第4章 · 正規分布","statistics_note_ch04"],
+  tcf:[G+"statistics_note_ch04_statistical-estimation/2-3_t_chi_f.html","統計ノート 第4章 · t, カイ二乗, F","statistics_note_ch04"],
+  samp:[G+"statistics_note_ch04_statistical-estimation/2-4_sampling_distribution.html","統計ノート 第4章 · 標本分布","statistics_note_ch04"],
+  dof:[G+"statistics_note_ch04_statistical-estimation/2-5_degrees_of_freedom.html","統計ノート 第4章 · 自由度","statistics_note_ch04"],
+  beer:[G+"statistics_note_ch04_statistical-estimation/2-7_beer_yeast_t.html","統計ノート 第4章 · ビール酵母と t","statistics_note_ch04"],
+  hyp:[G+"statistics_note_ch05_hypothesis-testing/3-1_hypothesis_testing.html","統計ノート 第5章 · 仮説検定","statistics_note_ch05"],
+  two:[G+"statistics_note_ch05_hypothesis-testing/3-4_two_sample_tests.html","統計ノート 第5章 · 2標本検定","statistics_note_ch05"],
+  anova:[G+"statistics_note_ch05_hypothesis-testing/3-5_anova.html","統計ノート 第5章 · 分散分析","statistics_note_ch05"],
+  bprob:[G+"bayesian-statistics-for-data-scientists/02_probability.html","ベイズ統計 · 確率","bayesian-statistics"],
+  bthink:[G+"bayesian-statistics-for-data-scientists/03_bayesian_thinking.html","ベイズ統計 · ベイズ的思考","bayesian-statistics"],
+  ab:[G+"bayesian-statistics-for-data-scientists/04_ab_test.html","ベイズ統計 · A/Bテスト","bayesian-statistics"],
+  mc:[G+"bayesian-statistics-for-data-scientists/08_monte_carlo.html","ベイズ統計 · モンテカルロ","bayesian-statistics"],
+  risk:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-3_risk-measures.html","博士論文解説 第1章 · リスク測定","my_article_00"],
+  garch:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-5_arch-garch.html","博士論文解説 第1章 · ARCHとGARCH","my_article_00"],
+  btc:[G+"my_article_01_bitcoin_price_analytics/crypto_info_efficiency.html","暗号資産の情報効率性","my_article_01"],
+  poll:[G+"my_article_08_poll_reweighting_lab/X1_poll_reweighting.html","世論調査の偏り補正","my_article_08"],
+  claim:[G+"insurtech__case_classification_model_01/1_claim_question.html","インシュアテック分類事例 · 請求の有無","insurtech_classification"],
+  charge:[G+"insurtech__case_regreesion_model_01/1_charges_question.html","インシュアテック回帰事例 · 保険料","insurtech_regression"],
+  anomaly:[G+"Anomaly_detection_tatics/","異常検知の戦術","Anomaly_detection"],
+  markov:[G+"markov_player/markov_player.html","プレイヤーの次の一手（マルコフ）","markov_player"],
+  ridge:[G+"Regression_ridge_lasso/RG_ridge_lasso.html","リッジとラッソ","Regression_ridge_lasso"],
+  ts:[G+"timeseries-trilogy/1_3_arima14.html","時系列3部作 · ARIMA","timeseries-trilogy"],
+  prompt:[G+"generative-ai-prompt-strategy/","生成型AI活用戦略","generative-ai-prompt-strategy"]
+};
+
+/* ---------- families ---------- */
+const FAM={
+  count:{ko:"離散の計数",v:"--f-count"},
+  normal:{ko:"正規系",v:"--f-normal"},
+  wait:{ko:"正の値・待ち時間",v:"--f-wait"},
+  unit:{ko:"0〜1の区間",v:"--f-unit"},
+  test:{ko:"検定統計量",v:"--f-test"},
+  tail:{ko:"厚い裾",v:"--f-tail"}
+};
+
+/* ---------- distributions ---------- */
+const D=[
+{id:"bernoulli",ko:"ベルヌーイ",en:"Bernoulli",sym:"Bernoulli(p)",fam:"count",pos:[-8.3,4,3],
+ short:"1回の「はい/いいえ」",story:"コインを1回投げて成功なら1、失敗なら0。すべての離散計数分布の基本ブロックです。",
+ sup:"{0, 1}",f:"P(X=1)=p, P(X=0)=1−p",mean:"p",vr:"p(1−p)",
+ uses:["クリック・購入・請求などの0/1の結果","ロジスティック回帰の目的変数","A/Bテストでのユーザー1人の結果","ドロップアウト：ニューロンを確率 p で消すマスク"],
+ py:`X = stats.bernoulli(p=0.3)
+X.pmf([0, 1])                 # [0.7, 0.3]
+X.rvs(size=10, random_state=0)`,
+ pr:`保険請求の有無（0/1）の列があるデータを渡します。ベルヌーイ分布として見て、\n1) 全体の請求確率 p と95%信頼区間\n2) 年齢層ごとの p の比較表\n3) scipy.stats のコード\n4) 非専門家向けの3行要約\nを作ってください。p が 0.05 より小さい場合は、不均衡データの注意点も書いてください。`,
+ links:["ch03","claim"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],xr:[0,1],disc:true,fn:(k,p)=>k===1?p:(k===0?1-p:0)}},
+
+{id:"binomial",ko:"二項",en:"Binomial",sym:"Bin(n, p)",fam:"count",pos:[2,3.5,3],
+ short:"n回中の成功回数",story:"ベルヌーイを n 回独立に繰り返して成功回数を数えます。ポアソンと正規近似はどちらもここから出発します。",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ",mean:"np",vr:"np(1−p)",
+ uses:["ロットの不良品数","世論調査の賛成者数","コンバージョン率の検定（比率検定）"],
+ py:`X = stats.binom(n=10, p=0.3)\nX.pmf(3), X.cdf(3)\nstats.binomtest(k=37, n=100, p=0.3)        # 正確な二項検定\n# 極限：n が大きく p が小さいとポアソンとほぼ同じ\nstats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)`,
+ pr:`世論調査の標本1,000人のうち、賛成は412人です。二項分布として\n1) 賛成率の95%信頼区間を、正確法（Clopper-Pearson）と正規近似の両方で\n2) 2つの方法の差がいつ大きくなるかを n·p の条件で説明\n3) scipy のコード\nを示してください。標本の性別・年齢比が母集団と違う場合に必要な補正も一段落で。`,
+ links:["ch03","poll","ab"],
+ sw:{lab:"n (p=0.3)",vals:[5,10,15,20,30,40,50],xr:[0,30],disc:true,fn:(k,n)=>k>n?0:E(lch(n,k)+k*LN(0.3)+(n-k)*LN(0.7))}},
+
+{id:"geometric",ko:"幾何",en:"Geometric",sym:"Geom(p)",fam:"count",pos:[-7.8,7.2,3],
+ short:"最初の成功までの試行数",story:"成功するまで何回投げる必要があるか。すでに失敗した回数は今後に影響しない無記憶分布です。",
+ sup:"{1, 2, …}",f:"P(X=k)=(1−p)ᵏ⁻¹p",mean:"1/p",vr:"(1−p)/p²",
+ uses:["最初の購入までの訪問回数","ネットワークの再送回数","ゲーム離脱までのプレイ回数"],
+ py:`X = stats.geom(p=0.3)          # scipy も1から数える（試行数）\nX.pmf(1)                         # 0.3\nX.mean()                         # 1/p = 3.33`,
+ pr:`アプリのユーザーが最初の決済までに訪れた回数のデータがあります。幾何分布として\n1) p の推定と「5回以内に決済する確率」\n2) 無記憶性の仮定が正しいかを確かめる方法（訪問回ごとの決済率の表）\n3) 合わなければ負の二項や離散ワイブルの代替案\nを scipy のコードとともに説明してください。1から数えるか0から数えるかを最初に明示してください。`,
+ links:["ch03","markov"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6],xr:[1,15],disc:true,fn:(k,p)=>k<1?0:Math.pow(1-p,k-1)*p}},
+
+{id:"negbin",ko:"負の二項",en:"Negative binomial",sym:"NB(r, p)",fam:"count",pos:[-2.5,7,3],
+ short:"r 回目の成功までの失敗数",story:"幾何分布を r 個足したもの。実際には、分散が平均より大きい件数データ（過分散）を扱うとき、ポアソンの代わりによく使われます。",
+ sup:"{0, 1, 2, …}（失敗数）",f:"P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ",mean:"r(1−p)/p",vr:"r(1−p)/p²",
+ uses:["過分散の件数：保険請求、欠陥、事故","遺伝子発現量（RNA-seq）","顧客ごとの購入回数"],
+ py:`X = stats.nbinom(n=5, p=0.5)    # n=r、失敗数を数える\nX.pmf(0)                          # 0.5**5 = 0.03125\n# 平均 μ、分散 v に変換：p = μ/v, r = μ²/(v−μ)\nmu, v = 4.0, 9.0\nstats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0`,
+ pr:`月ごとの顧客苦情件数の平均は4、分散は9です。\n1) 平均と分散からポアソンが合わない理由を説明\n2) scipy.stats.nbinom の基準で負の二項のパラメータ (r, p) を計算\n3) ポアソンと負の二項の AIC 比較コード\n4) 結果を運用担当者向けの3行で\nを示してください。scipy の nbinom が失敗数を数えることを表で確認してください。`,
+ links:["ch03"],
+ sw:{lab:"r (p=0.5)",vals:[1,2,3,5,7,10],xr:[0,25],disc:true,fn:(k,r)=>E(lch(k+r-1,k)+r*LN(0.5)+k*LN(0.5))}},
+
+{id:"betabinom",ko:"ベータ二項",en:"Beta-binomial",sym:"BetaBin(n, α, β)",fam:"count",pos:[2.5,7,3],
+ short:"確率が揺れる二項",story:"成功確率 p が人・店舗ごとに違い、その違いがベータ分布に従うときの成功回数です。二項より散らばりが大きくなります。",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·B(k+α, n−k+β)/B(α, β)",mean:"nα/(α+β)",vr:"nαβ(α+β+n)/[(α+β)²(α+β+1)]",
+ uses:["店舗・広告ごとのコンバージョン率の違い","ベイズA/Bテストの予測分布","選手ごとの打率のような過分散の割合"],
+ py:`X = stats.betabinom(n=10, a=2, b=3)\nX.pmf(4), X.mean()\nstats.betabinom(10, 1, 1).pmf([0, 5, 10])   # α=β=1 → 0〜10 の一様`,
+ pr:`30店舗の来店者数と購入者数のデータがあります。\n1) 店舗間の購入率の違いが偶然かどうか、二項とベータ二項で比較\n2) α, β の推定（モーメント法と最尤法の両方）\n3) 新しい店舗の来店者200人のときの購入者数の予測区間\nを scipy.stats.betabinom のコードで示してください。`,
+ links:["ab","bthink"],
+ sw:{lab:"α = β (n=10)",vals:[0.5,1,2,4,8,20],xr:[0,10],disc:true,fn:(k,a)=>E(lch(10,k)+lbeta(k+a,10-k+a)-lbeta(a,a))}},
+
+{id:"discunif",ko:"離散一様",en:"Discrete uniform",sym:"DU{1, …, n}",fam:"count",pos:[7.5,7,3],
+ short:"サイコロのようにすべて同じ確率",story:"n 個の値がそれぞれ 1/n の確率を持ちます。無作為抽選と無作為割り付けの基本です。",
+ sup:"{1, …, n}",f:"P(X=k)=1/n",mean:"(n+1)/2",vr:"(n²−1)/12",
+ uses:["抽選・無作為割り付け","ブートストラップでのインデックスの抽出","公平性検定の帰無仮説"],
+ py:`X = stats.randint(1, 7)       # 1~6 (終端の7は含まない)\nX.pmf(3), X.mean()             # 1/6, 3.5\nnp.random.default_rng(0).integers(1, 7, size=10)`,
+ pr:`サイコロを600回振った結果の表があります。離散一様分布を帰無仮説として、\n1) カイ二乗適合度検定（scipy.stats.chisquare）\n2) どの目が期待より多いかの残差表\n3) 検出力：ある目が確率1/5のとき、600回で見抜けるかのシミュレーション\nをお願いします。`,
+ links:["ch03b"],
+ sw:{lab:"n",vals:[2,3,4,6,8,10],xr:[1,10],disc:true,fn:(k,n)=>(k>=1&&k<=n)?1/n:0}},
+
+{id:"poisson",ko:"ポアソン",en:"Poisson",sym:"Poisson(λ)",fam:"count",pos:[-3.8,2.6,3],
+ short:"単位時間あたりのまれな事象数",story:"広い時間・空間にまれな事象が散らばって起きるときの件数。平均と分散がどちらもλです。事象の間隔は指数分布になります。",
+ sup:"{0, 1, 2, …}",f:"P(X=k)=e^(−λ)·λᵏ/k!",mean:"λ",vr:"λ",
+ uses:["時間あたりの電話・注文・請求件数","ウェブトラフィック、サーバーエラー数","異常検知のベースライン（件数の急増）"],
+ py:`X = stats.poisson(mu=4)\nX.pmf(2), X.sf(9)             # P(X>9): 1日10件以上の確率\ncounts = X.rvs(365, random_state=0)\ncounts.mean(), counts.var()   # 二つが近ければポアソン`,
+ pr:`1日の受付件数365日分のcsv（date, claims）があります。ポアソンで\n1) 平均と分散の比較で過分散の判断\n2) 曜日効果を入れたポアソン回帰（statsmodels GLM）\n3) 過分散なら負の二項の代替とAICの比較\n4) 「1日15件以上」が年に何回出るか\nをコードと解釈に分けてお願いします。`,
+ links:["ch03","anomaly"],
+ sw:{lab:"λ",vals:[1,2,4,7,10,15],xr:[0,30],disc:true,fn:(k,l)=>E(k*LN(l)-l-lgam(k+1))}},
+
+{id:"hypergeom",ko:"超幾何",en:"Hypergeometric",sym:"HG(N, K, n)",fam:"count",pos:[7.5,4,3],
+ short:"戻さず引く",story:"N個のうち成功K個が入った箱から、n個を戻さずに引いたときの成功数。箱が大きいと二項と同じになります。",
+ sup:"max(0, n−N+K) ~ min(n, K)",f:"P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)",mean:"nK/N",vr:"n(K/N)(1−K/N)(N−n)/(N−1)",
+ uses:["ロットのサンプル検査","フィッシャーの正確検定","遺伝子セットの濃縮解析"],
+ py:`# scipyの順序: M=全体N, n=成功数K, N=引く数n  ← 名前に注意\nX = stats.hypergeom(M=50, n=20, N=10)\nX.pmf(4), X.mean()             # 平均 10·20/50 = 4\nstats.fisher_exact([[8, 2], [1, 5]])`,
+ pr:`部品500個のロットから20個を非復元で抜き取って検査します。不良が2個以下なら合格です。\n1) ロットの不良率1%、3%、5%、10%のときの合格確率（OC曲線）\n2) 二項近似との差の表\n3) scipy.stats.hypergeomのコード — 引数M, n, Nに私たちの数値を代入した行を別に示してください。`,
+ links:["ch03","poll"],
+ sw:{lab:"引く数 n (N=50, K=20)",vals:[2,5,10,15,20,30],xr:[0,20],disc:true,fn:(k,n)=>{const N=50,K=20;if(k<Math.max(0,n-(N-K))||k>Math.min(n,K))return 0;return E(lch(K,k)+lch(N-K,n-k)-lch(N,n));}}},
+
+{id:"normal",ko:"正規",en:"Normal",sym:"N(μ, σ²)",fam:"normal",pos:[-2,0,0],
+ short:"小さな要因の和、釣鐘型",story:"小さな要因が多く足し合わさった結果は、元の分布によらず釣鐘型に近づきます（中心極限定理）。そのため極限の矢印の多くはここに集まります。",
+ sup:"(−∞, ∞)",f:"f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))",mean:"μ",vr:"σ²",
+ uses:["測定誤差、回帰の残差","平均の信頼区間","z-スコアによる異常検知","リッジ回帰の事前分布（L2）","ガウス過程、重みの初期化（He・Xavier正規）"],
+ py:`X = stats.norm(loc=170, scale=6)   # scaleは標準偏差σ（分散ではない）\nX.cdf(180) - X.cdf(160)            # 160〜180の間の割合\nX.ppf([0.025, 0.975])\nstats.shapiro(data)                  # 正規性検定\nstats.probplot(data, dist="norm")    # QQプロットの座標`,
+ pr:`センサーの測定値2,000個があります。正規分布の仮定を点検したいです。\n1) ヒストグラム＋正規曲線、QQプロットのコード\n2) ShapiroとAndersonの検定結果の解釈（標本が大きいと小さな差も有意になる点を含む）\n3) 裾が厚いときのt分布の適合との比較\n4) 3σの外側の値を外れ値とみなしたときの期待個数と実際の個数\nをお願いします。scaleが標準偏差であることをコードのコメントに書いてください。`,
+ links:["normal","samp","anomaly","ridge","ts"],
+ sw:{lab:"σ",vals:[0.5,0.75,1,1.5,2,3],xr:[-6,6],disc:false,fn:(x,s)=>nrm(x,0,s)}},
+
+{id:"stdnormal",ko:"標準正規",en:"Standard normal",sym:"Z ~ N(0, 1)",fam:"test",pos:[-6,-3.5,-3],
+ short:"単位を取り除いた正規、検定の材料",story:"正規変数から平均を引いて標準偏差で割ると標準正規になります。カイ二乗・t・F・コーシーはすべてZを材料にして作られます。",
+ sup:"(−∞, ∞)",f:"φ(z)=e^(−z²/2)/√(2π)",mean:"0",vr:"1",
+ uses:["z検定、比率の検定","標準化した得点の比較","分位点 1.645, 1.96, 2.576","拡散モデル・VAEのノイズ、再パラメータ化 X = μ + σZ"],
+ py:`Z = stats.norm()                # loc=0, scale=1\nZ.ppf(0.975)                     # 1.959964\n2 * Z.sf(2.3)                    # 両側p値\nstats.zscore(data)               # データの標準化`,
+ pr:`二つのクラスの試験得点（平均・標準偏差が異なる）があります。\n1) 各生徒の得点をz-スコアに変換してクラス間で比較\n2) 上位5%を分ける生の得点をクラスごとに計算\n3) zが2.3のときの片側・両側p値\nをscipy.stats.normのコードと非専門家向けの説明でお願いします。`,
+ links:["normal","hyp"],
+ sw:{lab:"t(ν)がZに近づく",vals:[1,2,4,8,16,64],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"lognormal",ko:"対数正規",en:"Lognormal",sym:"LogN(μ, σ²)",fam:"wait",pos:[-8,0,0],
+ short:"掛け合わさって大きくなる量",story:"複数の比率が掛け合わさって大きくなる量は、対数をとると正規になります。右の裾が長く、常に正の値です。",
+ sup:"(0, ∞)",f:"f(y)=1/(yσ√(2π))·e^(−(ln y−μ)²/(2σ²))",mean:"e^(μ+σ²/2)",vr:"(e^(σ²)−1)·e^(2μ+σ²)",
+ uses:["株価（幾何ブラウン運動）","所得、保険金、不動産価格","ウェブの応答時間"],
+ py:`mu, sigma = 0.0, 0.6\nY = stats.lognorm(s=sigma, scale=np.exp(mu))   # s=σ, scale=e^μ\nY.mean(), Y.median()                          # 平均 > 中央値\ns, loc, scale = stats.lognorm.fit(data, floc=0)\nnp.log(scale)                                  # μの推定`,
+ pr:`保険金の支払額データ（正の値、右の裾が長い）があります。\n1) 対数正規・ガンマ・ワイブルの3候補を当てはめ、AICとQQプロットで比較\n2) 上位1%の支払額（99%分位点）を候補ごとに\n3) scipyのlognormのsとscaleがμ、σとどう対応するかを、まず表で\nをお願いします。平均と中央値の差の解釈も入れてください。`,
+ links:["risk","btc","charge"],
+ sw:{lab:"σ (μ=0)",vals:[0.25,0.4,0.6,0.8,1,1.3],xr:[0.001,5],disc:false,fn:(y,s)=>y<=0?0:E(-((LN(y))**2)/(2*s*s))/(y*s*SQ(2*PI))}},
+
+{id:"beta",ko:"ベータ",en:"Beta",sym:"Beta(α, β)",fam:"unit",pos:[3.5,0,0],
+ short:"確率についての確率",story:"0と1の間の値の分布。成功α−1回、失敗β−1回を見た人の信念として読むとわかりやすいです。二項データを見ると、ベータがそのまま更新されます。",
+ sup:"(0, 1)",f:"f(x)=x^(α−1)(1−x)^(β−1)/B(α, β)",mean:"α/(α+β)",vr:"αβ/[(α+β)²(α+β+1)]",
+ uses:["ベイズA/Bテストの事前・事後分布","トンプソン・サンプリング（バンディット）","比率・シェアのデータ、工程の時間推定（PERT）"],
+ py:`prior = stats.beta(a=1, b=1)                 # 一様な事前分布\npost = stats.beta(a=1 + 37, b=1 + 63)          # 100人中37人が転換\npost.mean(), post.interval(0.95)\n# B案がA案より良い確率\nrng = np.random.default_rng(0)\n(stats.beta(1+45, 1+55).rvs(10**5, random_state=rng) >\n post.rvs(10**5, random_state=rng)).mean()`,
+ pr:`A案は1,000人中37人、B案は1,000人中45人が転換しました。ベイズの方法で\n1) 一様事前分布Beta(1,1)での二案の事後分布\n2) BがAより良い確率と期待損失\n3) 事前分布をBeta(2,50)に変えると結論が変わるか\nをscipyのコードとグラフで示してください。頻度主義の比率の検定の結果も並べてください。`,
+ links:["bthink","ab"],
+ sw:{lab:"α (β=3)",vals:[0.5,1,2,3,5,8],xr:[0.001,0.999],disc:false,fn:(x,a)=>E((a-1)*LN(x)+2*LN(1-x)-lbeta(a,3))}},
+
+{id:"uniform",ko:"一様",en:"Uniform",sym:"U(0, 1)",fam:"unit",pos:[8,0,0],
+ short:"すべての乱数の出発点",story:"0と1の間のどこでも同じ確率。Uをcdfの逆関数に入れると、どんな分布でも取り出せます（逆変換法）。すべてのシミュレーションの出発点です。",
+ sup:"(0, 1)",f:"f(x)=1",mean:"1/2",vr:"1/12",
+ uses:["モンテカルロ・シミュレーション","逆変換法（−ln U → 指数）","帰無仮説のもとでのp値の分布","重みの初期化（Xavierの一様）、ハイパーパラメータのランダム探索"],
+ py:`U = stats.uniform(loc=0, scale=1)     # 区間 [loc, loc+scale]\nu = U.rvs(5, random_state=0)\n-np.log(u) / 2.0                        # 指数（λ=2）の乱数\nstats.norm.ppf(u)                       # 標準正規の乱数`,
+ pr:`モンテカルロ法で円周率を推定する授業用の例を作ってください。\n1) 一様乱数 n = 100、10,000、1,000,000 のときの推定値と誤差\n2) 誤差が 1/√n で減っていくグラフ\n3) 同じ一様乱数から指数・正規乱数を作る逆変換法のコード\nを30行以内で。`,
+ links:["mc"],
+ sw:{lab:"一様乱数n個の平均（中心極限）",vals:[1,2,3,4,6,8],xr:[0,1],disc:false,fn:(x,n)=>Math.max(0,irwinMean(x,n))}},
+
+{id:"chisq",ko:"カイ二乗",en:"Chi-squared",sym:"χ²(ν)",fam:"test",pos:[-1,-3.5,-3],
+ short:"標準正規の二乗の和",story:"標準正規をν個二乗して足し合わせた値。標本分散がこの分布に従うため、分散の推定と適合度検定に使われます。",
+ sup:"(0, ∞)",f:"f(x)=x^(ν/2−1)e^(−x/2)/(2^(ν/2)Γ(ν/2))",mean:"ν",vr:"2ν",
+ uses:["分散の信頼区間","適合度・独立性の検定","尤度比検定の基準分布","特徴量選択（SelectKBestのchi2スコア）"],
+ py:`X = stats.chi2(df=4)\nX.ppf(0.95)                      # 臨界値 9.488\nstats.chisquare(observed, expected)\nchi2, p, dof, exp = stats.chi2_contingency(table)\n# ガンマの一つの場合: χ²(ν) = Gamma(a=ν/2, scale=2)\nstats.gamma(a=2, scale=2).ppf(0.95)   # 9.488`,
+ pr:`性別（2）×好みの料金プラン（3）のクロス表があります。\n1) カイ二乗の独立性検定と自由度の計算の理由\n2) 期待度数が5未満のセルがあるときの代替（フィッシャーの正確検定、カテゴリの統合）\n3) 効果量のクラメールのV\nをscipyのコードとともにお願いします。カイ二乗が標準正規の二乗和であることを、5行のシミュレーションで示してください。`,
+ links:["tcf","dof"],
+ sw:{lab:"ν",vals:[1,2,3,4,6,9,12],xr:[0.01,25],disc:false,fn:(x,v)=>gpdf(x,v/2,0.5)}},
+
+{id:"t",ko:"スチューデントのt",en:"Student t",sym:"t(ν)",fam:"test",pos:[-4,-6.5,-3],
+ short:"σがわからないときのZ",story:"母標準偏差を標本で推定すると、Zより裾が厚いtになります。ν=1ならコーシー、νが大きくなるとZに近づきます。元の図にはなかったので補いました。",
+ sup:"(−∞, ∞)",f:"f(x)=Γ((ν+1)/2)/(√(νπ)Γ(ν/2))·(1+x²/ν)^(−(ν+1)/2)",mean:"0 (ν>1)",vr:"ν/(ν−2) (ν>2)",
+ uses:["小標本の平均・二群の比較","回帰係数の検定","裾の厚いリターン（GARCH-t）"],
+ py:`T = stats.t(df=9)\nT.ppf(0.975)                      # 2.262（Zは1.96）\nstats.ttest_1samp(x, popmean=5)\nstats.ttest_ind(a, b, equal_var=False)   # ウェルチ検定\ndf, loc, scale = stats.t.fit(returns)     # リターンの裾の当てはめ`,
+ pr:`新製品AとBの満足度スコア（各12人）があります。\n1) 等分散の確認とともに、ウェルチのt検定とスチューデントのt検定のどちらを使うか\n2) 95%信頼区間と效果量（コーエンのd）\n3) 12人で正規性が疑わしいときの置換検定による確認\nをscipyのコードとともにお願いします。1.96ではなく2.20の臨界値を使う理由も説明してください。`,
+ links:["tcf","beer","two","garch"],
+ sw:{lab:"ν",vals:[1,2,3,5,10,30],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"f",ko:"F",en:"F (Fisher–Snedecor)",sym:"F(ν₁, ν₂)",fam:"test",pos:[-0.5,-7.5,-3],
+ short:"二つの分散の比",story:"自由度で割ったカイ二乗二つの比。群間の変動が群内の変動より大きいかを測る分散分析と、回帰の全体検定の基準です。",
+ sup:"(0, ∞)",f:"X=(χ²₁/ν₁)/(χ²₂/ν₂)",mean:"ν₂/(ν₂−2) (ν₂>2)",vr:"2ν₂²(ν₁+ν₂−2)/[ν₁(ν₂−2)²(ν₂−4)] (ν₂>4)",
+ uses:["一元・二元分散分析","回帰モデル全体の有意性","二群の等分散検定","入れ子モデルの比較、特徴量選択（f_classif）"],
+ py:`F = stats.f(dfn=5, dfd=10)\nF.sf(3.2)                          # p値\nstats.f_oneway(g1, g2, g3)          # 一元分散分析\nstats.t(10).ppf(0.975)**2, stats.f(1, 10).ppf(0.95)   # 同じ：t² = F(1,ν)`,
+ pr:`広告コピー3種のクリック率（日次30日分）があります。\n1) 一元分散分析の表（平方和、自由度、F、p）を手計算の順序で\n2) 有意なら事後検定（Tukey HSD）\n3) 等分散が崩れたときのウェルチANOVAという代替\nをscipy・statsmodelsのコードでお願いします。Fが二つのカイ二乗の比であることを図一枚で説明してください。`,
+ links:["tcf","anova"],
+ sw:{lab:"ν₁ (ν₂=10)",vals:[1,2,5,10,20,50],xr:[0.01,5],disc:false,fn:(x,d1)=>{const d2=10;return E(0.5*(d1*LN(d1*x)+d2*LN(d2)-(d1+d2)*LN(d1*x+d2))-LN(x)-lbeta(d1/2,d2/2));}}},
+
+{id:"gamma",ko:"ガンマ",en:"Gamma",sym:"Gamma(r, λ)",fam:"wait",pos:[3.5,-3.5,0],
+ short:"r番目の事象までの待ち時間",story:"指数の待ち時間をr個足したもの。rは整数でなくてもよく、正で右に偏った量を柔軟に当てはめられます。カイ二乗と指数はどちらもガンマの特殊な場合です。",
+ sup:"(0, ∞)",f:"f(x)=λʳ·x^(r−1)·e^(−λx)/Γ(r)",mean:"r/λ",vr:"r/λ²",
+ uses:["保険金の大きさ、降雨量","ポアソンの割合λの共役事前分布","複数段階の工程の総所要時間","ベイズモデルにおける精度（1/σ²）の事前分布"],
+ py:`r, lam = 3, 1.0\nX = stats.gamma(a=r, scale=1/lam)   # scale = 1/λ ← 最もよくあるミス\nX.mean()                             # r/λ = 3\na, loc, scale = stats.gamma.fit(data, floc=0)\na, 1/scale                           # (r, λ)の推定`,
+ pr:`修理依頼から完了までかかった時間（時間単位）800件のデータがあります。\n1) ガンマ・対数正規・ワイブルの当てはめとAICの比較\n2) ガンマのr、λをscipyのa、scaleに変換する表（scale = 1/λを確認）\n3) 「48時間以内に終わる確率」と90%分位点\nをコードと解釈に分けてお願いします。`,
+ links:["charge","bprob"],
+ sw:{lab:"r (λ=1)",vals:[1,1.5,2,3,5,8],xr:[0.01,15],disc:false,fn:(x,r)=>gpdf(x,r,1)}},
+
+{id:"exponential",ko:"指数",en:"Exponential",sym:"Exp(λ)",fam:"wait",pos:[8,-3.5,0],
+ short:"次の事象までの待ち時間",story:"ポアソン過程で次の事象まで待つ時間。すでに待った時間は、これから待つ時間に影響しません（無記憶性）。",
+ sup:"[0, ∞)",f:"f(x)=λe^(−λx)",mean:"1/λ",vr:"1/λ²",
+ uses:["客の到着間隔、待ち行列","故障率が一定の部品寿命","生存分析の基本モデル"],
+ py:`lam = 2.0\nX = stats.expon(scale=1/lam)      # rateではない、scale=1/λ\nX.mean(), X.sf(1.0)               # 0.5, e^(−2)\nloc, scale = stats.expon.fit(gaps, floc=0)\n1/scale                           # λの推定 = 1/標本平均`,
+ pr:`店舗の客の到着時刻のログがあります。\n1) 到着間隔を計算し指数分布を当てはめ、QQプロット\n2) 時間帯ごとにλが違うかの確認（非定常ポアソン過程の可能性）\n3) レジ担当が2人のときの平均待ち時間（M/M/2の公式）\nをコードとともにお願いします。scipyのexponがscale=1/λを受け取る点をコメントに書いてください。`,
+ links:["markov"],
+ sw:{lab:"λ",vals:[0.5,0.75,1,1.5,2,3],xr:[0,5],disc:false,fn:(x,l)=>x<0?0:l*E(-l*x)}},
+
+{id:"cauchy",ko:"コーシー",en:"Cauchy",sym:"Cauchy(x₀, γ)",fam:"tail",pos:[-8,-7,0],
+ short:"平均が存在しない分布",story:"標準正規二つの比。裾が厚すぎて平均も分散もありません。標本平均をどれだけ集めても収束しない、大数の法則の反例です。",
+ sup:"(−∞, ∞)",f:"f(x)=1/(πγ[1+((x−x₀)/γ)²])",mean:"なし",vr:"なし",
+ uses:["共鳴スペクトル（ローレンツ型）","頑健推定のストレステスト","t(1)としての極端な裾のモデル","裾の厚いノイズ、尺度母数の半コーシー事前分布"],
+ py:`X = stats.cauchy(loc=0, scale=1)\nx = X.rvs(10**5, random_state=0)\nnp.cumsum(x)[[99, 9999, 99999]] / [100, 10000, 100000]  # 平均が安定しない\nnp.median(x)                                          # 中央値は安定`,
+ pr:`授業で「平均が存在しない分布」を見せたいです。\n1) コーシー乱数10万個の累積平均のグラフと、正規乱数の累積平均との比較\n2) 中央値がなぜ安定するかの直感的な説明\n3) 実際の金融リターンで裾が厚いとき、平均・標準偏差の代わりに使う指標\nを15行程度のコードとともにお願いします。`,
+ links:["risk"],
+ sw:{lab:"γ",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,g)=>1/(PI*g*(1+(x/g)**2))}},
+
+{id:"weibull",ko:"ワイブル",en:"Weibull",sym:"Weibull(k, λ)",fam:"wait",pos:[4,-7.5,0],
+ short:"故障率が変わる寿命",story:"모양 k로 고장률의 흐름을 나타냅니다. k<1이면 초기 불량처럼 고장률이 줄고, k=1이면 지수, k>1이면 노화처럼 늘어납니다.",
+ sup:"[0, ∞)",f:"f(x)=(k/λ)(x/λ)^(k−1)·e^(−(x/λ)ᵏ)",mean:"λΓ(1+1/k)",vr:"λ²[Γ(1+2/k)−Γ(1+1/k)²]",
+ uses:["設備・部品の寿命、予知保全","風速分布（風力発電）","材料の強度"],
+ py:`X = stats.weibull_min(c=1.5, scale=1.0)   # c=k, scale=λ\nX.mean(), X.sf(2.0)                         # 2時間以上もつ確率\nc, loc, scale = stats.weibull_min.fit(life, floc=0)\nc > 1                                       # Trueなら老化型の故障`,
+ pr:`設備ポンプ60台の故障までの稼働時間（一部はまだ故障していない、打ち切りあり）があります。\n1) 打ち切りを考慮したワイブルの当てはめ（lifelines WeibullFitter）\n2) kの推定値で初期故障型・偶発故障型・老化型の判断\n3) 故障確率10%になる時点（B10寿命）から点検周期の提案\nをコードと現場担当者向けの説明に分けてお願いします。`,
+ links:[],
+ sw:{lab:"k (λ=1)",vals:[0.5,1,1.5,2,3,5],xr:[0.01,3],disc:false,fn:(x,k)=>x<=0?0:k*Math.pow(x,k-1)*E(-Math.pow(x,k))}},
+
+{id:"laplace",ko:"ラプラス",en:"Laplace (double exponential)",sym:"Laplace(μ, b)",fam:"tail",pos:[8.5,-7.5,0],
+ short:"尖っていて両側の裾が長い分布",story:"二つの指数待ち時間の差。中央が尖り、裾は正規より厚いです。この分布を事前分布にするとラッソ（L1）回帰になります。",
+ sup:"(−∞, ∞)",f:"f(x)=e^(−|x−μ|/b)/(2b)",mean:"μ",vr:"2b²",
+ uses:["ラッソ回帰の事前分布","差分プライバシーのノイズ","中央値回帰（最小絶対偏差）"],
+ py:`X = stats.laplace(loc=0, scale=1)     # scale=b\nX.var()                                 # 2b² = 2\n# 差分プライバシー: 感度1、ε=0.5のノイズ\nnoise = stats.laplace(scale=1/0.5).rvs(1000, random_state=0)`,
+ pr:`リッジとラッソをベイズの観点から説明する講義スライドの内容を書いてください。\n1) 正規事前分布→リッジ（L2）、ラプラス事前分布→ラッソ（L1）になる理由を式3行で\n2) 二つの事前分布の密度を同じグラフに描くコード\n3) ラッソが係数をちょうど0にする理由を、尖った頂点で説明\nを非専門家向けの目線でお願いします。`,
+ links:["ridge"],
+ sw:{lab:"b",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,b)=>E(-Math.abs(x)/b)/(2*b)}}
+];
+const byId={}; D.forEach(d=>byId[d.id]=d);
+
+/* easy explanations for each relation: [쉽게 말하면, 숫자로 보면] */
+const EASY={
+"bernoulli>binomial":["コインを一回投げるのがベルヌーイです。同じコインをn回投げて表の回数を数えると二項になります。","表の確率0.3のコインを10回投げると、表の回数は二項(10, 0.3)に従い、平均は10 × 0.3 = 3回です。"],
+"bernoulli>geometric":["同じコインを表が初めて出るまで投げ続けます。そのときまでに投げた回数が幾何分布です。","表の確率0.3なら、平均 1 ÷ 0.3 ≈ 3.3回で初めて表が出ます。"],
+"geometric>negbin":["「初めての成功まで」をr回つなげると「r番目の成功まで」になります。r = 1なら幾何分布と同じです。","成功確率0.5で、3番目の成功までに経験する失敗数の平均は 3 × 0.5 ÷ 0.5 = 3回です。"],
+"negbin>poisson":["成功をとても多く集め、失敗がとても少なくなると、平均の失敗数λ一つだけが残ります。その形がポアソンです。","r = 1000、p = 0.996なら、平均失敗数 λ = 1000 × 0.004 = 4で、ポアソン(4)とほぼ同じです。"],
+"beta>betabinom":["店ごとに購買率pが少しずつ違い、そのpがベータ分布に従うとみなします。その上で客n人のうち購入した人数を数えるとベータ二項になります。","購買率が店ごとに揺れる分、同じ平均の二項よりも結果は広く散らばります。"],
+"betabinom>binomial":["α + βがとても大きくなると、購買率pは一つの値に強く集まり、揺れなくなります。すると通常の二項と同じになります。","α = 300、β = 700ならpはほぼ0.3に固定され、二項(n, 0.3)と区別しにくくなります。"],
+"betabinom>discunif":["α = β = 1なら、成功確率pは0と1の間のどこでも同じように起こり得ます。その結果、成功数0、1、…、nがすべて同じ確率になります。","n = 10なら、成功数0〜10がそれぞれ1/11 ≈ 0.091で等しくなります。"],
+"hypergeom>binomial":["箱がとても大きいと、何個取り出しても残りの割合はほとんど変わりません。取り出したものを戻したのと同じになり、二項になります。","ボール10,000個のうち赤が30%のとき、10個を取り出すなら、戻しても戻さなくても確率は小数第3位までほぼ同じです。"],
+"binomial>poisson":["試行回数はとても多いのに成功はとてもまれなら、平均回数λ = np一つで形が決まります。それがポアソンです。","n = 1000、p = 0.004の二項とポアソン(4)の確率の差は0.0004より小さくなります。"],
+"binomial>normal":["試行回数が多くなると、棒グラフの輪郭は釣鐘型になります。平均np、分散np(1 − p)の正規で置き換えて計算できます。","コインを100回投げると、表の数はおよそ正規(50, 25)、つまり50 ± 10の中に約95%が入ります。np と n(1 − p) がどちらも10以上なら、よく合います。"],
+"poisson>normal":["平均件数λが大きくなると、ポアソンも釣鐘型になります。平均と分散がどちらもλです。","1日の平均100件なら、およそ正規(100, 100)、つまり80〜120件の範囲がよく見られる範囲です。"],
+"poisson>exponential":["ポアソンは「1時間に何回来るか」を数え、指数は「次の一回までどれだけ待つか」を測ります。同じ事象の流れを二つの方向から見たものです。","1時間に平均4人来るなら、客の間隔は平均 60 ÷ 4 = 15分の指数分布です。"],
+"normal>lognormal":["正規に従う値Xをeのx乗に変換すると、常に正で右の裾が長い形になります。それが対数正規です。","日々のリターン（正規）が掛け合わさって積み上がった株価は、対数正規に近くなります。"],
+"lognormal>normal":["対数正規に従う値の対数をとると、再び正規になります。そのため所得や価格は対数をとってから正規の道具で分析します。","所得 100万、1,000万、1億は、対数で見ると等間隔に並ぶ値になります。"],
+"normal>stdnormal":["平均を引いて標準偏差で割ると、「平均から標準偏差何個分離れたか」だけが残ります。単位が消え、Z表一つで計算できます。","身長180cm、平均170cm、標準偏差5cmなら Z = (180 − 170) ÷ 5 = 2 です。"],
+"stdnormal>chisq":["標準正規の値をν個取り、それぞれ二乗して足し合わせるとカイ二乗になります。二乗なので負の値はなく、右に広がります。","自由度4なら二乗4個の和で、平均は4です。標本分散がこの分布に従います。"],
+"stdnormal>t":["tは、Zを分子に置き、「推定した標準偏差」を分母に置いた値です。Zがtの材料の一つです。","分母が揺れる分、tの裾はZより厚くなります。自由度10での両側5%の境界は2.228です（Zは1.96）。"],
+"chisq>t":["母標準偏差がわからないと、標本から推定します。その推定値がカイ二乗に従って揺れるため分母が揺れ、Zの代わりにtになります。","t = Z ÷ √(χ²/ν)。自由度が大きいほど分母は1に近づきます。"],
+"chisq>f":["二つのカイ二乗をそれぞれの自由度で割ってから比をとるとFになります。二群の散らばりを比べるときに使います。","三つのクラスの成績の分散分析では、「クラス間の散らばり ÷ クラス内の散らばり」がFです。"],
+"t>f":["t値を二乗するとF(1, ν)になります。そのため二群のt検定とF検定は同じ結論を出します。","自由度10：tの境界2.228を二乗すると4.96で、F(1, 10)の5%の境界と同じです。"],
+"t>stdnormal":["自由度が大きくなると標準偏差の推定が正確になり、tはZと同じになります。","両側5%の境界：自由度10は2.228、30は2.042、無限大は1.960です。"],
+"t>cauchy":["自由度1のt分布がそのままコーシーです。tの中で最も裾が厚いものです。","裾が厚すぎて、平均が定まりません。"],
+"stdnormal>cauchy":["標準正規を二つ割ると、分母が0の近くのとき非常に大きな値が飛び出します。その結果がコーシーです。","標本をどれだけ多く集めても、平均がひとつの値に集まらない代表的な例です。"],
+"chisq>normal":["自由度が大きいと、カイ二乗も釣鐘型になります。平均ν、分散2νの正規で近似できます。","自由度100なら、およそ正規(100, 200)、つまり100 ± 28の中に約95%が入ります。"],
+"gamma>chisq":["カイ二乗はガンマ分布の一種です。ガンマの形 r = ν/2、比率 λ = 1/2とするとカイ二乗νになります。","カイ二乗(4) = ガンマ(r = 2, λ = 0.5)です。"],
+"gamma>exponential":["ガンマは「r番目の事象まで待った時間」です。r = 1なら「最初の事象まで」、つまり指数分布です。","r = 1、λ = 4（1時間に4件）なら、平均15分待つ指数分布です。"],
+"exponential>gamma":["指数の待ち時間をr個つなげて足すと、r番目の事象までにかかった時間になります。それがガンマです。","客の間隔が平均15分なら、3番目の客までの平均は45分です。"],
+"gamma>normal":["待ち時間を非常に多く足し合わせると（rが大きいと）、和は釣鐘型になります。中心極限定理です。","r = 100、λ = 1なら、およそ正規(100, 100)です。"],
+"gamma>beta":["二つのガンマ X、Y があるとき、X ÷ (X + Y) は「全体のうちXの割合」です。0と1の間の比率になるのでベータになります。","X ~ ガンマ(2)、Y ~ ガンマ(5)なら、X/(X + Y)はベータ(2, 5)で、平均は2/7 ≈ 0.29です。"],
+"exponential>weibull":["指数は故障率が常に一定です。時間の目盛りを変形させる（k乗根をとる）と、故障率が時間とともに変わるワイブルになります。k = 1なら指数そのままです。","k > 1なら使うほど故障しやすくなり（老化）、k < 1なら初期に多く故障します。"],
+"exponential>laplace":["二つの指数待ち時間の差 X₁ − X₂ は、0の近くが尖り両側が対称なラプラス分布になります。","絶対値をとった |X₁ − X₂| は、再び指数分布になります。元の図の表記はこの点で誤りでした。"],
+"uniform>exponential":["0〜1の一様乱数Uを −ln U ÷ λ に変換すると、指数の乱数になります。コンピュータが様々な分布の乱数を作る基本的な方法（逆変換）です。","U = 0.5、λ = 2なら −ln 0.5 ÷ 2 ≈ 0.35 です。"],
+"beta>uniform":["α = β = 1ならベータの曲線が平らになり、0〜1の一様になります。「何もわからない」という事前分布として使います。","転換率がまったくわからないときは、ベータ(1, 1)から出発し、データで更新します。"],
+"beta>normal":["αとβが大きくなる（データが多く集まる）と、ベータは狭い釣鐘型になります。正規で近似できます。","1,000人中300人が購入したなら、ベータ(301, 701)は平均0.30付近の狭い釣鐘型です。"],
+"discunif>uniform":["1〜nのうち一つを選んでnで割ると、nが大きくなるほど目盛りが細かくなり、0〜1の連続一様になります。","n = 1000なら、0.001刻みの値がほぼ0〜1全体を一様に埋めます。"],
+"chisq>exponential":["自由度2のカイ二乗は、形が指数とまったく同じです（λ = ½）。検定の分布と待ち時間の分布がここで直接出会います。","χ²(2)の平均は2で、指数（λ = ½）の平均1 ÷ ½も2です。"],
+"exponential>chisq":["指数の待ち時間Xに2λを掛けると、自由度2のカイ二乗になります。寿命データの信頼区間をカイ二乗表で求める根拠です。","λ = 0.5の寿命Xに2λ = 1を掛けると、そのままχ²(2)です。"],
+"exponential>uniform":["指数のXをe^(−λX)に変えると0〜1の一様分布になります。−ln U ÷ λ（逆変換サンプリング）を逆に回したもので、確率積分変換と呼ばれます。","λ = 2、X = 0.35ならe^(−0.7) ≈ 0.50で、ちょうど中央値の位置です。"],
+"laplace>exponential":["中心が0のラプラスから符号を取る（|X|）と指数になります。両側の裾の片方を折り重ねたのと同じです。","ラプラス(0, b = 2)の|X|は指数（λ = ½）で、平均2です。"],
+"f>chisq":["分母の自由度ν₂がとても大きいと分母は1に近づき、ν₁FがカイがΧ²(ν₁)になります。標本が大きいとF検定とカイ二乗（ワルド）検定は同じ答えになります。","F(3, 10000)の上側5%の値 ≈ 2.61、×3 = 7.82で、χ²(3)の7.81とほぼ同じです。"],
+"stdnormal>normal":["標準正規Zにσを掛けてμを足せば、どんな正規分布も作れます。VAEがノイズZだけを引き、μ、σを学習させる再パラメータ化トリックがまさにこの式です。","Z = 1.0、μ = 170、σ = 6ならX = 176です。"],
+"weibull>exponential":["ワイブル寿命を(X/λ)^kで伸ばすと、故障率一定の指数(1)に戻ります。ワイブル確率紙（グラフ用紙）がこの変換を使います。","k = 2、λ = 10でX = 10なら(10/10)² = 1で、指数(1)の平均と同じです。"],
+};
+
+/* ---------- edges ---------- */
+const EDGES=[
+["bernoulli","binomial","T","n個を足す","個々の試行を回数にまとめる"],
+["bernoulli","geometric","T","初めての成功まで繰り返す","成功までにかかった試行数"],
+["geometric","negbin","T","r個を足す（r=1なら幾何）","r回目の成功まで待つ"],
+["negbin","poisson","L","r→∞, p→1, r(1−p)=λ","過分散がなくなるとポアソン"],
+["beta","betabinom","T","pがPoisson/Beta上の二項（混合）","確率が集団ごとに違うとき"],
+["betabinom","binomial","L","α+β→∞, α/(α+β)=p","確率の差がなくなると二項"],
+["betabinom","discunif","T","α=β=1（0〜nが一様）","どの回数も同じように起こりうる"],
+["hypergeom","binomial","L","N→∞, K/N=p","母集団が大きければ非復元 ≈ 復元"],
+["binomial","poisson","L","n→∞, np=λ","稀な事象の近似"],
+["binomial","normal","L","n→∞, μ=np, σ²=np(1−p)","比率検定の正規近似"],
+["poisson","normal","L","λ→∞, μ=σ²=λ","件数が多いと正規へ"],
+["poisson","exponential","T","事象の間隔","件数と待ち時間は一つの過程の二つの顔"],
+["normal","lognormal","T","Y = eˣ","掛け算の成長"],
+["lognormal","normal","T","X = ln Y","対数変換後に正規で分析"],
+["normal","stdnormal","T","Z = (X−μ)/σ","単位を消して、表一つで計算"],
+["stdnormal","chisq","T","Z₁²+…+Z_ν²","標本分散の分布"],
+["stdnormal","t","T","Z / √(χ²_ν/ν) の分子","σを推定するとき"],
+["chisq","t","T","√(χ²_ν/ν) が分母","σを推定するとき"],
+["chisq","f","T","(χ²₁/ν₁)/(χ²₂/ν₂)","分散二つの比較"],
+["t","f","T","T² ~ F(1, ν)","t検定 = 二集団のF検定"],
+["t","stdnormal","L","ν→∞","標本が大きいとzと同じ"],
+["t","cauchy","T","ν = 1","最も裾の厚いt"],
+["stdnormal","cauchy","T","Z₁ / Z₂","正規同士を割ると平均が消える"],
+["chisq","normal","L","ν→∞","自由度が大きいと正規近似"],
+["gamma","chisq","T","r=ν/2, λ=½","カイ二乗はガンマの一例"],
+["gamma","exponential","T","r = 1","一つの事象をただ待つ"],
+["exponential","gamma","T","r個を足す","r番目の事象まで待つ"],
+["gamma","normal","L","r→∞","和が多ければ正規"],
+["gamma","beta","T","X/(X+Y), X~Γ(α), Y~Γ(β)","全体のうちの比率の分布"],
+["exponential","weibull","T","λ·E^(1/k)（k=1なら指数）","故障率が変わる寿命"],
+["exponential","laplace","T","X₁ − X₂","両側に対称なノイズ"],
+["uniform","exponential","T","−ln U / λ","逆変換サンプリング"],
+["beta","uniform","T","α = β = 1","情報のない事前分布"],
+["beta","normal","L","α, β→∞","データが多いと正規近似"],
+["discunif","uniform","L","n→∞, X/n","格子が細かくなると連続"],
+/* 고급 관계: 「고급 관계 보기」를 켰을 때만 지도에 나타남 */
+["chisq","exponential","T","ν = 2 → 指数（λ = ½）","検定分布と待ち時間分布が出会う点",1],
+["exponential","chisq","T","2λX ~ χ²(2)","寿命データの信頼区間をカイ二乗表で",1],
+["exponential","uniform","T","e^(−λX) ~ U(0, 1)","確率積分変換（逆変換サンプリングの反対）",1],
+["laplace","exponential","T","|X|（μ = 0）→ 指数（1/b）","ラプラスの両側の裾を折る",1],
+["f","chisq","L","ν₁F → χ²(ν₁), ν₂→∞","大標本ではF検定 ≈ カイ二乗検定",1],
+["stdnormal","normal","T","X = μ + σZ","再パラメータ化（VAE）、正規乱数を作る",1],
+["weibull","exponential","T","(X/λ)^k ~ Exp(1)","ワイブル確率紙、寿命データの点検",1]
+].map(([a,b,k,lab,why,adv],i)=>({i,a,b,k,lab,why,adv:!!adv}));
+
+/* ---------- closures: 같은 분포로 되돌아오는 연산 (모두 독립 가정) ---------- */
+const CLOSE=[
+{id:"normal",op:"ΣX",res:"N(Σμ, Σσ²)",easy:"正規同士を足しても正規です。平均同士、分散同士を足せばよいです。",ex:"N(10, 4) + N(20, 9) = N(30, 13)"},
+{id:"poisson",op:"ΣX",res:"Poisson(Σλ)",easy:"店二軒の時間当たり客数を合わせてもポアソンです。",ex:"Poisson(3) + Poisson(5) = Poisson(8)"},
+{id:"chisq",op:"ΣX",res:"χ²(Σν)",easy:"カイ二乗同士を足すと自由度が足し合わさります。検定統計量を区分ごとに合算できる理由です。",ex:"χ²(2) + χ²(3) = χ²(5)"},
+{id:"lognormal",op:"ΠX",res:"LogN(Σμ, Σσ²)",easy:"対数正規同士を掛けても対数正規です。掛け算の成長が何度重なっても同じ形だという意味です。",ex:"毎年の収益率が対数正規なら、10年の累積も対数正規"},
+{id:"exponential",op:"min X",res:"Exp(Σλ)",easy:"部品が複数あるとき、最初に壊れる時点も指数です。故障率は足し合わさります（直列システム、競合リスク）。",ex:"故障率0.1、0.2の部品 → 最初の故障はExp(0.3)、平均3.3"},
+{id:"geometric",op:"min X",res:"Geom(1 − Π(1 − pᵢ))",easy:"複数の人が同時に試すとき、誰かが最初に成功する時点も幾何分布です。",ex:"p = 0.2, 0.3 → 1 − 0.8 × 0.7 = 0.44"},
+{id:"cauchy",op:"X̄（平均）",res:"そのままCauchy(x₀, γ)",easy:"コーシーの標本をどれだけ平均しても、また同じコーシーです。大数の法則が通用しない代表例です。",ex:"n = 1,000,000個の平均も、n = 1個と同じばらつき"},
+{id:"gamma",op:"ΣX（λが同じとき）",res:"Gamma(Σr, λ)",easy:"比率λが同じガンマ同士を足すとrが足し合わさります。λが違うとガンマにはなりません。",ex:"Gamma(2, 1) + Gamma(3, 1) = Gamma(5, 1)",adv:1},
+{id:"cauchy",op:"1/X (x₀ = 0)",res:"Cauchy(0, 1/γ)",easy:"中心が0のコーシーの逆数もコーシーです。0付近の値が大きな値に、大きな値が0付近に入れ替わります。",ex:"Cauchy(0, 2)の逆数はCauchy(0, 0.5)",adv:1}
+];
+
+/* ---------- param table ---------- */
+const PT=[
+["ベルヌーイ","p","stats.bernoulli(p)",""],
+["二項","n, p","stats.binom(n, p)",""],
+["幾何","p（試行数、1から）","stats.geom(p)","1から数える"],
+["負の二項","r、p（失敗数）","stats.nbinom(n=r, p=p)","失敗数を数える"],
+["ベータ二項","n, α, β","stats.betabinom(n, a, b)","scipy 1.4以上"],
+["離散一様","1 … n","stats.randint(1, n+1)","終点を除く"],
+["ポアソン","λ","stats.poisson(mu=λ)",""],
+["超幾何","全体N、成功K、抽出n","stats.hypergeom(M=N, n=K, N=n)","文字の意味が変わる"],
+["正規","μ, σ²","stats.norm(loc=μ, scale=σ)","scaleはσ（分散ではない）"],
+["対数正規","μ, σ","stats.lognorm(s=σ, scale=e^μ)","sとscale"],
+["ベータ","α, β","stats.beta(a, b)",""],
+["一様","a, b","stats.uniform(loc=a, scale=b−a)","終点ではなく幅"],
+["カイ二乗","ν","stats.chi2(df=ν)",""],
+["t","ν","stats.t(df=ν)",""],
+["F","ν₁, ν₂","stats.f(dfn=ν₁, dfd=ν₂)",""],
+["ガンマ","r、λ（比率）","stats.gamma(a=r, scale=1/λ)","scale = 1/λ"],
+["指数","λ（比率）","stats.expon(scale=1/λ)","scale = 1/λ"],
+["コーシー","x₀, γ","stats.cauchy(loc=x₀, scale=γ)",""],
+["ワイブル","k, λ","stats.weibull_min(c=k, scale=λ)","weibull_maxと混同注意"],
+["ラプラス","μ, b","stats.laplace(loc=μ, scale=b)",""]
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const famColor=f=>cssv(FAM[f].v);
+const deg={}; D.forEach(d=>deg[d.id]=0); EDGES.filter(e=>!e.adv).forEach(e=>{deg[e.a]++;deg[e.b]++;});
+
+/* summary */
+(function(){
+  const BE=EDGES.filter(e=>!e.adv), nT=BE.filter(e=>e.k==="T").length, nL=BE.length-nT, nA=EDGES.length-BE.length, nC=CLOSE.filter(c=>!c.adv).length, nCA=CLOSE.length-nC;
+  const hubs=Object.entries(deg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>byId[id].ko+" "+n);
+  $("#summary").innerHTML=
+   `<div class="sumcard"><b>分布</b><span class="big">${D.length}</span> 離散 ${D.filter(d=>d.fam==="count").length} · 連続 ${D.filter(d=>d.fam!=="count").length}</div>\n    <div class="sumcard"><b>関係</b><span class="big">${BE.length}</span> 変換・特殊ケース ${nT} · 極限近似 ${nL} · 上級 +${nA}</div>\n    <div class="sumcard"><b>閉じた関係 (↻)</b><span class="big">${nC}</span> 足し算・掛け算・最小値・平均 · 上級 +${nCA}</div>\n    <div class="sumcard wide"><b>最も多くつながった分布（連結数）</b>${hubs.join(" · ")}</div>\n    <div class="sumcard wide"><b>読み方</b>マップは離散確率分布の世界と連続確率分布の世界に分かれます。二つの世界をつなぐ橋は、ほとんどが正規へ集まる極限です。</div>`;
+})();
+
+/* ---------- 3D relation map: two worlds, 3D charts ---------- */
+const stage=$("#stage");
+let sel=null, showT=true, showL=true, showC=true, showAdv=false, spin=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#v-spin").setAttribute("aria-pressed",String(spin));
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.1,400);
+const world=new THREE.Group(); scene.add(world);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));
+const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(6,14,10); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-8,6,-6); scene.add(dl2);
+const portrait=()=>stage.clientWidth<stage.clientHeight*1.05;
+const defYaw=()=>portrait()?-Math.PI/2:-0.08, defPitch=()=>portrait()?0.9:0.62;
+let yaw=defYaw(), pitch=defPitch(), tYaw=yaw, tPitch=pitch, zoom=1;
+
+/* positions on the floor (x, z) */
+const POS={bernoulli:[-15.5,3],geometric:[-15.5,-3],negbin:[-11.5,-7],hypergeom:[-11.5,7],betabinom:[-11.5,-1],binomial:[-7.5,3],poisson:[-7.5,-3],discunif:[-7.5,-8],
+  normal:[1.5,0],lognormal:[0.5,5],stdnormal:[5.5,3],chisq:[9.5,2],t:[7.5,7],f:[11.5,6],cauchy:[3.5,8.5],gamma:[9.5,-3],exponential:[12.5,-7],weibull:[15.5,-3.5],laplace:[15.5,-10],beta:[4.5,-5],uniform:[7.5,-9.5]};
+D.forEach(d=>{ const p=POS[d.id]; d.pos=[p[0],0,p[1]]; d.disc=d.fam==="count"; });
+
+/* two worlds */
+const WORLDS=[{key:"disc",title:"離散確率分布の世界",sub:"値を一つ、二つと数えられる · 棒（確率質量）",x0:-18,x1:-5,z0:-10.5,z1:9.5,col:"--f-count"},
+              {key:"cont",title:"連続確率分布の世界",sub:"区間上のどの値も測れる · 曲線（確率密度）",x0:-2,x1:18,z0:-12.5,z1:11,col:"--f-normal"}];
+WORLDS.forEach(w=>{
+  const g=new THREE.BoxGeometry(w.x1-w.x0,0.3,w.z1-w.z0);
+  w.mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({transparent:true,opacity:0.22,depthWrite:false}));
+  w.mesh.position.set((w.x0+w.x1)/2,-0.32,(w.z0+w.z1)/2); world.add(w.mesh);
+  w.edge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({transparent:true,opacity:0.7}));
+  w.edge.position.copy(w.mesh.position); world.add(w.edge);
+  const el=document.createElement("div"); el.className="worldlbl"; el.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>`; stage.appendChild(el);
+  w.el=el; w.v=new THREE.Vector3(w.x0+0.3,0,w.z0);
+});
+
+/* 3D chart for each distribution */
+const CW=2.8, CHT=2.3, DEP=0.55;
+const CARD_V={beta:2,uniform:1};
+function chartSeries(d){
+  const sw=d.sw, [x0,x1]=sw.xr;
+  const vals=sw.vals; const v=(d.id in CARD_V)?CARD_V[d.id]:vals[Math.floor(vals.length/2)];
+  const fn=d.id==="stdnormal"?((x)=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)):sw.fn;
+  const pts=[];
+  if(sw.disc){ for(let k=Math.ceil(x0);k<=Math.floor(x1);k++) pts.push([k,fn(k,v)]); }
+  else { for(let j=0;j<=90;j++){const x=x0+(x1-x0)*j/90; pts.push([x,fn(x,v)]);} }
+  let cap=0; pts.forEach(([x,y])=>{ if(isFinite(y)&&(sw.disc||x>=x0+0.06*(x1-x0))) cap=Math.max(cap,y); });
+  if(!sw.disc) cap*=1.12; if(!(cap>0)) cap=1;
+  return {pts,cap,x0,x1,disc:sw.disc};
+}
+const nodeObj={};
+D.forEach(d=>{
+  const root=new THREE.Group(); root.position.set(...d.pos); world.add(root);
+  const bb=new THREE.Group(); root.add(bb);           // billboard (turns to face the viewer)
+  const mats=[];
+  const ped=new THREE.Mesh(new THREE.BoxGeometry(CW+0.4,0.16,DEP+0.5),new THREE.MeshLambertMaterial({transparent:true}));
+  ped.position.y=-0.08; bb.add(ped); mats.push(ped.material);
+  const chart=new THREE.Group(); bb.add(chart);
+  const s=chartSeries(d); const H=y=>Math.max(0,Math.min(isFinite(y)?y:s.cap,s.cap))/s.cap*CHT;
+  const cmat=new THREE.MeshLambertMaterial({transparent:true,opacity:0.95}); mats.push(cmat);
+  if(s.disc){
+    const span=s.x1-s.x0+1, bw=CW/span*0.72;
+    s.pts.forEach(([k,y])=>{ const h=H(y); if(h<0.02)return; const m=new THREE.Mesh(new THREE.BoxGeometry(bw,h,DEP),cmat); m.position.set(-CW/2+((k-s.x0)+0.5)/span*CW,h/2,0); chart.add(m); });
+  } else {
+    const X=x=>-CW/2+(x-s.x0)/(s.x1-s.x0)*CW;
+    const shape=new THREE.Shape(); shape.moveTo(X(s.pts[0][0]),0); s.pts.forEach(([x,y])=>shape.lineTo(X(x),H(y))); shape.lineTo(X(s.pts[s.pts.length-1][0]),0); shape.lineTo(X(s.pts[0][0]),0);
+    const g=new THREE.ExtrudeGeometry(shape,{depth:DEP,bevelEnabled:false,steps:1}); g.translate(0,0,-DEP/2);
+    chart.add(new THREE.Mesh(g,cmat));
+    const top=new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.pts.map(([x,y])=>new THREE.Vector3(X(x),H(y)+0.01,DEP/2+0.01))),new THREE.LineBasicMaterial({transparent:true}));
+    chart.add(top); mats.push(top.material);
+  }
+  const el=document.createElement("button");
+  el.className="lbl"; el.type="button"; el.innerHTML=esc(d.ko)+(CLOSE.some(c=>c.id===d.id&&!c.adv)?'<span class="cl" title="Closed relation exists">↻</span>':"")+"<small>"+esc(d.sym)+"</small>";
+  el.setAttribute("aria-label",d.ko+" 分布を選ぶ");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; select(d.id,false);});
+  stage.appendChild(el);
+  nodeObj[d.id]={root,bb,chart,ped,cmat,mats,el,d};
+});
+
+/* edges: inside a world → straight path on the floor; between worlds → arched bridge */
+const edgeObj=[];
+EDGES.forEach(e=>{
+  const da=byId[e.a], db=byId[e.b];
+  const A=new THREE.Vector3(da.pos[0],0.06,da.pos[2]), B=new THREE.Vector3(db.pos[0],0.06,db.pos[2]);
+  const dir=B.clone().sub(A).normalize(); const bridge=da.disc!==db.disc;
+  const s=A.clone().add(dir.clone().multiplyScalar(1.7)), t=B.clone().sub(dir.clone().multiplyScalar(1.7));
+  let pts, conePos, coneDir, mid;
+  if(bridge){
+    const c=s.clone().lerp(t,0.5); c.y=5.5+0.08*s.distanceTo(t);
+    const curve=new THREE.QuadraticBezierCurve3(s,c,t); pts=curve.getPoints(60);
+    conePos=curve.getPoint(0.62); coneDir=curve.getTangent(0.62).normalize(); mid=curve.getPoint(0.5);
+  } else { pts=[s,t]; conePos=s.clone().lerp(t,0.62); coneDir=dir; mid=s.clone().lerp(t,0.5); }
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const mat=e.k==="T"?new THREE.LineBasicMaterial({transparent:true,opacity:0.9})
+                     :new THREE.LineDashedMaterial({transparent:true,opacity:0.95,dashSize:0.4,gapSize:0.26});
+  const line=new THREE.Line(geo,mat); if(e.k==="L") line.computeLineDistances(); world.add(line);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.6,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0.95}));
+  cone.position.copy(conePos); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),coneDir); world.add(cone);
+  const el=document.createElement("button"); el.type="button"; el.className="ebtn "+e.k; el.textContent=(bridge?"橋 · ":"")+e.lab;
+  el.setAttribute("aria-label",byId[e.a].ko+" → "+byId[e.b].ko+" 関係の説明を見る");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; openEdge(e);});
+  stage.appendChild(el);
+  edgeObj.push({e,line,cone,el,mid,bridge});
+});
+
+/* closure rings: 받침대를 두른 고리 */
+const ringObj={};
+[...new Set(CLOSE.map(c=>c.id))].forEach(id=>{
+  const d=byId[id];
+  const m=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.07,8,64),new THREE.MeshBasicMaterial({transparent:true,opacity:0.9}));
+  m.rotation.x=Math.PI/2; m.position.set(d.pos[0],0.04,d.pos[2]); world.add(m);
+  ringObj[id]={mesh:m,basic:CLOSE.some(c=>c.id===id&&!c.adv)};
+});
+function applyTheme(){
+  const cT=new THREE.Color(cssv("--transform")), cL=new THREE.Color(cssv("--limit")), ink=new THREE.Color(cssv("--ink")), surf=new THREE.Color(cssv("--surface"));
+  WORLDS.forEach(w=>{const c=new THREE.Color(cssv(w.col)); w.mesh.material.color=c; w.edge.material.color=c.clone();});
+  D.forEach(d=>{const n=nodeObj[d.id]; const c=new THREE.Color(famColor(d.fam)); n.cmat.color=c; n.ped.material.color=surf.clone().lerp(c,0.25);
+    n.mats.forEach(m=>{ if(m.isLineBasicMaterial) m.color=ink.clone(); });});
+  edgeObj.forEach(o=>{const c=o.e.k==="T"?cT:cL;o.line.material.color=c.clone();o.cone.material.color=c.clone();});
+  const cC=new THREE.Color(cssv("--closure")); Object.values(ringObj).forEach(r=>r.mesh.material.color=cC.clone());
+  if(ribbon) ribbon.rebuild();
+}
+let selEdge=null;
+function refreshVisibility(){
+  const nb=new Set();
+  if(selEdge){ nb.add(selEdge.a); nb.add(selEdge.b); }
+  else if(sel){nb.add(sel); EDGES.forEach(e=>{if(e.adv&&!showAdv)return; if(e.a===sel)nb.add(e.b); if(e.b===sel)nb.add(e.a);});}
+  const any=!!(sel||selEdge);
+  edgeObj.forEach(o=>{
+    const vis=(o.e.k==="T"?showT:showL)&&(!o.e.adv||showAdv);
+    const on=selEdge?o.e===selEdge:(!sel||o.e.a===sel||o.e.b===sel);
+    o.line.visible=o.cone.visible=vis;
+    o.line.material.opacity=on?0.95:0.08; o.cone.material.opacity=on?0.95:0.08;
+    o.el.style.display=(vis&&on)?"block":"none";
+    o.el.classList.toggle("dot",!any);
+    o.el.classList.toggle("on",o.e===selEdge);
+  });
+  Object.entries(ringObj).forEach(([id,r])=>{ r.mesh.visible=showC&&(r.basic||showAdv); r.mesh.material.opacity=(selEdge?false:(!sel||sel===id))?0.9:0.12; });
+  D.forEach(d=>{const n=nodeObj[d.id];const on=!any||nb.has(d.id);
+    n.mats.forEach(m=>m.opacity=on?(m===n.cmat?0.95:1):0.14);
+    const hl=d.id===sel||(selEdge&&nb.has(d.id));
+    n.cmat.emissive=new THREE.Color(hl?famColor(d.fam):"#000000"); n.cmat.emissiveIntensity=hl?0.35:0;
+    n.el.classList.toggle("dim",!on); n.el.classList.toggle("sel",!!hl);
+    n.root.scale.setScalar(d.id===sel?1.3:(hl?1.15:1));});
+}
+function miniChart(cv,d){
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||150, H=cv.clientHeight||90; cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const s=chartSeries(d), fc=famColor(d.fam); const L=6,R=W-6,T=6,B=H-8;
+  const X=x=>L+(x-s.x0)/(s.x1-s.x0)*(R-L), Y=y=>B-Math.min(isFinite(y)?y:s.cap,s.cap)/s.cap*(B-T);
+  g.strokeStyle=cssv("--line"); g.beginPath(); g.moveTo(L,B+.5); g.lineTo(R,B+.5); g.stroke();
+  if(s.disc){ const span=s.x1-s.x0+1, bw=Math.max(2,(R-L)/span*0.7); s.pts.forEach(([k,y])=>{const px=L+((k-s.x0)+0.5)/span*(R-L); g.fillStyle=fc; g.fillRect(px-bw/2,Y(y),bw,B-Y(y));}); }
+  else { g.beginPath(); g.moveTo(X(s.pts[0][0]),B); s.pts.forEach(([x,y])=>g.lineTo(X(x),Y(y))); g.lineTo(X(s.pts[s.pts.length-1][0]),B); g.closePath(); g.globalAlpha=.3; g.fillStyle=fc; g.fill(); g.globalAlpha=1;
+    g.beginPath(); s.pts.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))); g.strokeStyle=fc; g.lineWidth=2.5; g.stroke(); }
+}
+function openEdge(e){
+  sel=null; selEdge=e; spin=false; $("#v-spin").setAttribute("aria-pressed","false");
+  refreshVisibility(); renderIndex(); renderInfobar();
+  const A=byId[e.a], B=byId[e.b], ez=EASY[e.a+">"+e.b]||["",""]; const bridge=A.fam==="count"&&B.fam!=="count";
+  const box=$("#edgebox"); box.hidden=false;
+  box.innerHTML=`<div class="ebhead"><span class="kind ${e.k}">${e.k==="T"?"변환·특수 경우":"극한 근사"}</span>${e.adv?'<span class="adv">고급</span>':""}${bridge?'<span class="kind B">두 세계를 잇는 다리</span>':""}<b>${esc(A.ko)} → ${esc(B.ko)}</b><span class="sp"></span><button class="chip" id="ebclose">閉じる</button></div>\n  <div class="ebflow"><figure><canvas id="ebA"></canvas><figcaption>${esc(A.ko)} <small>${esc(A.sym)}</small></figcaption></figure>\n  <div class="ebarrow ${e.k}"><span>${esc(e.lab)}</span><i>→</i></div>\n  <figure><canvas id="ebB"></canvas><figcaption>${esc(B.ko)} <small>${esc(B.sym)}</small></figcaption></figure></div>\n  <dl class="ebdl"><dt>条件</dt><dd class="mono">${esc(e.lab)}</dd><dt>やさしく言うと</dt><dd>${esc(ez[0])}</dd><dt>数字で見ると</dt><dd>${esc(ez[1])}</dd><dt>どこに使う</dt><dd>${esc(e.why)}</dd></dl>\n  <div class="ebnote">${e.k==="T"?"실선(변환·특수 경우): 조건을 지키면 <b>정확히</b> 같은 분포가 됩니다.":"점선(극한 근사): 조건이 끝까지 가야 같아지고, 중간 단계에서는 <b>비슷해지는</b> 것입니다."}</div>\n  <div class="ebbtns"><button class="chip" data-go="${A.id}">${esc(A.ko)} 辞書カード</button><button class="chip" data-go="${B.id}">${esc(B.ko)} 辞書カード</button></div>`;
+  miniChart($("#ebA"),A); miniChart($("#ebB"),B);
+  if(innerWidth<700) box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("#ebclose").onclick=()=>closeEdge();
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+function closeEdge(){ selEdge=null; const box=$("#edgebox"); if(box){box.hidden=true; box.innerHTML="";} refreshVisibility(); renderInfobar(); }
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+function camDist(){ const a=camera.aspect; const base=a<1.05?Math.max(36,13.8/(0.384*a)):Math.max(30,22.5/(0.384*a)); return base/zoom; }
+const tmp=new THREE.Vector3();
+function place(el,v,dx,dy){
+  tmp.copy(v).applyMatrix4(world.matrixWorld).project(camera);
+  if(tmp.z>1){el.style.visibility="hidden";return;}
+  el.style.visibility="visible";
+  const x=(tmp.x*0.5+0.5)*stage.clientWidth, y=(-tmp.y*0.5+0.5)*stage.clientHeight;
+  el.style.transform=`translate(${Math.round(x+dx(el))}px,${Math.round(y+dy(el))}px)`;
+}
+const baseV=new THREE.Vector3();
+function frame(){
+  if(spin&&!dragging) tYaw+=0.0018;
+  yaw+=(tYaw-yaw)*0.12; pitch+=(tPitch-pitch)*0.12;
+  world.rotation.set(pitch,yaw,0);
+  D.forEach(d=>{ nodeObj[d.id].bb.rotation.y=-yaw; });
+  camera.position.set(0,0,camDist()); camera.lookAt(0,0,0);
+  world.updateMatrixWorld();
+  renderer.render(scene,camera);
+  D.forEach(d=>{const n=nodeObj[d.id]; baseV.set(d.pos[0],-0.2,d.pos[2]); place(n.el,baseV,el=>-el.offsetWidth/2,()=>4);});
+  edgeObj.forEach(o=>{ if(o.el.style.display==="block") place(o.el,o.mid,el=>-el.offsetWidth/2,el=>-el.offsetHeight/2);});
+  WORLDS.forEach(w=>{ w.v.z=portrait()?w.z1:w.z0; place(w.el,w.v,()=>0,el=>-el.offsetHeight-4); });
+  requestAnimationFrame(frame);
+}
+/* drag */
+let dragging=false, px=0, py=0, pid=null, moved=0;
+stage.addEventListener("pointerdown",e=>{ dragging=true;pid=e.pointerId;px=e.clientX;py=e.clientY;moved=0;stage.classList.add("dragging");});
+window.addEventListener("pointermove",e=>{ if(!dragging||e.pointerId!==pid)return; const dx=e.clientX-px,dy=e.clientY-py; px=e.clientX;py=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  tYaw+=dx*0.008; if(e.pointerType!=="touch") tPitch=Math.max(0.05,Math.min(1.45,tPitch+dy*0.006)); });
+const endDrag=()=>{dragging=false;pid=null;stage.classList.remove("dragging");};
+window.addEventListener("pointerup",endDrag); window.addEventListener("pointercancel",endDrag);
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(0.6,Math.min(3,zoom*Math.exp(-e.deltaY*0.0012)));},{passive:false});
+stage.addEventListener("click",e=>{ if(e.target.closest(".lbl,.ebtn")||moved>=6)return; if(selEdge) closeEdge(); else if(sel) select(null); });
+
+$("#t-T").onclick=function(){showT=!showT;this.setAttribute("aria-pressed",showT);refreshVisibility();};
+$("#t-L").onclick=function(){showL=!showL;this.setAttribute("aria-pressed",showL);refreshVisibility();};
+$("#t-C").onclick=function(){showC=!showC;this.setAttribute("aria-pressed",showC);refreshVisibility();};
+$("#t-A").onclick=function(){showAdv=!showAdv;this.setAttribute("aria-pressed",showAdv);if(selEdge&&selEdge.adv&&!showAdv)closeEdge(); refreshVisibility(); renderInfobar(); if(sel)renderDetail();};
+const nearTurn=v=>Math.round((tYaw-v)/(2*PI))*2*PI+v;
+$("#v-front").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=defPitch();};
+$("#v-side").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=1.42;};
+$("#v-spin").onclick=function(){spin=!spin;this.setAttribute("aria-pressed",spin);};
+$("#v-reset").onclick=()=>select(null);
+$("#axisnote").innerHTML="<b>二つの世界</b> 離散確率分布の世界（棒）と連続確率分布の世界（曲線）に分かれています。<b>橋</b> 二つの世界をつなぐ空中のアーチは、離散分布が極限で連続分布になるもの（二項 → 正規）や、一つの過程の二つの顔である関係（ポアソン → 指数）です。<b>操作</b> ドラッグで回す、ホイールで拡大、名札を押して分布を選ぶ、<b>線上の点（または条件表示）を押して関係の説明</b>。スマホでは左右にスワイプして回し、「上から見る」で全体の配置を見られます。";
+
+/* ---------- dictionary index & detail ---------- */
+const TB="tables.html";
+const TABLE={stdnormal:["z","Z表（標準正規分布表）","z値を入れると左側の面積を表から探してくれます。"],
+  normal:["z","Z表での読み方（標準化してから）","Z = (X − μ)/σに変えてから、Z表で読みます。"],
+  t:["t","t表","自由度と裾の面積で境界値を探します。片側・両側の頭が一緒にあります。"],
+  chisq:["c","χ²表（カイ二乗分布表）","自由度と右側の裾の面積で境界値を探します。"],
+  f:["f","F表","αごとの表で分子・分母の自由度から境界値を探します。"]};
+const tableLink=id=>({z:"table_z.html",t:"table_t.html",c:"table_chi2.html",f:"table_f.html"})[TABLE[id][0]]||TB;
+let famFilter=null;
+function renderFamChips(){
+  $("#famchips").innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="chip" data-fam="${k}" aria-pressed="${famFilter===k}"><span class="dot" style="background:var(${f.v})"></span>${f.ko}</button>`).join("");
+  $("#famchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{famFilter=famFilter===b.dataset.fam?null:b.dataset.fam;renderFamChips();renderIndex();});
+}
+function renderIndex(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.filter(d=>(!famFilter||d.fam===famFilter)&&(!q||[d.ko,d.en,d.sym,d.short,d.story,d.uses.join(" "),d.py].join(" ").toLowerCase().includes(q)));
+  $("#index").innerHTML=list.length?list.map(d=>`<button class="ix" data-id="${d.id}" style="--fc:var(${FAM[d.fam].v})" aria-current="${d.id===sel}"><span class="n">${esc(d.ko)}</span><span class="e">${esc(d.en)}</span>${TABLE[d.id]?'<span class="tbadge">분포표</span>':""}<div class="s">${esc(d.short)}</div></button>`).join(""):`<p class="none">探している分布はありません。別の言葉で探してみてください。</p>`;
+  $("#index").querySelectorAll(".ix").forEach(b=>b.onclick=()=>select(b.dataset.id,true));
+}
+$("#q").addEventListener("input",renderIndex);
+
+function relBtn(e,dir){
+  const other=dir==="out"?e.b:e.a; const d=byId[other];
+  return `<button class="rel ${e.k}" data-go="${other}"><span class="k">${dir==="out"?"→ ":"← "}${esc(d.ko)}</span><span class="c">${esc(e.lab)}</span>${e.adv?'<span class="adv">고급</span>':""}</button>`;
+}
+function linkList(keys){
+  if(!keys.length) return `<p class="none">まだ関連する解説がありません。後続コンテンツの候補です。</p>`;
+  return `<ul class="mylinks">${keys.map(k=>`<li><a href="${C[k][0]}">${esc(C[k][1])}<span>${esc(C[k][2])}</span></a></li>`).join("")}</ul>`;
+}
+function renderDetail(){
+  const box=$("#detail");
+  if(!sel){ box.innerHTML=`<p class="none" style="margin:0">上の一覧か3Dマップで分布を選ぶと、この場所に辞書カードが開きます。</p>`; if(ribbon) ribbon.clear(); return; }
+  const d=byId[sel]; const okE=e=>!e.adv||showAdv; const out=EDGES.filter(e=>e.a===d.id&&okE(e)), inn=EDGES.filter(e=>e.b===d.id&&okE(e));
+  const hidA=EDGES.filter(e=>e.adv&&!showAdv&&(e.a===d.id||e.b===d.id)).length+CLOSE.filter(c=>c.adv&&!showAdv&&c.id===d.id).length;
+  const cls=CLOSE.filter(c=>c.id===d.id&&(!c.adv||showAdv));
+  box.style.setProperty("--fc",`var(${FAM[d.fam].v})`);
+  box.innerHTML=`\n  <div class="dhead"><h2>${esc(d.ko)}分布</h2><span class="sym">${esc(d.sym)}</span><span class="fam">${FAM[d.fam].ko}</span><span class="sym" style="font-family:var(--body)">${esc(d.en)}</span></div>\n  <div class="dgrid">\n    <div>\n      <p class="story">${esc(d.story)}</p>\n      <dl class="facts"><dt>値の範囲</dt><dd>${esc(d.sup)}</dd><dt>${d.fam==="count"?"확률질량":"확률밀도"}</dt><dd>${esc(d.f)}</dd><dt>平均</dt><dd>${esc(d.mean)}</dd><dt>分散</dt><dd>${esc(d.vr)}</dd></dl>\n      <div class="subh">この分布から出る道</div>\n      <div class="rels">${out.length?out.map(e=>relBtn(e,"out")).join(""):'<span class="none">없음</span>'}</div>\n      <div class="subh">この分布へ入る道</div>\n      <div class="rels">${inn.length?inn.map(e=>relBtn(e,"in")).join(""):'<span class="none">없음</span>'}</div>\n      ${cls.length?`<div class="subh">자기 자신으로 돌아오는 길 (↻ 닫힘)</div><div class="rels">${cls.map(c=>`<span class="rel C" title="${esc(c.easy)}"><span class="k">↻ ${esc(c.op)}</span><span class="c">→ ${esc(c.res)}</span>${c.adv?'<span class="adv">고급</span>':""}</span>`).join("")}</div><p class="none" style="margin:4px 0 0;font-size:13px">${esc(cls[0].easy)}</p>`:""}\n      ${hidA?`<p class="none" style="margin:6px 0 0;font-size:13px">고급 관계 ${hidA}개가 더 있습니다. 지도 위 「고급 관계 보기」를 켜면 보입니다.</p>`:""}\n      ${TABLE[d.id]?`<div class="subh">2편 분포표 바로 가기</div><a class="tablego" href="${tableLink(d.id)}"><b>${esc(TABLE[d.id][1])} →</b><span>${esc(TABLE[d.id][2])}</span></a>`:""}\n      <div class="subh">どこに使うか</div>\n      <ul class="uses">${d.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>\n    </div>\n    <div>\n      <div class="subh">3D形状の地形 · パラメータを変えながら</div>\n      <div id="ribbonbox"><div id="ribbon"></div><div class="rcap" id="rcap"></div></div>\n    </div>\n  </div>\n  <div class="dgrid" style="margin-top:6px">\n    <div>\n      <div class="subh">Python呼び出し（scipy.stats）</div>\n      <div class="codebox"><button class="copy" data-copy="py-${d.id}">コピー</button><pre id="py-${d.id}">from scipy import stats\nimport numpy as np\n\n${esc(d.py)}</pre></div>\n    </div>\n    <div>\n      <div class="subh">生成AIのプロンプト例</div>\n      <div class="codebox prompt"><button class="copy" data-copy="pr-${d.id}">コピー</button><pre id="pr-${d.id}">${esc(d.pr)}</pre></div>\n      <div class="subh">一緒に見る自分のコンテンツ</div>\n      ${linkList(d.links)}\n    </div>\n  </div>`;
+  box.querySelectorAll(".rel").forEach(b=>b.onclick=()=>select(b.dataset.go,false));
+  wireCopy(box);
+  ribbon.mount($("#ribbon"),d);
+}
+function renderInfobar(){
+  const ib=$("#infobar");
+  if(selEdge){ib.innerHTML=`<span class="none">関係の説明を見ています。マップの空いた場所を押すか「閉じる」を押すと戻ります。</span>`;return;}
+  if(!sel){ib.innerHTML=`<span class="none">分布の名札を押すと関係が、線上の点を押すとその関係の条件説明が出ます。</span>`;return;}
+  const d=byId[sel]; const n=EDGES.filter(e=>(!e.adv||showAdv)&&(e.a===sel||e.b===sel)).length;
+  ib.innerHTML=`<span class="dot" style="background:var(${FAM[d.fam].v})"></span><span><span class="nm">${esc(d.ko)}</span> · ${esc(d.short)} · 関係 ${n}件</span><span class="sp"></span>${TABLE[sel]?`<a class="chip tablechip" href="${tableLink(sel)}">${esc(TABLE[sel][1])} →</a>`:`<span class="none" style="font-size:13px">분포표 없음</span>`}<button class="chip" id="godetail">辞書カードを見る ↓</button>`;
+  $("#godetail").onclick=()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function select(id,scroll,keepSpin){
+  if(selEdge){ selEdge=null; const bx=$("#edgebox"); if(bx){bx.hidden=true;bx.innerHTML="";} }
+  sel=id||null;
+  if(sel){ const d=byId[sel]; if(!keepSpin){spin=false; $("#v-spin").setAttribute("aria-pressed","false");}
+    // turn so the node faces the viewer
+    try{history.replaceState(null,"","#"+sel);}catch(e){}
+  } else { try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
+  refreshVisibility(); renderIndex(); renderInfobar(); renderDetail();
+  if(scroll&&sel) $("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- ribbon (3D shape terrain) ---------- */
+const ribbon=(function(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,0.1,100), grp=new THREE.Group(); sc.add(grp);
+  let host=null, cur=null, ry=-0.6, rx=0.42, tRy=ry, labels=[], drag=false, lx=0, ly=0, rid=null;
+  r.domElement.addEventListener("pointerdown",e=>{drag=true;rid=e.pointerId;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==rid)return;tRy+=(e.clientX-lx)*0.01;if(e.pointerType!=="touch")rx=Math.max(-0.2,Math.min(1.3,rx+(e.clientY-ly)*0.008));lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointerup",()=>drag=false); window.addEventListener("pointercancel",()=>drag=false);
+  function clear(){ while(grp.children.length){const o=grp.children.pop();o.geometry&&o.geometry.dispose();o.material&&o.material.dispose();} labels.forEach(l=>l.el.remove()); labels=[]; }
+  function build(){
+    clear(); if(!cur||!host) return;
+    const sw=cur.sw, nv=sw.vals.length, [x0,x1]=sw.xr;
+    const X=x=>(x-x0)/(x1-x0)*12-6, Z=i=>4-(i/(Math.max(1,nv-1)))*8;
+    const series=sw.vals.map(v=>{
+      if(sw.disc){const pts=[];for(let k=Math.ceil(x0);k<=Math.floor(x1);k++)pts.push([k,sw.fn(k,v)]);return pts;}
+      const pts=[];for(let j=0;j<=160;j++){const x=x0+(x1-x0)*j/160;pts.push([x,sw.fn(x,v)]);}return pts;
+    });
+    let cap=0; series.forEach(s=>s.forEach(([x,y])=>{ if(isFinite(y)&&x>=x0+0.06*(x1-x0)) cap=Math.max(cap,y); }));
+    if(sw.disc) series.forEach(s=>s.forEach(([,y])=>{if(isFinite(y))cap=Math.max(cap,y);}));
+    cap*= sw.disc?1:1.25; if(!(cap>0)) cap=1;
+    const Y=y=>Math.min(isFinite(y)?y:cap,cap)/cap*4.4;
+    const c0=new THREE.Color(cssv("--f-test")), c1=new THREE.Color(famColor(cur.fam)), mut=new THREE.Color(cssv("--muted"));
+    // floor
+    const fl=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(6,0,4.6),new THREE.Vector3(6,0,-4.6),new THREE.Vector3(-6,0,-4.6),new THREE.Vector3(-6,0,4.6)]);
+    grp.add(new THREE.Line(fl,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.5})));
+    const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(-6,4.8,4.6)]);
+    grp.add(new THREE.Line(ax,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.6})));
+    series.forEach((s,i)=>{
+      const col=c0.clone().lerp(c1,nv>1?i/(nv-1):1); const z=Z(i);
+      if(sw.disc){
+        const seg=[]; s.forEach(([x,y])=>{seg.push(new THREE.Vector3(X(x),0,z),new THREE.Vector3(X(x),Y(y),z));});
+        grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineBasicMaterial({color:col})));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z))),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.35})));
+      }else{
+        const top=s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:col})));
+        // translucent curtain
+        const pos=[]; for(let j=0;j<top.length-1;j++){const a=top[j],b=top[j+1];pos.push(a.x,0,z,b.x,0,z,b.x,b.y,z, a.x,0,z,b.x,b.y,z,a.x,a.y,z);}
+        const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+        grp.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false})));
+      }
+      const el=document.createElement("div"); el.className="layerlbl"; el.style.color="var(--ink)";
+      el.textContent=String(sw.vals[i]); host.appendChild(el); labels.push({el,v:new THREE.Vector3(6.4,0,z)});
+    });
+    const fmt=v=>Math.abs(v)>=100||Number.isInteger(v)?String(v):(+v.toFixed(2)).toString();
+    [[x0,-6],[x1,6]].forEach(([v,x])=>{const el=document.createElement("div");el.className="layerlbl";el.textContent="x = "+fmt(v);host.appendChild(el);labels.push({el,v:new THREE.Vector3(x,-0.5,4.6),c:true});});
+    const yl=document.createElement("div"); yl.className="layerlbl"; yl.textContent=cur.fam==="count"?"確率":"密度"; host.appendChild(yl); labels.push({el:yl,v:new THREE.Vector3(-6,5.2,4.6),c:true});
+    $("#rcap").innerHTML=`手前の行から<b>${esc(sw.lab)}</b> = ${sw.vals.join(", ")}。色が濃いほど後ろの値です。左右にスワイプして回してみてください。`;
+  }
+  const v=new THREE.Vector3();
+  function loop(){
+    if(host&&cur&&host.isConnected){
+      ry+=(tRy-ry)*0.15; grp.rotation.set(rx,ry,0); cam.position.set(0,1.2,19); cam.lookAt(0,1.2,0); grp.updateMatrixWorld();
+      r.render(sc,cam);
+      labels.forEach(l=>{v.copy(l.v).applyMatrix4(grp.matrixWorld).project(cam);const x=(v.x*.5+.5)*host.clientWidth,y=(-v.y*.5+.5)*host.clientHeight;l.el.style.transform=`translate(${Math.round(x+(l.c?-l.el.offsetWidth/2:4))}px,${Math.round(y-l.el.offsetHeight/2)}px)`;});
+    }
+    requestAnimationFrame(loop);
+  }
+  function size(){ if(!host)return; const w=host.clientWidth,h=host.clientHeight; r.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<420?48:38; cam.updateProjectionMatrix(); }
+  function mount(el,d){ host=el; cur=d; host.appendChild(r.domElement); size(); build(); }
+  requestAnimationFrame(loop);
+  return {mount,clear,size,rebuild:build};
+})();
+
+/* ---------- relation table ---------- */
+function renderTable(){
+  const rows=EDGES.map(e=>`<tr><td><button class="link" data-go="${e.a}">${esc(byId[e.a].ko)}</button> → <button class="link" data-go="${e.b}">${esc(byId[e.b].ko)}</button></td><td><span class="kind ${e.k}">${e.k==="T"?"변환":"극한"}</span>${e.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(e.lab)}</td><td>${esc(e.why)}</td><td class="easy">${esc((EASY[e.a+">"+e.b]||[""])[0])}</td></tr>`).join("");
+  $("#reltable").innerHTML=`<thead><tr><th>出発 → 到着</th><th>種類</th><th>条件・式</th><th>なぜ使う</th><th>やさしく言うと</th></tr></thead><tbody>${rows}</tbody>`;
+  $("#reltable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#closetable").innerHTML=`<thead><tr><th>分布</th><th>演算</th><th>結果</th><th>やさしく言うと</th><th>数字で見ると</th></tr></thead><tbody>${CLOSE.map(c=>`<tr><td><button class="link" data-go="${c.id}">${esc(byId[c.id].ko)}</button></td><td><span class="kind C">↻ ${esc(c.op)}</span>${c.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(c.res)}</td><td class="easy">${esc(c.easy)}</td><td>${esc(c.ex)}</td></tr>`).join("")}</tbody>`;
+  $("#closetable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#paramtable").innerHTML=`<thead><tr><th>分布</th><th>教科書の表記</th><th>scipy呼び出し</th><th>注意</th></tr></thead><tbody>${PT.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody>`;
+}
+/* ---------- my content map ---------- */
+function renderContentMap(){
+  const map={}; D.forEach(d=>d.links.forEach(k=>{(map[k]=map[k]||[]).push(d.id);}));
+  map.prompt=map.prompt||[];
+  const order=Object.keys(C).filter(k=>map[k]);
+  $("#contentmap").innerHTML=order.map(k=>`<div class="cm"><a href="${C[k][0]}">${esc(C[k][1])}</a><div style="font-size:12px;color:var(--muted)">${esc(C[k][2])}</div><div class="tags">${map[k].length?map[k].map(id=>`<button data-go="${id}">${esc(byId[id].ko)}</button>`).join(""):'<span class="none" style="font-size:12.5px">프롬프트 작성법 전반</span>'}</div></div>`).join("");
+  $("#contentmap").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{select(b.dataset.go,false);$("#map").scrollIntoView({behavior:"smooth"});});
+}
+/* ---------- copy ---------- */
+function wireCopy(root){
+  root.querySelectorAll(".copy").forEach(b=>{ if(b._w)return; b._w=1; b.onclick=async()=>{
+    const pre=document.getElementById(b.dataset.copy); const txt=pre.innerText;
+    try{ await navigator.clipboard.writeText(txt); b.textContent="コピーしました"; }
+    catch(e){ const rg=document.createRange(); rg.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); b.textContent="選択中 · 長押しでコピー"; }
+    setTimeout(()=>b.textContent="コピー",1800);
+  };});
+}
+
+/* ---------- init ---------- */
+renderFamChips(); renderTable(); renderContentMap(); wireCopy(document);
+applyTheme(); resize();
+const h=(location.hash||"").slice(1);
+select(byId[h]?h:"normal",false,!byId[h]);
+window.addEventListener("resize",()=>{resize();ribbon.size();});
+if(window.ResizeObserver){ new ResizeObserver(()=>{resize();}).observe(stage); }
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(byId[k]&&k!==sel) select(k,false);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+requestAnimationFrame(frame);
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ja.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

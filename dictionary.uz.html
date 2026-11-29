@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dictionary.html", "en": "dictionary.en.html", "zh": "dictionary.zh.html", "ja": "dictionary.ja.html", "uz": "dictionary.uz.html", "ru": "dictionary.ru.html", "vi": "dictionary.vi.html"}, "cur": "uz", "auto": true, "key": "probability_distribution_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://adminmrobo.github.io/probability_distribution_dictionary/thumbs/part1.webp">
+<title>Ehtimollik taqsimoti lugʻati</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 지도 먼저, 사전은 아래: 3D 관계 지도 → 선택 분포 카드 → 관계표 → 파이썬 → 프롬프트 → 내 콘텐츠 */
+:root{
+  --paper:#ffffff; --surface:#ffffff; --ink:#18212c; --muted:#5a6575; --line:#d8dde5;
+  --accent:#1f7a80;
+  --transform:#b8402c; --limit:#2c8a55; --closure:#a23a86;
+  --f-count:#d4693a; --f-normal:#1f7a80; --f-wait:#b98613; --f-unit:#7357b8; --f-test:#2d63b8; --f-tail:#6b7280;
+  --code-bg:#eef2f5;
+  --display:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --paper:#10151c; --surface:#171f29; --ink:#e5e9ef; --muted:#9ba6b4; --line:#2a3441;
+  --accent:#4fb3b9; --transform:#ef7a63; --limit:#5cc48a; --closure:#e58cc9;
+  --f-count:#f0915f; --f-normal:#4fb3b9; --f-wait:#e2b445; --f-unit:#a58ef0; --f-test:#6e9cf0; --f-tail:#a3abb8;
+  --code-bg:#1d2733; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+.byline{color:var(--muted);font-size:14px}
+.lead{max-width:68ch;margin:10px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.sumcard b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sumcard .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+section{padding:26px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* 3D stage */
+.stagebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+button.chip,.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.chip:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.swatch-line{width:22px;height:0;border-top:2.5px solid var(--transform);display:inline-block}
+.swatch-line.dash{border-top:2.5px dashed var(--limit)}
+.swatch-ring{width:12px;height:12px;border:2.5px solid var(--closure);border-radius:50%;display:inline-block}
+.lbl .cl{color:var(--closure);font-weight:700;margin-left:3px}
+.adv{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:5px;white-space:nowrap}
+#t-A[aria-pressed="true"]{outline:2px solid var(--accent)}
+#stage{position:relative;height:min(68vh,620px);min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.dragging{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font:600 12.5px/1.2 var(--body);color:var(--ink);background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:6px;padding:3px 7px;cursor:pointer;will-change:transform}
+.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+.lbl.sel{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lbl.sel small{color:var(--surface);opacity:.75}
+.lbl.dim{opacity:.3}
+.worldlbl{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.worldlbl b{font:700 15px/1.25 var(--display);color:var(--ink)}
+.worldlbl span{font:12px/1.3 var(--body);color:var(--muted)}
+.elbl{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;pointer-events:none;white-space:nowrap;display:none}
+.elbl.T{color:var(--transform)} .elbl.L{color:var(--limit)}
+.ebtn{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;cursor:pointer;white-space:nowrap;display:none}
+.ebtn.T{color:var(--transform)} .ebtn.L{color:var(--limit)}
+.ebtn.dot{width:16px;height:16px;padding:0;border-radius:50%;font-size:0;background:currentColor;border:2px solid var(--surface);opacity:.85}
+.ebtn.dot:hover{opacity:1;transform-origin:center}
+.ebtn.on{background:currentColor}
+.ebtn.on.T,.ebtn.on.L{color:var(--surface)}
+.ebtn.on.T{background:var(--transform);border-color:var(--transform)} .ebtn.on.L{background:var(--limit);border-color:var(--limit)}
+.edgebox{border-top:1px solid var(--line);padding:14px 14px 12px;background:var(--paper)}
+.ebhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ebhead b{font-size:17px}
+.ebhead .sp{flex:1}
+.edgebox .kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.edgebox .kind.T{color:var(--transform);border:1px solid var(--transform)}
+.edgebox .kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.edgebox .kind.B{color:var(--accent);border:1px solid var(--accent)}
+.ebflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ebflow figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px}
+.ebflow canvas{display:block;width:100%;height:90px}
+.ebflow figcaption{font-size:13px;font-weight:700;text-align:center}
+.ebflow figcaption small{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.ebarrow{display:flex;flex-direction:column;align-items:center;max-width:180px;text-align:center;font-size:12.5px;font-weight:600}
+.ebarrow i{font-style:normal;font-size:28px;line-height:1}
+.ebarrow.T{color:var(--transform)} .ebarrow.L{color:var(--limit)}
+.ebdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 8px;font-size:14.5px}
+.ebdl dt{color:var(--muted);font-weight:700}
+.ebdl dd{margin:0}
+.ebdl dd.mono{font-family:var(--mono);font-size:13.5px}
+.ebnote{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ebbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:520px){.ebflow{grid-template-columns:1fr}.ebarrow{flex-direction:row;gap:8px;max-width:none}.ebarrow i{transform:rotate(90deg)}.ebdl{grid-template-columns:1fr}.ebdl dt{margin-top:4px}}
+.tbadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:1px}
+.ix[aria-current="true"] .tbadge{color:var(--surface);border-color:var(--surface)}
+a.tablego{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;margin:0 0 14px}
+a.tablego b{color:var(--accent);display:block}
+a.tablego span{font-size:13.5px;color:var(--muted)}
+a.tablechip{text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:600}
+.infobar{flex-wrap:wrap}
+.layerlbl{position:absolute;left:0;top:0;font:600 11px/1.2 var(--body);color:var(--muted);pointer-events:none;letter-spacing:.03em;white-space:nowrap}
+.infobar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;min-height:52px}
+.infobar .nm{font-weight:700}
+.infobar .sp{flex:1}
+.axisnote{font-size:13.5px;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
+.axisnote b{color:var(--ink)}
+
+/* dictionary index */
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#q{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:220px;flex:1;max-width:360px}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ix{text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fc);border-radius:8px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.ix:hover{border-color:var(--fc)}
+.ix .n{font-weight:700;font-size:15px}
+.ix .e{font-size:12.5px;color:var(--muted);margin-left:4px;font-weight:400}
+.ix .s{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.ix[aria-current="true"]{background:var(--ink);color:var(--surface)}
+.ix[aria-current="true"] .s,.ix[aria-current="true"] .e{color:var(--surface);opacity:.8}
+
+/* detail */
+#detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px;scroll-margin-top:12px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.dhead h2{margin:0}
+.dhead .sym{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.fam{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff;background:var(--fc)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.story{font-size:16.5px;max-width:65ch;margin:0 0 12px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14.5px}
+dl.facts dt{color:var(--muted);font-weight:600}
+dl.facts dd{margin:0;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rel{font:inherit;font-size:13px;border-radius:7px;padding:4px 9px;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left}
+.rel .k{font-weight:700}
+.rel.T{border-left:3px solid var(--transform)} .rel.L{border-left:3px dashed var(--limit)} .rel.C{border-left:3px double var(--closure);cursor:default}
+.rel .c{color:var(--muted);margin-left:4px}
+ul.uses{margin:0 0 14px;padding-left:20px}
+ul.uses li{margin:2px 0}
+.subh{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:16px 0 6px}
+.subh:first-child{margin-top:0}
+#ribbonbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ribbon{position:relative;height:300px;touch-action:pan-y;cursor:grab}
+#ribbon canvas{display:block;width:100%;height:100%}
+.rcap{font-size:13px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.rcap b{color:var(--ink)}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink);tab-size:4}
+.codebox{position:relative}
+.codebox pre{padding-top:34px}
+.copy{position:absolute;top:6px;right:6px;font:600 12px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.prompt pre{white-space:pre-wrap;font-family:var(--body);font-size:14px;line-height:1.6}
+.mylinks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.mylinks a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:14px}
+.mylinks a span{display:block;font-size:12px;color:var(--muted)}
+.none{font-size:14px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+td.easy{min-width:260px;color:var(--muted);font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--paper);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.kind.T{color:var(--transform);border:1px solid var(--transform)}
+.kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.kind.C{color:var(--closure);border:1px double var(--closure)}
+td button.link{font:inherit;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+.prose{max-width:70ch}
+.prose p{margin:0 0 10px}
+.notes{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;position:relative;font-size:14.5px}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--transform);color:#fff;font:700 12px/22px var(--body);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+.step b{display:block;color:var(--accent);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.contentmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
+.cm a{font-weight:700;text-decoration:none}
+.cm .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cm .tags button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:1px 8px;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  .sumcard{font-size:13px;padding:9px 11px}
+  .sumcard .big{font-size:20px}
+  .sumcard.wide{grid-column:1/-1}
+  .wrap{padding:0 16px}
+  #detail{padding:14px}
+  #stage{min-height:400px;height:62vh}
+  .lbl{font-size:11px;padding:2px 5px}
+  .lbl small{display:none}
+  .worldlbl b{font-size:13px}
+  .worldlbl span{display:none}
+  .elbl{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Ehtimollik taqsimoti lugʻati">
+<meta name="dc.title" content="Ehtimollik taqsimoti lugʻati">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Ehtimollik taqsimotlari lug‘ati va taqsimot jadvallari laboratoriyasi">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dictionary.html"><link rel="alternate" hreflang="en" href="dictionary.en.html"><link rel="alternate" hreflang="zh-CN" href="dictionary.zh.html"><link rel="alternate" hreflang="ja" href="dictionary.ja.html"><link rel="alternate" hreflang="uz" href="dictionary.uz.html"><link rel="alternate" hreflang="ru" href="dictionary.ru.html"><link rel="alternate" hreflang="vi" href="dictionary.vi.html"><link rel="alternate" hreflang="x-default" href="dictionary.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Statistika sharhi · 21 ehtimollik taqsimoti bogʻlanish xaritasi · <a href="index.html">mundarija</a> · <a href="tables.html">Taqsimot jadvallarini oʻqish laboratoriyasi →</a></div>
+  <h1>Ehtimollik taqsimoti lugʻati</h1>
+  <div class="byline">Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari)</div>
+  <p class="lead">Odatda ishlatiladigan taqsimotlar bir-biridan yakkalanmagan. Biri ikkinchisining maxsus holi, oʻzgaruvchini almashtirish natijasi yoki namuna katta boʻlganda yaqinlashadigan limit. 3D xaritada taqsimot yorligʻini bossangiz, bogʻlangan yoʻllar yorqinlashadi va pastdagi lugʻat kartasida formula, qoʻllanish, Python chaqiruvi va sun'iy intellekt so'rovi chiqadi.</p>
+  <div class="summary" id="summary"></div>
+</header>
+
+<section id="map" aria-labelledby="h-map">
+  <h2 id="h-map">3D bogʻlanish xaritasi</h2>
+  <div class="stagebox">
+    <div class="toolbar" role="group" aria-label="Xarita koʻrinishi sozlamalari">
+      <button class="chip" id="t-T" aria-pressed="true"><span class="swatch-line"></span>Almashtirish · maxsus holat</button>
+      <button class="chip" id="t-L" aria-pressed="true"><span class="swatch-line dash"></span>Limit yaqinlashish</button>
+      <button class="chip" id="t-C" aria-pressed="true"><span class="swatch-ring"></span>Yopiq (↻)</button>
+      <button class="chip" id="t-A" aria-pressed="false" title="Shart murakkab yoki formulasiz maʼnosi koʻrinmaydigan bogʻlanishlar">Murakkab bogʻlanishlarni koʻrsatish</button>
+      <span class="sp"></span>
+      <button class="chip" id="v-front">Qiyshiq</button>
+      <button class="chip" id="v-side">Tepadan koʻrinish</button>
+      <button class="chip" id="v-spin" aria-pressed="true">Avtomatik aylanish</button>
+      <button class="chip" id="v-reset">Tanlovni bekor qilish</button>
+    </div>
+    <div id="stage" aria-label="Ehtimollik taqsimotlari bogʻlanishining 3D grafigi. Diskret va uzluksiz taqsimotlar dunyolariga boʻlingan; taqsimot yorligʻini bossangiz tanlanadi."></div>
+    <div id="edgebox" class="edgebox" hidden aria-live="polite"></div>
+    <div class="infobar" id="infobar" aria-live="polite"></div>
+    <div class="axisnote" id="axisnote"></div>
+  </div>
+</section>
+
+<section id="dict" aria-labelledby="h-dict">
+  <h2 id="h-dict">Taqsimotlar lugʻati</h2>
+  <div class="searchrow">
+    <label for="q" class="eyebrow">Qidirish</label>
+    <input id="q" type="search" placeholder="Nomi yoki qoʻllanishi boʻyicha qidiring (masalan: kutish, sinov, nbinom)" autocomplete="off">
+    <div id="famchips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div class="index" id="index"></div>
+  <article id="detail" aria-live="polite"></article>
+</section>
+
+<section id="table" aria-labelledby="h-table">
+  <h2 id="h-table">Bogʻlanishlar jadvali</h2>
+  <p class="prose">Xaritadagi oʻqlarni qatordan-qatorga izohladik. «Murakkab» belgisi bor qatorlar faqat xaritada «Murakkab bogʻlanishlarni koʻrsatish» yoqilganda chiqadi. Tutash chiziq — aniq bajariladigan almashtirish yoki maxsus holat, nuqtali chiziq — shart limitga intilganda oʻrinli boʻladigan yaqinlashish. Taqsimot nomini bossangiz, lugʻat kartasiga oʻtasiz.</p>
+  <div class="tablewrap"><table id="reltable"></table></div>
+  <h3 class="subh" style="margin-top:22px">Yopiq: shu taqsimotga qaytadigan amallar</h3>
+  <p class="prose">Bir xil taqsimotlarni qoʻshsak, koʻpaytirsak yoki eng kichigini tanlasak, natija yana shu taqsimot boʻladigan holatlar. Xaritada bu halqa (↻) bilan belgilanadi. Hammasi oʻzaro mustaqil tasodifiy miqdorlar uchun.</p>
+  <div class="tablewrap"><table id="closetable"></table></div>
+</section>
+
+<section id="notes" aria-labelledby="h-notes">
+  <h2 id="h-notes">Asl rasmni oʻqishda tuzatiladigan joylar</h2>
+  <p class="prose">Bu lugʻat asoslangan infografika (matharium) bogʻlanishlarni bir qarashda koʻrsatadi, lekin bir nechta oʻq yoʻnalishi va shartlar nomuvofiq. Dars materialiga koʻchirganda quyidagicha tuzating. Har bir band pastdagi Python tekshiruv kodi bilan tekshirilishi mumkin.</p>
+  <ol class="notes">
+    <li><b>Eksponensial → Laplas</b>: rasmdagi |X₁ − X₂| yana eksponensial taqsimot boʻladi (xotirasizlik). Laplas — moduldan xoli X₁ − X₂.</li>
+    <li><b>Koshi oʻqining yoʻnalishi</b>: ikki standart normalning nisbati Z₁/Z₂ Koshi boʻladi. Rasmda Koshidan standart normalga chizilgan, yoʻnalish teskari.</li>
+    <li><b>Koshi zichlik formulasi</b>: toʻgʻri shakl f(x) = 1 / (πγ[1 + ((x − x₀)/γ)²]).</li>
+    <li><b>Xi-kvadrat ↔ gamma «ν = 2r»</b>: bu faqat nisbat λ = ½ boʻlganda oʻrinli. χ²(ν) = Gamma(r = ν/2, λ = ½).</li>
+    <li><b>Styudent t yoʻq</b>: sinovda eng koʻp ishlatiladigan taqsimot. t = Z / √(χ²_ν/ν), t(1) = Koshi, t² ~ F(1, ν), ν → ∞ da Z. Bu lugʻatga qoʻshildi.</li>
+    <li><b>Eksponensial → Veybull «k = γ»</b>: aniqrog‘i, E ~ Exp(1) boʻlganda λ·E^(1/k) ~ Weibull(k, λ); k = 1 boʻlsa eksponensialning oʻzi.</li>
+    <li><b>Manfiy binomial → Puasson</b>: faqat n → ∞ yetarli emas. r(1 − p) = λ ni saqlash uchun p → 1 ham birga kelishi kerak.</li>
+    <li><b>Geometrik va manfiy binomialning hisob asosi</b>: rasmdagi geometrik «urinishlar soni» (1, 2, …), manfiy binomial «muvaffaqiyatsizliklar soni» (0, 1, …) bilan hisoblanadi. r = 1 manfiy binomial geometrikdan 1 ni ayirganiga teng. scipy ham shu asosda.</li>
+    <li><b>Gipergeometrik belgisi</b>: rasmdagi (M, N, K) va scipy dagi hypergeom(M, n, N) harflari turlicha maʼno anglatadi. Quyidagi Python jadvaliga qarang.</li>
+  </ol>
+</section>
+
+<section id="python" aria-labelledby="h-py">
+  <h2 id="h-py">Pythonda chaqirish</h2>
+  <div class="prose">
+    <p>scipy.stats taqsimotlarining hammasi bir xil tuzilishda. Parametrlarni berib <b>qat'iy taqsimot obyekti</b> yaratasiz, soʻng metodlarni chaqirasiz. Diskret taqsimotda pmf, uzluksizda pdf ishlatiladi.</p>
+  </div>
+  <div class="codebox"><button class="copy" data-copy="py-common">Nusxalash</button><pre id="py-common">from scipy import stats
+import numpy as np
+
+X = stats.norm(loc=0, scale=1)   # taqsimot obyekti yaratish (loc=siljish, scale=masshtab)
+
+X.pdf(1.0)        # zichlik (diskret taqsimotda X.pmf(k))
+X.cdf(1.96)       # kumulyativ ehtimol P(X ≤ x)
+X.sf(1.96)        # dum ehtimoli P(X > x) = 1 − cdf, bir tomonlama p-qiymat
+X.ppf(0.975)      # kvantil (cdf ning teskarisi) → 1.959…
+X.mean(), X.var(), X.interval(0.95)
+X.rvs(size=1000, random_state=42)   # tasodifiy sonlar olish
+
+# maʼlumotga moslash (uzluksiz taqsimot)
+data = stats.gamma(a=2, scale=3).rvs(500, random_state=1)
+a, loc, scale = stats.gamma.fit(data, floc=0)   # loc ni belgilash odatda xavfsiz</pre></div>
+
+  <h3 style="margin-top:20px">Darslik belgilari → scipy parametrlari</h3>
+  <p class="prose">Sun'iy intellekt eng koʻp xato qiladigan joy shu. Ayniqsa eksponensial va gamma stavka λ emas, masshtab scale = 1/λ ni qabul qiladi.</p>
+  <div class="tablewrap"><table id="paramtable"></table></div>
+
+  <h3 style="margin-top:20px">Bogʻlanishlarni tekshirish tajribasi</h3>
+  <p class="prose">Xaritadagi oʻqlarni tasodifiy sonlar bilan tekshiramiz. Kolmogorov-Smirnov (KS) sinovining p-qiymati 0,01 dan katta boʻlsa, «maqsadli taqsimotdan farq qilishi uchun asos yoʻq» degani. Koshi kabi dumi qalin holatlarda p-qiymat har safar keskin oʻzgaradi.</p>
+  <div class="codebox"><button class="copy" data-copy="py-verify">Nusxalash</button><pre id="py-verify">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(42)
+N = 200_000
+
+# 1) ikki standart normalning nisbati → Koshi
+z1, z2 = rng.standard_normal((2, N))
+print("Z1/Z2 ~ Cauchy      ", stats.kstest(z1 / z2, "cauchy").pvalue)
+
+# 2) 4 ta standart normal kvadratining yigʻindisi → χ²(4)
+q = (rng.standard_normal((N, 4)) ** 2).sum(axis=1)
+print("ΣZ² ~ χ²(4)         ", stats.kstest(q, "chi2", args=(4,)).pvalue)
+
+# 3) Z / √(χ²/ν) → t(ν),  t² → F(1, ν)
+c = rng.chisquare(9, N)
+t = rng.standard_normal(N) / np.sqrt(c / 9)
+print("t(9)                ", stats.kstest(t, "t", args=(9,)).pvalue)
+print("t² ~ F(1, 9)        ", stats.kstest(t**2, "f", args=(1, 9)).pvalue)
+
+# 4) ikki eksponensialning ayirmasi → Laplas, moduli → yana eksponensial
+e1, e2 = rng.exponential(1.0, (2, N))
+print("E1−E2 ~ Laplace     ", stats.kstest(e1 - e2, "laplace").pvalue)
+print("|E1−E2| ~ Exp       ", stats.kstest(np.abs(e1 - e2), "expon").pvalue)
+
+# 5) −ln U → eksponensial (teskari almashtirish usuli)
+u = rng.uniform(size=N)
+print("−ln U ~ Exp(1)      ", stats.kstest(-np.log(u), "expon").pvalue)
+
+# 6) gamma nisbati → beta
+x, y = rng.gamma(2, 1, N), rng.gamma(5, 1, N)
+print("X/(X+Y) ~ Beta(2,5) ", stats.kstest(x / (x + y), "beta", args=(2, 5)).pvalue)
+
+# 7) binomial(1000, 0.004) ≈ puasson(4): pmf ning eng katta farqi
+k = np.arange(15)
+gap = np.abs(stats.binom.pmf(k, 1000, 0.004) - stats.poisson.pmf(k, 4)).max()
+print("max |Bin − Poi|     ", gap)   # taxminan 0.0004</pre></div>
+  <p class="prose" style="margin-top:8px;font-size:14px;color:var(--muted)">scipy 1.18.1 da ishlatib tekshirildi. Faqat Koshi bandi p ≈ 0,03 bilan past chiqdi, boshqa urugʻ bilan ishlatilsa keskin oʻzgaradi.</p>
+</section>
+
+<section id="prompt" aria-labelledby="h-prompt">
+  <h2 id="h-prompt">Sun'iy intellekt uchun so'rov yozish</h2>
+  <div class="prose">
+    <p>«Bu maʼlumot qanday taqsimot?» deb soʻrasangiz, sun'iy intellekt avval normal taqsimotni aytadi. Taqsimotni shakliga emas, <b>maʼlumot qanday hosil boʻlgan hikoyasiga</b> qarab tanlash toʻgʻri. Oʻsha hikoyani avval soʻrovga yozing.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 · Rol va oʻquvchi</b>natijani kim oʻqiydi (dars uchun, hisobot uchun, faqat kod)</div>
+    <div class="step"><b>2 · Maʼlumot hosil boʻlish hikoyasi</b>sanalganmi yoki oʻlchanganmi, birlik, diapazon (0 dan kattami? 0 dan 1 gachami?), mustaqilmi</div>
+    <div class="step"><b>3 · Nomzodlar va sabab</b>2–3 ta nomzod va ularni xaritadagi bogʻlanishlar bilan izohlash</div>
+    <div class="step"><b>4 · Tekshiruv talabi</b>oʻrtacha–dispersiya solishtirish, QQ grafik, AIC, avval scipy parametrlash jadvali</div>
+    <div class="step"><b>5 · Chiqish shakli</b>kod va izohni ajrating, uzunligini belgilang</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Asosiy shablon</h3>
+      <div class="codebox prompt"><button class="copy" data-copy="pr-base">Nusxalash</button><pre id="pr-base">Sen statistik tahlilchisan. Natijani [biznes boshqaruvchisi / kurs talabasi] oʻqiydi.
+
+[Maʼlumot hikoyasi]
+- Nima: [kunlik call-markaz murojaatlari soni / ta'mirlash tugashigacha ketgan vaqt …]
+- Sanalganmi oʻlchanganmi: [butun sonli sanoq / uzluksiz vaqt (daqiqa)]
+- Diapazon: [0 dan katta, yuqori chegarasiz]
+- Mustaqillik: [kunlar oʻzaro mustaqil deb faraz / hafta kunining taʼsiri bor]
+
+[Talab]
+1. 2–3 ta nomzod taqsimot va har biri yuqoridagi hikoyaga nega mos kelishi
+2. Nomzodlar orasidagi bogʻlanish (maxsus holat · limit) — har biri bir qatorda
+3. Avval scipy.stats parametrlar jadvali (ayniqsa scale = 1/λ bormi)
+4. Moslash kodi, QQ grafik, AIC solishtirish
+5. Xulosa 3 qatorda, va faraz buzilganda 1 ta muqobil
+
+Maʼlum boʻlmagan qiymatlarni oʻylab topmang, savol sifatida qoldiring.</pre></div>
+    </div>
+    <div>
+      <h3>Tez-tez xato qilinadigan joylarni oldindan oldini olish</h3>
+      <ul class="uses">
+        <li>«Eksponensial va gamma rate mi scale mi ekanini jadvalda koʻrsating.»</li>
+        <li>«Geometrik taqsimot 1 dan sanaydimi yoki 0 dan, yozib bering.»</li>
+        <li>«hypergeom(M, n, N) argumentlarining maʼnosini bizning masala raqamlari bilan qoʻyib koʻrsating.»</li>
+        <li>«lognorm ni s=σ, scale=e^μ koʻrinishida yozing.»</li>
+        <li>«Oʻrtacha va dispersiya keskin farq qilsa, puasson oʻrniga manfiy binomialni koʻrib chiqing.»</li>
+        <li>«Normal yaqinlashishni ishlatsangiz, yaqinlashish yaxshi boʻladigan shartlarni (np ≥ 10 va hokazo) ham yozing.»</li>
+      </ul>
+      <p class="prose" style="font-size:14px">Har bir taqsimot kartasida shu taqsimotga moslangan soʻrov namunasi bor. Soʻrovlarni loyihalash umumiy usullari <a href="https://adminmrobo.github.io/generative-ai-prompt-strategy/">generativ AI dan foydalanish strategiyasi sharhi</a>da davom etadi.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Dars tayyorlash namunasi</h3>
+  <div class="codebox prompt"><button class="copy" data-copy="pr-lecture">Nusxalash</button><pre id="pr-lecture">Statistika kirish kursi talabalari uchun 10 daqiqalik faollik tuzing.
+Mavzu: binomial taqsimotning puasson va normalga yaqinlashishi.
+- n = 10, 50, 500 va p = 0,01, 0,3 uchun jadval
+- Har holatda qaysi yaqinlashish yaxshiroq ekanini talaba topadigan 4 ta test savoli (javob va izoh bilan)
+- Tekshirish uchun Python kodi (faqat scipy.stats.binom, poisson, norm, 20 qatordan oshmasin)
+- Yaqinlashish shartlari (np, n(1−p)) raqam bilan koʻrsatilsin, yod olish talab qilinmasin</pre></div>
+</section>
+
+<section id="mine" aria-labelledby="h-mine">
+  <h2 id="h-mine">Birga koʻriladigan mening kontentlarim</h2>
+  <p class="prose">Har bir sharh sahifasi qaysi taqsimot bilan bogʻlanishini yigʻdik. Taqsimot nomini bossangiz, xaritada oʻsha taqsimot tanlanadi.</p>
+  <div class="contentmap" id="contentmap"></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Bilimlar indeksi — bu sahifadan izlab topish</h2>
+<p class="kgx-sub">Bu sahifadagi tushunchalar, usullar, biologik moslik, da’volar va ochiq savollar bir joyga yig‘ildi. Qidiring, bandni bosib qo‘shnilik munosabatlarini ko‘ring va “Tushuntirishga o‘tish” orqali asosiy matnga qayting.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontologiya va bibliografiya toʻplami — bu sahifadagi bilimni olib ketish</h2>
+<p class="kgx-sub">Bilimlar indeksini manbalari bilan fayl qilib yuklab oling. Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), bir necha sahifani birlashtirish (kg.json) uchun ishlatiladi.</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dictionary", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector", "uz": "Vektor (oʻq)"}, "page": "dictionary", "anchor": "#h-notes", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "uz": "Joy emas, siljish. Bir xil joylar qoʻshiladi."}}, {"id": "lab:concept/pmf", "type": "Concept", "label": {"ko": "확률질량함수", "en": "PMF", "uz": "Ehtimollik massa funksiyasi"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions", "uz": "Ehtimollik taqsimotlari (normal · puasson · eksponensial · tekis · binomial)"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이", "uz": "Maʼlumot shaklining nomi. Ehtimollik = yuza"}}, {"id": "lab:concept/independence", "type": "Concept", "label": {"ko": "독립", "en": "Independence", "uz": "Mustaqillik"}, "page": "dictionary", "anchor": "#reltable", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cdf", "type": "Concept", "label": {"ko": "누적분포함수", "en": "CDF", "uz": "Kumulyativ taqsimot funksiyasi"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/p-value", "type": "Concept", "label": {"ko": "p값", "en": "p-value", "uz": "p-qiymat"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.", "uz": "Farq yoʻq deb faraz qilinganda shu natija yoki undan ham ekstremal natija chiqish ehtimoli. Gipoteza toʻgʻri boʻlish ehtimoli emas."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm", "uz": "Uzunlik (norma)"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "피타고라스로 잰 화살표 길이", "uz": "Pifagor bilan oʻlchangan oʻq uzunligi"}}, {"id": "lab:concept/pdf", "type": "Concept", "label": {"ko": "확률밀도함수", "en": "PDF", "uz": "Ehtimollik zichlik funksiyasi"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/qq-plot", "type": "Method", "label": {"ko": "QQ 플롯", "en": "Quantile-Quantile plot", "uz": "QQ grafik"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.", "uz": "Maʼlumotim normal (yoki standart) taqsimotga moslashadimi? Nuqtalar diagonal ustida boʻlsa, standart taqsimotga oʻxshaydi."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "uz": "Dispersiya"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.", "uz": "Qiymatlarning oʻrtachadan tarqalish darajasi. Asosiy komponentlar qancha dispersiyani olganini axborot hajmini baholash uchun ishlatiladi."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "uz": "Oʻrtacha"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "uz": "Barcha qiymatlar yigʻindisi sonining soniga boʻlingani. Maʼlumotning markazini bildiradi."}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products", "uz": "Vektor va skalyar koʻpaytmaning geometriyasi"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/discrete-distributions", "type": "Topic", "label": {"ko": "이산분포", "en": "Discrete distributions", "uz": "Diskret taqsimot"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions", "uz": "Taqsimotlar orasidagi bogʻlanish"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/independence", "type": "Topic", "label": {"ko": "독립", "en": "Independence", "uz": "Mustaqillik"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions", "uz": "Uzluksiz taqsimot"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/p-value", "type": "Topic", "label": {"ko": "p값", "en": "p-value", "uz": "p-qiymat"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics", "uz": "Norma fazosi va masofa"}, "page": "dictionary", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics", "uz": "Ehtimollik · statistika"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "uz": "Tarqalish"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "uz": "Umumlashtiruvchi qiymat"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#h-notes", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:broader", "o": "lab:topic/discrete-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/independence", "p": "lab:broader", "o": "lab:topic/independence", "anchor": "#reltable", "confidence": "medium"}, {"s": "lab:concept/cdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/p-value", "p": "lab:broader", "o": "lab:topic/p-value", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/pdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:method/qq-plot", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:prerequisiteOf", "o": "lab:concept/pdf", "anchor": "#h-py", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"확률분포 딕셔너리","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"확률분포 딕셔너리와 분포표 연구실","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/pmf"},{"@id":"lab:concept/distributions"},{"@id":"lab:concept/independence"},{"@id":"lab:concept/cdf"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-notes","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/pmf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률질량함수","@language":"ko"},{"@value":"PMF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/discrete-distributions"}],"skos:broader":[{"@id":"lab:topic/discrete-distributions"}],"lab:prerequisiteOf":[{"@id":"lab:concept/pdf"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:concept/independence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#reltable","lab:broader":[{"@id":"lab:topic/independence"}],"skos:broader":[{"@id":"lab:topic/independence"}]},{"@id":"lab:concept/cdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"누적분포함수","@language":"ko"},{"@value":"CDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/p-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"skos:definition":[{"@value":"차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/p-value"}],"skos:broader":[{"@id":"lab:topic/p-value"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"피타고라스로 잰 화살표 길이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/pdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률밀도함수","@language":"ko"},{"@value":"PDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:method/qq-plot","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"QQ 플롯","@language":"ko"},{"@value":"Quantile-Quantile plot","@language":"en"}],"skos:definition":[{"@value":"내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/discrete-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"이산분포","@language":"ko"},{"@value":"Discrete distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/independence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/p-value","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Ehtimollik taqsimoti lugʻati", "number": "01", "series": "Ehtimollik taqsimotlari lug‘ati va taqsimot jadvallari laboratoriyasi", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/pmf", "lab:concept/distributions", "lab:concept/independence", "lab:concept/cdf"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Ehtimollik taqsimoti lugʻati. Ehtimollik taqsimoti lugʻati va taqsimot jadvallari laboratoriyasi, v1.1.", "title_ko": "확률분포 딕셔너리", "series_ko": "확률분포 딕셔너리와 분포표 연구실", "suggestedCitation_ko": "안상선 (2026). 확률분포 딕셔너리. 확률분포 딕셔너리와 분포표 연구실, v1.1.", "language": ["uz"], "translationOf": "dictionary.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div>Asl rasm: «How Probability Distributions Are Connected» (matharium) infografikasi asos qilib olingan; bogʻlanishlar qayta tartibga solindi, Styudent t va bir nechta bogʻlanish qoʻshildi.</div>
+  <div style="margin-top:6px"><a href="tables.html">Keyingi: Taqsimot jadvallarini oʻqish laboratoriyasi (1-bob Z · 2-bob t · 3-bob xi-kvadrat · 4-bob F · ilova erkinlik darajalari · xulosa chiqarish tuzoqlari)</a></div>
+  <div style="margin-top:6px">Muallif: Ahn Sangsun (M-Robo kompaniyasi rahbari) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">Muallif haqida</a></div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- math ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function lgam(x){ if(x<0.5) return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x); x-=1; let a=LG[0]; const t=x+7.5; for(let i=1;i<9;i++) a+=LG[i]/(x+i); return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a); }
+const lbeta=(a,b)=>lgam(a)+lgam(b)-lgam(a+b);
+const lch=(n,k)=>(k<0||k>n)?-Infinity:lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const E=Math.exp, LN=Math.log, SQ=Math.sqrt, PI=Math.PI;
+const nrm=(x,m,s)=>E(-((x-m)**2)/(2*s*s))/(s*SQ(2*PI));
+const tpdf=(x,v)=>E(lgam((v+1)/2)-lgam(v/2))/SQ(v*PI)*Math.pow(1+x*x/v,-(v+1)/2);
+const gpdf=(x,r,l)=>x<=0?0:E(r*LN(l)+(r-1)*LN(x)-l*x-lgam(r));
+function irwinMean(m,n){ const s=m*n; let tot=0; for(let k=0;k<=n;k++){ const d=s-k; tot+=((k%2)?-1:1)*E(lch(n,k))*Math.pow(d,n-1)*Math.sign(d);} return n*tot/(2*E(lgam(n))); }
+
+/* ---------- content links ---------- */
+const G="https://adminmrobo.github.io/";
+const C={
+  ch03:[G+"statistics_note_ch03_discrete-probability-distribution/1-1_discrete_distributions.html","Statistika daftari 3-bob · Diskret ehtimollik taqsimotlari","statistics_note_ch03"],
+  ch03b:[G+"statistics_note_ch03_discrete-probability-distribution/1-2_pmf_pdf.html","Statistika daftari 3-bob · Ehtimollik massa va zichlik funksiyalari","statistics_note_ch03"],
+  normal:[G+"statistics_note_ch04_statistical-estimation/2-2_normal_distribution.html","Statistika daftari 4-bob · Normal taqsimot","statistics_note_ch04"],
+  tcf:[G+"statistics_note_ch04_statistical-estimation/2-3_t_chi_f.html","Statistika daftari 4-bob · t, xi-kvadrat, F","statistics_note_ch04"],
+  samp:[G+"statistics_note_ch04_statistical-estimation/2-4_sampling_distribution.html","Statistika daftari 4-bob · Namuna taqsimotlari","statistics_note_ch04"],
+  dof:[G+"statistics_note_ch04_statistical-estimation/2-5_degrees_of_freedom.html","Statistika daftari 4-bob · Erkinlik darajasi","statistics_note_ch04"],
+  beer:[G+"statistics_note_ch04_statistical-estimation/2-7_beer_yeast_t.html","Statistika daftari 4-bob · Pivo xamirturushi va t","statistics_note_ch04"],
+  hyp:[G+"statistics_note_ch05_hypothesis-testing/3-1_hypothesis_testing.html","Statistika daftari 5-bob · Gipoteza sinovi","statistics_note_ch05"],
+  two:[G+"statistics_note_ch05_hypothesis-testing/3-4_two_sample_tests.html","Statistika daftari 5-bob · Ikki namuna sinovi","statistics_note_ch05"],
+  anova:[G+"statistics_note_ch05_hypothesis-testing/3-5_anova.html","Statistika daftari 5-bob · Dispersion tahlil","statistics_note_ch05"],
+  bprob:[G+"bayesian-statistics-for-data-scientists/02_probability.html","Bayes statistikasi · Ehtimollik","bayesian-statistics"],
+  bthink:[G+"bayesian-statistics-for-data-scientists/03_bayesian_thinking.html","Bayes statistikasi · Bayescha fikrlash","bayesian-statistics"],
+  ab:[G+"bayesian-statistics-for-data-scientists/04_ab_test.html","Bayes statistikasi · A/B sinov","bayesian-statistics"],
+  mc:[G+"bayesian-statistics-for-data-scientists/08_monte_carlo.html","Bayes statistikasi · Monte-Karlo","bayesian-statistics"],
+  risk:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-3_risk-measures.html","Doktorlik dissertatsiyasi sharhi 1-bob · Xavf oʻlchovi","my_article_00"],
+  garch:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-5_arch-garch.html","Doktorlik dissertatsiyasi sharhi 1-bob · ARCH va GARCH","my_article_00"],
+  btc:[G+"my_article_01_bitcoin_price_analytics/crypto_info_efficiency.html","Kriptoaktivlarning axborot samaradorligi","my_article_01"],
+  poll:[G+"my_article_08_poll_reweighting_lab/X1_poll_reweighting.html","Soʻrovnoma tarafkashligini tuzatish","my_article_08"],
+  claim:[G+"insurtech__case_classification_model_01/1_claim_question.html","Insurtech tasnif namunasi · Murojaat boʻlishi","insurtech_classification"],
+  charge:[G+"insurtech__case_regreesion_model_01/1_charges_question.html","Insurtech regressiya namunasi · Sugʻurta toʻlovi","insurtech_regression"],
+  anomaly:[G+"Anomaly_detection_tatics/","Anomaliyalarni aniqlash taktikasi","Anomaly_detection"],
+  markov:[G+"markov_player/markov_player.html","Oʻyinchining keyingi harakati (Markov)","markov_player"],
+  ridge:[G+"Regression_ridge_lasso/RG_ridge_lasso.html","Ridge va Lasso","Regression_ridge_lasso"],
+  ts:[G+"timeseries-trilogy/1_3_arima14.html","Vaqt qatorlari uchlik · ARIMA","timeseries-trilogy"],
+  prompt:[G+"generative-ai-prompt-strategy/","Generativ AI dan foydalanish strategiyasi","generative-ai-prompt-strategy"]
+};
+
+/* ---------- families ---------- */
+const FAM={
+  count:{ko:"Diskret sanoq",v:"--f-count"},
+  normal:{ko:"Normal oila",v:"--f-normal"},
+  wait:{ko:"Musbat · kutish vaqti",v:"--f-wait"},
+  unit:{ko:"0 dan 1 gacha oraliq",v:"--f-unit"},
+  test:{ko:"Sinov statistikasi",v:"--f-test"},
+  tail:{ko:"Qalin dum",v:"--f-tail"}
+};
+
+/* ---------- distributions ---------- */
+const D=[
+{id:"bernoulli",ko:"Bernulli",en:"Bernoulli",sym:"Bernoulli(p)",fam:"count",pos:[-8.3,4,3],
+ short:"Bir marta ha/yoʻq",story:"Tangani bir marta tashlaysiz: muvaffaqiyat boʻlsa 1, muvaffaqiyatsizlik boʻlsa 0. Barcha diskret sanoq taqsimotlarining gʻisht qismi.",
+ sup:"{0, 1}",f:"P(X=1)=p, P(X=0)=1−p",mean:"p",vr:"p(1−p)",
+ uses:["Bosish · xarid · sugʻurta murojaati kabi 0/1 natija","Logistik regressiyaning maqsadli oʻzgaruvchisi","A/B sinovda bitta foydalanuvchining natijasi","Dropout: neyronni p ehtimol bilan oʻchiruvchi maska"],
+ py:`X = stats.bernoulli(p=0.3)
+X.pmf([0, 1])                 # [0.7, 0.3]
+X.rvs(size=10, random_state=0)`,
+ pr:`Sugʻurta murojaati (0/1) ustuni bor maʼlumot beraman. Bernulli taqsimoti sifatida koʻrib\n1) umumiy murojaat ehtimoli p va 95% ishonch oraligʻi\n2) yosh guruhlari boʻyicha p solishtirish jadvali\n3) scipy.stats kodi\n4) noprofessional uchun 3 qatorli xulosa\nni tuzing. p 0,05 dan kichik boʻlsa, nomutanosib maʼlumot haqida ogohlantirishlarni ham yozing.`,
+ links:["ch03","claim"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],xr:[0,1],disc:true,fn:(k,p)=>k===1?p:(k===0?1-p:0)}},
+
+{id:"binomial",ko:"Binomial",en:"Binomial",sym:"Bin(n, p)",fam:"count",pos:[2,3.5,3],
+ short:"n marta muvaffaqiyat soni",story:"Bernulli n marta mustaqil takrorlanib muvaffaqiyatlar soni sanaladi. Puasson va normal yaqinlashish ikkalasi ham shu yerdan boshlanadi.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ",mean:"np",vr:"np(1−p)",
+ uses:["Partiyadagi nosoz mahsulotlar soni","Soʻrovnomadagi roziliklar soni","Konversiya sinovi (nisbat sinovi)"],
+ py:`X = stats.binom(n=10, p=0.3)\nX.pmf(3), X.cdf(3)\nstats.binomtest(k=37, n=100, p=0.3)        # aniq binomial sinov\n# limit: n katta va p kichik boʻlsa, puassonga deyarli teng\nstats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)`,
+ pr:`Soʻrovnomada 1 000 kishidan 412 kishi qoʻllab-quvvatlagan. Binomial taqsimot bilan\n1) Ishonch oraliqini 95% aniq usul (Clopper-Pearson) va normal yaqinlashuv bilan ikkalasida\n2) Ikki usul farqi qachon katta boʻlishini n·p shartlari bilan tushuntiring\n3) scipy kodi\nbering. Namuna jins va yosh nisbatlaridan farq qilsa qanday tuzatish kerakligini ham bir xatboshida yozing.`,
+ links:["ch03","poll","ab"],
+ sw:{lab:"n (p=0.3)",vals:[5,10,15,20,30,40,50],xr:[0,30],disc:true,fn:(k,n)=>k>n?0:E(lch(n,k)+k*LN(0.3)+(n-k)*LN(0.7))}},
+
+{id:"geometric",ko:"Geometrik",en:"Geometric",sym:"Geom(p)",fam:"count",pos:[-7.8,7.2,3],
+ short:"Birinchi muvaffaqiyatgacha urinishlar soni",story:"Muvaffaqiyat chiqquncha necha marta tashlash kerak. Oldingi muvaffaqiyatsizliklar kelajakka taʼsir qilmaydi — bu xotirasiz taqsimot.",
+ sup:"{1, 2, …}",f:"P(X=k)=(1−p)ᵏ⁻¹p",mean:"1/p",vr:"(1−p)/p²",
+ uses:["Birinchi xaridgacha tashrif soni","Tarmoqdagi qayta uzatishlar soni","Oʻyinchi tark etguncha oʻynagan oʻyinlar soni"],
+ py:`X = stats.geom(p=0.3)          # scipy ham 1 dan sanaydi (urinishlar soni)\nX.pmf(1)                         # 0.3\nX.mean()                         # 1/p = 3.33`,
+ pr:`Ilova foydalanuvchilarining birinchi toʻlovgacha tashriflar soni maʼlumoti bor. Geometrik taqsimot bilan\n1) p ni baholash va «5 ta ichida toʻlash ehtimoli»\n2) xotirasizlik farazini tekshirish usuli (tashrif raqami boʻyicha toʻlov ulushi jadvali)\n3) mos kelmasa, manfiy binomial yoki diskret Veybull muqobili\nni scipy kodi bilan tushuntiring. Avval 1 dan yoki 0 dan sanashni aniqlang.`,
+ links:["ch03","markov"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6],xr:[1,15],disc:true,fn:(k,p)=>k<1?0:Math.pow(1-p,k-1)*p}},
+
+{id:"negbin",ko:"Manfiy binomial",en:"Negative binomial",sym:"NB(r, p)",fam:"count",pos:[-2.5,7,3],
+ short:"r-muvaffaqiyatgacha muvaffaqiyatsizliklar soni",story:"Geometrik taqsimotni r marta qoʻshish. Amalda dispersiya oʻrtachadan katta boʻlgan sanoq maʼlumotlari (ortiqcha tarqalish) uchun puassonning oʻrniga koʻpincha shuni ishlatamiz.",
+ sup:"{0, 1, 2, …} (muvaffaqiyatsizliklar soni)",f:"P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ",mean:"r(1−p)/p",vr:"r(1−p)/p²",
+ uses:["Ortiqcha tarqalishli sanoq: sugʻurta murojaatlari, nuqsonlar, avariyalar","Gen ekspressiyasi soni (RNA-seq)","Mijozlarning xaridlar soni"],
+ py:`X = stats.nbinom(n=5, p=0.5)    # n=r, muvaffaqiyatsizliklar sanaladi\nX.pmf(0)                          # 0.5**5 = 0.03125\n# oʻrtacha μ, dispersiya v ga oʻtkazish: p = μ/v, r = μ²/(v−μ)\nmu, v = 4.0, 9.0\nstats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0`,
+ pr:`Har oy mijozlar shikoyatlari soni oʻrtacha 4, dispersiya 9.\n1) oʻrtacha va dispersiya bilan puasson nega mos kelmasligini tushuntiring\n2) manfiy binomial parametrlarini (r, p) scipy.stats.nbinom boʻyicha hisoblang\n3) puasson va manfiy binomial AIC solishtirish kodi\n4) natijani operatsion mas'ul uchun 3 qatorda yozing\nni tuzing. scipy nbinom muvaffaqiyatsizliklarni sanashini jadvalda tekshiring.`,
+ links:["ch03"],
+ sw:{lab:"r (p=0.5)",vals:[1,2,3,5,7,10],xr:[0,25],disc:true,fn:(k,r)=>E(lch(k+r-1,k)+r*LN(0.5)+k*LN(0.5))}},
+
+{id:"betabinom",ko:"Beta-binomial",en:"Beta-binomial",sym:"BetaBin(n, α, β)",fam:"count",pos:[2.5,7,3],
+ short:"Ehtimoli tebranadigan binomial",story:"Muvaffaqiyat ehtimoli p har bir odam yoki doʻkon uchun turlicha boʻlib, bu farq beta taqsimotiga boʻysunsa, muvaffaqiyatlar soni. Oddiy binomialdan koʻproq tarqaladi.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·B(k+α, n−k+β)/B(α, β)",mean:"nα/(α+β)",vr:"nαβ(α+β+n)/[(α+β)²(α+β+1)]",
+ uses:["Doʻkon yoki reklama boʻyicha konversiya farqi","Bayes A/B sinovining bashorat taqsimoti","Futbolchilar zarbasi kabi ortiqcha tarqalgan nisbat"],
+ py:`X = stats.betabinom(n=10, a=2, b=3)\nX.pmf(4), X.mean()\nstats.betabinom(10, 1, 1).pmf([0, 5, 10])   # α=β=1 → 0~10 tekis`,
+ pr:`30 ta doʻkon boʻyicha tashrif buyuruvchilar va xaridorlar soni bor.\n1) doʻkonlar orasidagi xaridor ulushi farqi tasodifmi, binomial va beta-binomial bilan solishtiring\n2) α, β ni baholang (moment usuli va maksimal ehtimollik ikkalasi)\n3) yangi doʻkonga 200 tashrif buyuruvchi kelganda xaridorlar soni uchun bashorat oraligʻi\nni scipy.stats.betabinom kodi bilan koʻrsating.`,
+ links:["ab","bthink"],
+ sw:{lab:"α = β (n=10)",vals:[0.5,1,2,4,8,20],xr:[0,10],disc:true,fn:(k,a)=>E(lch(10,k)+lbeta(k+a,10-k+a)-lbeta(a,a))}},
+
+{id:"discunif",ko:"Diskret tekis",en:"Discrete uniform",sym:"DU{1, …, n}",fam:"count",pos:[7.5,7,3],
+ short:"Zar kabi hammasi bir xil ehtimol bilan",story:"n ta qiymatning har biri 1/n ehtimolga ega. Tasodifiy qur'a va tasodifiy taqsimlashning asosi.",
+ sup:"{1, …, n}",f:"P(X=k)=1/n",mean:"(n+1)/2",vr:"(n²−1)/12",
+ uses:["Bootstrap'da indeks tanlash","Qur'a va tasodifiy taqsimlash","Adolat sinovining nol gipotezasi"],
+ py:`X = stats.randint(1, 7)       # 1~6 (oxirgi 7 kiradi emas)\nX.pmf(3), X.mean()             # 1/6, 3.5\nnp.random.default_rng(0).integers(1, 7, size=10)`,
+ pr:`600 marta tashlangan zar natijalari jadvali bor. Diskret tekis taqsimotni nol gipoteza sifatida olib:\n1) xi-kvadrat moslik sinovi (scipy.stats.chisquare)\n2) qaysi yoqning kutilganidan ko‘p tushganini ko‘rsatuvchi qoldiqlar jadvali\n3) quvvat: bir yoq 1/5 ehtimollikka ega bo‘lganda 600 marta tashlashda uni ushlay olishimizni simulyatsiya bilan tekshirish\nni qiling.`,
+ links:["ch03b"],
+ sw:{lab:"n",vals:[2,3,4,6,8,10],xr:[1,10],disc:true,fn:(k,n)=>(k>=1&&k<=n)?1/n:0}},
+
+{id:"poisson",ko:"Puasson",en:"Poisson",sym:"Poisson(λ)",fam:"count",pos:[-3.8,2.6,3],
+ short:"birlik vaqtdagi kam uchraydigan hodisalar soni",story:"keng vaqt yoki makonda kam uchraydigan hodisalar tarqalgan holda yuz beradigan soni. O‘rtacha va dispersiya bir xil, λ. Hodisalar orasidagi interval eksponensial taqsimotga ega.",
+ sup:"{0, 1, 2, …}",f:"P(X=k)=e^(−λ)·λᵏ/k!",mean:"λ",vr:"λ",
+ uses:["soatiga qo‘ng‘iroq, buyurtma, da’vo soni","veb-trafik, server xatolari soni","anomaliyani aniqlash uchun asos chiziq (hodisalar keskin oshishi)"],
+ py:`X = stats.poisson(mu=4)\nX.pmf(2), X.sf(9)             # P(X>9): kuniga 10 ta va undan ko‘p bo‘lish ehtimoli\ncounts = X.rvs(365, random_state=0)\ncounts.mean(), counts.var()   # ikkalasi yaqin bo‘lishi kerak, aks holda Puasson emas`,
+ pr:`365 kunlik kunlik da’vo soni csv (date, claims) berilgan. Puasson bilan:\n1) o‘rtacha va dispersiyani solishtirib, ortiqcha tarqalishni baholang\n2) hafta kuni ta’sirini kiritgan Puasson regressiyasi (statsmodels GLM)\n3) ortiqcha tarqalish bo‘lsa, manfiy binomial muqobil va AIC taqqoslash\n4) “kuniga 15 ta va undan ko‘p” yil davomida necha marta bo‘lishi\nni kod va izohlar bilan alohida bo‘lib bering.`,
+ links:["ch03","anomaly"],
+ sw:{lab:"λ",vals:[1,2,4,7,10,15],xr:[0,30],disc:true,fn:(k,l)=>E(k*LN(l)-l-lgam(k+1))}},
+
+{id:"hypergeom",ko:"Gipergeometrik",en:"Hypergeometric",sym:"HG(N, K, n)",fam:"count",pos:[7.5,4,3],
+ short:"qaytarib qo‘ymasdan tanlash",story:"N ta ichida K ta muvaffaqiyatli bo‘lgan qutidan n ta qaytarib qo‘ymasdan tanlanganda muvaffaqiyatlar soni. Quti katta bo‘lsa binomialga yaqinlashadi.",
+ sup:"max(0, n−N+K) ~ min(n, K)",f:"P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)",mean:"nK/N",vr:"n(K/N)(1−K/N)(N−n)/(N−1)",
+ uses:["partiya namuna tekshiruvi","Fisherning aniq sinovi","gen to‘plamini boyitish tahlili"],
+ py:`# scipy tartibi: M=umumiy N, n=muvaffaqiyatlar soni K, N=tanlash soni n  ← nomga e’tibor\nX = stats.hypergeom(M=50, n=20, N=10)\nX.pmf(4), X.mean()             # o‘rtacha 10·20/50 = 4\nstats.fisher_exact([[8, 2], [1, 5]])`,
+ pr:`500 ta detal partiyasidan 20 ta qaytarib qo‘ymasdan tanlab tekshiriladi. Nuqsonli 2 tadan kam bo‘lsa qabul qilinadi.\n1) partiya nuqson darajasi 1%, 3%, 5%, 10% bo‘lganda qabul ehtimoli (OC egri chizig‘i)\n2) binomial yaqinlashtirish bilan farqni jadvalda ko‘rsating\n3) scipy.stats.hypergeom kodi — M, n, N parametrlariga bizning raqamlarni qo‘yib, alohida qator qilib bering.`,
+ links:["ch03","poll"],
+ sw:{lab:"tanlash soni n (N=50, K=20)",vals:[2,5,10,15,20,30],xr:[0,20],disc:true,fn:(k,n)=>{const N=50,K=20;if(k<Math.max(0,n-(N-K))||k>Math.min(n,K))return 0;return E(lch(K,k)+lch(N-K,n-k)-lch(N,n));}}},
+
+{id:"normal",ko:"normal",en:"Normal",sym:"N(μ, σ²)",fam:"normal",pos:[-2,0,0],
+ short:"kichik omillar yig‘indisi, qo‘ng‘iroq shakli",story:"ko‘p kichik omil qo‘shilganda natija asl taqsimotdan qat’i nazar qo‘ng‘iroq shakliga yaqinlashadi (markaziy limit teoremasi). Shu sababli limit o‘qlarining ko‘pchiligi shu yerga yo‘naltiriladi.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))",mean:"μ",vr:"σ²",
+ uses:["o‘lchov xatosi, regressiya qoldiqlari","o‘rtacha uchun ishonch oralig‘i","z-ball bo‘yicha anomaliyani aniqlash","Ridge regressiyasining oldingi taqsimoti (L2)","Gauss jarayoni, og‘irliklarni dastlabki qiymatlash (He·Xavier normal)"],
+ py:`X = stats.norm(loc=170, scale=6)   # scale — standart og‘ish σ (dispersiya emas)\nX.cdf(180) - X.cdf(160)            # 160–180 orasidagi ulush\nX.ppf([0.025, 0.975])\nstats.shapiro(data)                  # normallik sinovi\nstats.probplot(data, dist="norm")    # QQ grafik koordinatalari`,
+ pr:`Sensorning 2 000 ta oʻlchov qiymati bor. Normal taqsimot taxminini tekshirmoqchiman.\n1) Gistogramma + normal egri chiziq, QQ-grafik kodi\n2) Shapiro va Anderson testlari natijasini talqin qiling (katta namunada kichik farq ham muhim chiqishi haqida)\n3) Dumlar qalin boʻlsa, t-taqsimot bilan solishtiring\n4) 3σ tashqarisidagi qiymatlarni anomaliya deb olganda kutilgan va haqiqiy sonini\nbering. Kod izohida scale standart chetlanish ekanini yozing.`,
+ links:["normal","samp","anomaly","ridge","ts"],
+ sw:{lab:"σ",vals:[0.5,0.75,1,1.5,2,3],xr:[-6,6],disc:false,fn:(x,s)=>nrm(x,0,s)}},
+
+{id:"stdnormal",ko:"standart normal",en:"Standard normal",sym:"Z ~ N(0, 1)",fam:"test",pos:[-6,-3.5,-3],
+ short:"birliksiz normal, sinovlar uchun asos",story:"normal o‘zgaruvchidan o‘rtachani ayirib standart og‘ishga bo‘lsak, standart normal hosil bo‘ladi. Xi-kvadrat, t, F va Koshi — barchasi Z dan yasaladi.",
+ sup:"(−∞, ∞)",f:"φ(z)=e^(−z²/2)/√(2π)",mean:"0",vr:"1",
+ uses:["z-sinov, ulush sinovi","standartlashtirilgan ball taqqoslash","kvantillar 1.645, 1.96, 2.576","diffuziya modellari va VAE shovqini, qayta parametrlash X = μ + σZ"],
+ py:`Z = stats.norm()                # loc=0, scale=1\nZ.ppf(0.975)                     # 1.959964\n2 * Z.sf(2.3)                    # ikki tomonlama p-qiymat\nstats.zscore(data)               # ma’lumotni standartlashtirish`,
+ pr:`ikki sinfning imtihon ballari bor (o‘rtacha va standart og‘ish turli).\n1) har bir o‘quvchi ballini z-ball ga aylantirib sinflar orasida solishtirish\n2) har sinf bo‘yicha yuqori 5% ni ajratuvchi xom ball\n3) z = 2.3 bo‘lganda bir tomonlama va ikki tomonlama p-qiymat\nni scipy.stats.norm kodi va nomutaxassis uchun tushuntirish bilan bering.`,
+ links:["normal","hyp"],
+ sw:{lab:"t(ν) Z ga intiladi",vals:[1,2,4,8,16,64],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"lognormal",ko:"log-normal",en:"Lognormal",sym:"LogN(μ, σ²)",fam:"wait",pos:[-8,0,0],
+ short:"ko‘paytirilganda o‘sadigan miqdor",story:"bir nechta nisbat ko‘paytirilib o‘sadigan miqdorning logarifmi normal bo‘ladi. O‘ng dumi uzun va doim musbat.",
+ sup:"(0, ∞)",f:"f(y)=1/(yσ√(2π))·e^(−(ln y−μ)²/(2σ²))",mean:"e^(μ+σ²/2)",vr:"(e^(σ²)−1)·e^(2μ+σ²)",
+ uses:["aksiyalar narxi (geometrik Braun harakati)","daromad, sug‘urta to‘lovi, ko‘chmas mulk narxi","veb javob vaqti"],
+ py:`mu, sigma = 0.0, 0.6\nY = stats.lognorm(s=sigma, scale=np.exp(mu))   # s=σ, scale=e^μ\nY.mean(), Y.median()                          # o‘rtacha > mediana\ns, loc, scale = stats.lognorm.fit(data, floc=0)\nnp.log(scale)                                  # μ bahosi`,
+ pr:`sug‘urta to‘lovlari ma’lumotlari (musbat, o‘ng dumi uzun) bor.\n1) log-normal, gamma, Weibull uchta nomzodni moslashtirib AIC va QQ grafik bilan solishtirish\n2) har bir nomzod bo‘yicha eng yuqori 1% to‘lov (99% kvantil)\n3) avval scipy lognorm ning s va scale parametrlari μ, σ bilan qanday mos kelishini jadvalda ko‘rsating\nni bering. O‘rtacha va mediana farqini ham izohlang.`,
+ links:["risk","btc","charge"],
+ sw:{lab:"σ (μ=0)",vals:[0.25,0.4,0.6,0.8,1,1.3],xr:[0.001,5],disc:false,fn:(y,s)=>y<=0?0:E(-((LN(y))**2)/(2*s*s))/(y*s*SQ(2*PI))}},
+
+{id:"beta",ko:"beta",en:"Beta",sym:"Beta(α, β)",fam:"unit",pos:[3.5,0,0],
+ short:"ehtimollik haqidagi ehtimollik",story:"0 va 1 orasidagi qiymatlar taqsimoti. Buni α−1 marta muvaffaqiyat va β−1 marta muvaffaqiyatsizlik kuzatgan odamning ishonchi sifatida o‘qish qulay. Binomial ma’lumot kelganda beta o‘z-o‘zidan yangilanadi.",
+ sup:"(0, 1)",f:"f(x)=x^(α−1)(1−x)^(β−1)/B(α, β)",mean:"α/(α+β)",vr:"αβ/[(α+β)²(α+β+1)]",
+ uses:["Bayesning A/B testi oldingi va keyingi taqsimoti","Tompson namunasi (bandit)","ulush, bozor ulushi ma’lumoti, muddat bahosi (PERT)"],
+ py:`prior = stats.beta(a=1, b=1)                 # tekis oldingi taqsimot\npost = stats.beta(a=1 + 37, b=1 + 63)          # 100 kishidan 37 tasi konvertatsiya\npost.mean(), post.interval(0.95)\n# B variant A dan yaxshiroq bo‘lish ehtimoli\nrng = np.random.default_rng(0)\n(stats.beta(1+45, 1+55).rvs(10**5, random_state=rng) >\n post.rvs(10**5, random_state=rng)).mean()`,
+ pr:`A variantda 1 000 kishidan 37 kishi, B variantda 1 000 kishidan 45 kishi konversiya qildi. Bayes usulida\n1) Tekis oldindan taqsimot Beta(1,1) boʻlganda ikki variantning keyingi taqsimoti\n2) B ning A dan yaxshi boʻlish ehtimoli va kutilgan yoʻqotish\n3) Oldindan taqsimotni Beta(2,50) ga oʻzgartirganda xulosa oʻzgaradimi\nscipy kodi va grafik bilan koʻrsating. Chastotaviy nisbat testi natijasini ham yonma-yon qoʻying.`,
+ links:["bthink","ab"],
+ sw:{lab:"α (β=3)",vals:[0.5,1,2,3,5,8],xr:[0.001,0.999],disc:false,fn:(x,a)=>E((a-1)*LN(x)+2*LN(1-x)-lbeta(a,3))}},
+
+{id:"uniform",ko:"tekis",en:"Uniform",sym:"U(0, 1)",fam:"unit",pos:[8,0,0],
+ short:"barcha tasodifiy sonlarning boshlang‘ich nuqtasi",story:"0 va 1 orasida hamma joyda bir xil. U ni cdf ning teskari funksiyasiga qo‘yib, istalgan taqsimotdan tanlash mumkin (teskari almashtirish usuli). Barcha simulyatsiyalarning boshlang‘ich nuqtasi.",
+ sup:"(0, 1)",f:"f(x)=1",mean:"1/2",vr:"1/12",
+ uses:["Monte-Karlo simulyatsiyasi","teskari almashtirish usuli (−ln U → eksponensial)","nol gipoteza ostida p-qiymat taqsimoti","og‘irliklarni dastlabki qiymatlash (Xavier tekis), giperparametrlarni tasodifiy qidirish"],
+ py:`U = stats.uniform(loc=0, scale=1)     # [loc, loc+scale] oralig‘i\nu = U.rvs(5, random_state=0)\n-np.log(u) / 2.0                        # eksponensial (λ=2) tasodifiy sonlar\nstats.norm.ppf(u)                       # standart normal tasodifiy sonlar`,
+ pr:`Monte-Karlo usulida aylana sonini (π) baholovchi dars misoli tuzing.\n1) Tekis tasodifiy sonlar n = 100, 10 000, 1 000 000 boʻlganda baho va xato\n2) Xatoning 1/√n tezligida kamayishini koʻrsatuvchi grafik\n3) Xuddi shu tekis sonlardan koʻrsatkichli va normal sonlarni teskari almashtirish usulida hosil qiluvchi kod\n30 qatordan oshmasin.`,
+ links:["mc"],
+ sw:{lab:"n ta tekis sonning o‘rtachasi (markaziy limit)",vals:[1,2,3,4,6,8],xr:[0,1],disc:false,fn:(x,n)=>Math.max(0,irwinMean(x,n))}},
+
+{id:"chisq",ko:"xi-kvadrat",en:"Chi-squared",sym:"χ²(ν)",fam:"test",pos:[-1,-3.5,-3],
+ short:"standart normal kvadratlari yig‘indisi",story:"ν ta standart normal sonni kvadratlab qo‘shganda hosil bo‘ladi. Namuna dispersiyasi shu taqsimotga bo‘ysunadi, shuning uchun dispersiyani baholash va moslik sinovida ishlatiladi.",
+ sup:"(0, ∞)",f:"f(x)=x^(ν/2−1)e^(−x/2)/(2^(ν/2)Γ(ν/2))",mean:"ν",vr:"2ν",
+ uses:["dispersiya uchun ishonch oralig‘i","moslik va mustaqillik sinovi","olish nisbati sinovi uchun etalon taqsimot","xususiyat tanlash (SelectKBest ning chi2 bali)"],
+ py:`X = stats.chi2(df=4)\nX.ppf(0.95)                      # chegara 9.488\nstats.chisquare(observed, expected)\nchi2, p, dof, exp = stats.chi2_contingency(table)\n# gamma ning bir holati: χ²(ν) = Gamma(a=ν/2, scale=2)\nstats.gamma(a=2, scale=2).ppf(0.95)   # 9.488`,
+ pr:`jins (2) × tanlangan tarif (3) kesishma jadvali bor.\n1) xi-kvadrat mustaqillik sinovi va erkinlik darajasini hisoblash sababi\n2) kutilgan chastotasi 5 dan kam katakchalar bo‘lsa muqobil (Fisher aniq sinovi, kategoriyalarni birlashtirish)\n3) effekt kattaligi Kramer V\nni scipy kodi bilan bering. Xi-kvadrat standart normal kvadratlari yig‘indisi ekanini 5 qatorli simulyatsiya bilan ko‘rsating.`,
+ links:["tcf","dof"],
+ sw:{lab:"ν",vals:[1,2,3,4,6,9,12],xr:[0.01,25],disc:false,fn:(x,v)=>gpdf(x,v/2,0.5)}},
+
+{id:"t",ko:"Styudent t",en:"Student t",sym:"t(ν)",fam:"test",pos:[-4,-6.5,-3],
+ short:"σ noma’lum bo‘lgandagi Z",story:"populyatsiya standart og‘ishi namuna bilan baholanganda Z dan qalinroq dumli t hosil bo‘ladi. ν=1 bo‘lsa Koshi, ν katta bo‘lsa Z ga aylanadi. Asl rasmda yo‘q edi, qo‘shildi.",
+ sup:"(−∞, ∞)",f:"f(x)=Γ((ν+1)/2)/(√(νπ)Γ(ν/2))·(1+x²/ν)^(−(ν+1)/2)",mean:"0 (ν>1)",vr:"ν/(ν−2) (ν>2)",
+ uses:["kichik namuna o‘rtachasi, ikki guruhni solishtirish","regressiya koeffitsiyenti sinovi","qalin dumli daromadlilik (GARCH-t)"],
+ py:`T = stats.t(df=9)\nT.ppf(0.975)                      # 2.262 (Z da 1.96)\nstats.ttest_1samp(x, popmean=5)\nstats.ttest_ind(a, b, equal_var=False)   # Uelch sinovi\ndf, loc, scale = stats.t.fit(returns)     # daromadlilik dumini moslashtirish`,
+ pr:`yangi A va B mahsulotining qoniqish ballari (har biridan 12 kishi) bor.\n1) dispersiyalar tengligini tekshirib, Uelch t-sinovi yoki Styudent t-sinovidan qaysini olish\n2) 95% ishonch oralig‘i va effekt kattaligi (Koen d)\n3) 12 kishilik namunada normallik shubhali bo‘lsa, o‘rin almashtirish sinovi bilan tekshirish\nni scipy kodi bilan bering. 1.96 o‘rniga 2.20 chegarasini nega ishlatishni ham tushuntiring.`,
+ links:["tcf","beer","two","garch"],
+ sw:{lab:"ν",vals:[1,2,3,5,10,30],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"f",ko:"F",en:"F (Fisher–Snedecor)",sym:"F(ν₁, ν₂)",fam:"test",pos:[-0.5,-7.5,-3],
+ short:"ikki dispersiya nisbati",story:"erkinlik darajasiga bo‘lingan ikki xi-kvadratning nisbati. Guruhlararo tarqalish guruh ichidagi tarqalishdan katta ekanini o‘lchovchi dispersion tahlil va regressiyaning umumiy sinovi uchun etalon.",
+ sup:"(0, ∞)",f:"X=(χ²₁/ν₁)/(χ²₂/ν₂)",mean:"ν₂/(ν₂−2) (ν₂>2)",vr:"2ν₂²(ν₁+ν₂−2)/[ν₁(ν₂−2)²(ν₂−4)] (ν₂>4)",
+ uses:["bir omilli va ikki omilli dispersion tahlil","regressiya modelining umumiy ahamiyatliligi","ikki guruh dispersiyalarining tengligi sinovi","ichki modellarni solishtirish, xususiyat tanlash (f_classif)"],
+ py:`F = stats.f(dfn=5, dfd=10)\nF.sf(3.2)                          # p-qiymat\nstats.f_oneway(g1, g2, g3)          # bir omilli dispersion tahlil\nstats.t(10).ppf(0.975)**2, stats.f(1, 10).ppf(0.95)   # bir xil: t² = F(1,ν)`,
+ pr:`30 kunlik reklama matnlarining 3 turi bo‘yicha bosish darajasi bor.\n1) bir omilli dispersion tahlil jadvali (kvadratlar yig‘indisi, erkinlik darajasi, F, p) hisoblash tartibi bilan\n2) ahamiyatli bo‘lsa, keyingi solishtirish (Tukey HSD)\n3) dispersiyalar teng bo‘lmasa, Uelch ANOVA muqobili\nni scipy va statsmodels kodi bilan bering. F ikki xi-kvadrat nisbati ekanini bitta rasm bilan tushuntiring.`,
+ links:["tcf","anova"],
+ sw:{lab:"ν₁ (ν₂=10)",vals:[1,2,5,10,20,50],xr:[0.01,5],disc:false,fn:(x,d1)=>{const d2=10;return E(0.5*(d1*LN(d1*x)+d2*LN(d2)-(d1+d2)*LN(d1*x+d2))-LN(x)-lbeta(d1/2,d2/2));}}},
+
+{id:"gamma",ko:"gamma",en:"Gamma",sym:"Gamma(r, λ)",fam:"wait",pos:[3.5,-3.5,0],
+ short:"r-chi hodisagacha kutish vaqti",story:"r ta eksponensial kutish vaqtining yig‘indisi. r butun bo‘lmasligi ham mumkin, musbat va o‘ng tomonga cho‘zilgan miqdorlarga moslashadi. Xi-kvadrat va eksponensial ikkalasi ham gamma ning xususiy holi.",
+ sup:"(0, ∞)",f:"f(x)=λʳ·x^(r−1)·e^(−λx)/Γ(r)",mean:"r/λ",vr:"r/λ²",
+ uses:["sug‘urta to‘lovi hajmi, yog‘ingarchilik miqdori","Puasson λ si uchun konyugat oldingi taqsimot","ko‘p bosqichli jarayonning umumiy vaqti","Bayes modelida aniqlik (1/σ²) uchun oldingi taqsimot"],
+ py:`r, lam = 3, 1.0\nX = stats.gamma(a=r, scale=1/lam)   # scale = 1/λ ← eng ko‘p uchraydigan xato\nX.mean()                             # r/λ = 3\na, loc, scale = stats.gamma.fit(data, floc=0)\na, 1/scale                           # (r, λ) baholari`,
+ pr:`ta’mirlash so‘rovidan tugaguncha ketgan vaqt (soatda) 800 ta yozuv bor.\n1) gamma, log-normal, Weibull moslashuvi va AIC solishtirish\n2) gamma ning r, λ ni scipy ning a, scale ga aylantirish jadvali (scale = 1/λ ni tekshiring)\n3) “48 soat ichida tugash” ehtimoli va 90% kvantil\nni kod va izohlar bilan alohida bering.`,
+ links:["charge","bprob"],
+ sw:{lab:"r (λ=1)",vals:[1,1.5,2,3,5,8],xr:[0.01,15],disc:false,fn:(x,r)=>gpdf(x,r,1)}},
+
+{id:"exponential",ko:"eksponensial",en:"Exponential",sym:"Exp(λ)",fam:"wait",pos:[8,-3.5,0],
+ short:"keyingi hodisagacha kutish vaqti",story:"Puasson jarayonida keyingi hodisagacha kutish vaqti. Allaqachon kutilgan vaqt keyingi kutishga ta’sir qilmaydi (xotirasizlik).",
+ sup:"[0, ∞)",f:"f(x)=λe^(−λx)",mean:"1/λ",vr:"1/λ²",
+ uses:["mijozlar kelish oralig‘i, navbat nazariyasi","doimiy ishdan chiqish tezligiga ega detal umri","omon qolish tahlilining asosiy modeli"],
+ py:`lam = 2.0\nX = stats.expon(scale=1/lam)      # rate emas, scale=1/λ\nX.mean(), X.sf(1.0)               # 0.5, e^(−2)\nloc, scale = stats.expon.fit(gaps, floc=0)\n1/scale                           # λ bahosi = 1/namuna o‘rtachasi`,
+ pr:`do‘kondagi mijozlarning kelish vaqti yozuvlari bor.\n1) kelish oraliqlarini hisoblab eksponensial moslashtirish, QQ grafik\n2) vaqt oralig‘iga qarab λ turlicha ekanini tekshirish (bir jinsli bo‘lmagan Puasson jarayoni ehtimoli)\n3) 2 ta kassir bo‘lganda o‘rtacha kutish vaqti (M/M/2 formulasi)\nni kod bilan bering. scipy expon scale=1/λ ni qabul qilishini izohda yozing.`,
+ links:["markov"],
+ sw:{lab:"λ",vals:[0.5,0.75,1,1.5,2,3],xr:[0,5],disc:false,fn:(x,l)=>x<0?0:l*E(-l*x)}},
+
+{id:"cauchy",ko:"Koshi",en:"Cauchy",sym:"Cauchy(x₀, γ)",fam:"tail",pos:[-8,-7,0],
+ short:"o‘rtachasi yo‘q taqsimot",story:"ikki standart normalning nisbati. Dumlari shunchalik qalinki, o‘rtacha ham, dispersiya ham yo‘q. Namunaviy o‘rtachalar qancha ko‘p yig‘ilmasin yaqinlashmaydigan, katta sonlar qonuniga qarshi misol.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(πγ[1+((x−x₀)/γ)²])",mean:"yo‘q",vr:"yo‘q",
+ uses:["spektr rezonansi (Lorenz chizig‘i)","mustahkam baholashning stress testi","ekstremal dumli model sifatida t(1)","qalin dumli shovqin, masshtab parametri uchun yarim-Koshi oldingi taqsimoti"],
+ py:`X = stats.cauchy(loc=0, scale=1)\nx = X.rvs(10**5, random_state=0)\nnp.cumsum(x)[[99, 9999, 99999]] / [100, 10000, 100000]  # o‘rtacha barqarorlashmaydi\nnp.median(x)                                          # mediana barqaror`,
+ pr:`darsda “o‘rtachasi yo‘q taqsimot”ni ko‘rsatmoqchiman.\n1) 100 000 ta Koshi soni bo‘yicha yugurma o‘rtacha grafigi va normal sonlar yugurma o‘rtachasi bilan solishtirish\n2) mediana nega barqaror ekanini intuitiv tushuntirish\n3) moliyaviy daromadlilikda dumlar qalin bo‘lsa, o‘rtacha va standart og‘ish o‘rniga qaysi ko‘rsatkichni ishlatish\nni 15 qatorli kod bilan bering.`,
+ links:["risk"],
+ sw:{lab:"γ",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,g)=>1/(PI*g*(1+(x/g)**2))}},
+
+{id:"weibull",ko:"Weibull",en:"Weibull",sym:"Weibull(k, λ)",fam:"wait",pos:[4,-7.5,0],
+ short:"ishdan chiqish tezligi o‘zgaruvchan umr",story:"모양 k로 고장률의 흐름을 나타냅니다. k<1이면 초기 불량처럼 고장률이 줄고, k=1이면 지수, k>1이면 노화처럼 늘어납니다.",
+ sup:"[0, ∞)",f:"f(x)=(k/λ)(x/λ)^(k−1)·e^(−(x/λ)ᵏ)",mean:"λΓ(1+1/k)",vr:"λ²[Γ(1+2/k)−Γ(1+1/k)²]",
+ uses:["uskuna va detal umri, bashoratli texnik xizmat","shamol tezligi taqsimoti (shamol energetikasi)","material mustahkamligi"],
+ py:`X = stats.weibull_min(c=1.5, scale=1.0)   # c=k, scale=λ\nX.mean(), X.sf(2.0)                         # 2 soatdan ortiq chidash ehtimoli\nc, loc, scale = stats.weibull_min.fit(life, floc=0)\nc > 1                                       # True bo‘lsa qarish tipidagi ishdan chiqish`,
+ pr:`60 ta nasos uskunasining ishdan chiqqunga qadar ish vaqti bor (ba’zilari hali ishdan chiqmagan, tsenzura bilan).\n1) tsenzurani hisobga olgan Weibull moslashuvi (lifelines WeibullFitter)\n2) k bahosi bo‘yicha boshlang‘ich nuqson / tasodifiy / qarish turini aniqlash\n3) ishdan chiqish ehtimoli 10% bo‘ladigan vaqt (B10 umri) bo‘yicha texnik xizmat muddatini taklif qilish\nni kod va ishlab chiqarish mas’ullari uchun tushuntirish bilan alohida bering.`,
+ links:[],
+ sw:{lab:"k (λ=1)",vals:[0.5,1,1.5,2,3,5],xr:[0.01,3],disc:false,fn:(x,k)=>x<=0?0:k*Math.pow(x,k-1)*E(-Math.pow(x,k))}},
+
+{id:"laplace",ko:"Laplas",en:"Laplace (double exponential)",sym:"Laplace(μ, b)",fam:"tail",pos:[8.5,-7.5,0],
+ short:"o‘tkir va ikki tomonlama uzun dumli taqsimot",story:"ikki eksponensial kutish vaqtining ayirmasi. O‘rtasi o‘tkir, dumlari normaldan qalin. Bu taqsimotni oldingi taqsimot sifatida olsak, Lasso (L1) regressiya hosil bo‘ladi.",
+ sup:"(−∞, ∞)",f:"f(x)=e^(−|x−μ|/b)/(2b)",mean:"μ",vr:"2b²",
+ uses:["Lasso regressiyasining oldingi taqsimoti","differensial maxfiylik shovqini","mediana regressiyasi (eng kichik mutlaq og‘ish)"],
+ py:`X = stats.laplace(loc=0, scale=1)     # scale=b\nX.var()                                 # 2b² = 2\n# differensial maxfiylik: sezuvchanlik 1, ε=0.5 shovqin\nnoise = stats.laplace(scale=1/0.5).rvs(1000, random_state=0)`,
+ pr:`Ridge va Lasso ni Bayes nuqtai nazaridan tushuntiruvchi ma’ruza slaydi matnini yozing.\n1) normal oldingi taqsimot → Ridge (L2), Laplas oldingi taqsimot → Lasso (L1) ekanini 3 qator formula bilan\n2) ikki oldingi taqsimot zichligini bitta grafikda chizish kodi\n3) Lasso koeffitsiyentlarni aniq 0 qilishini o‘tkir uchi bilan tushuntirish\nni nomutaxassis tilida bering.`,
+ links:["ridge"],
+ sw:{lab:"b",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,b)=>E(-Math.abs(x)/b)/(2*b)}}
+];
+const byId={}; D.forEach(d=>byId[d.id]=d);
+
+/* easy explanations for each relation: [쉽게 말하면, 숫자로 보면] */
+const EASY={
+"bernoulli>binomial":["bitta tanganı tashlash Bernulli sinovidir. Shu tanganı n marta tashlab, nechta marta raqam tushganini sanasak, binomial hosil bo‘ladi.","raqam tushish ehtimoli 0.3 bo‘lgan tangani 10 marta tashlasak, raqamlar soni binomial(10, 0.3) bo‘yicha taqsimlanadi, o‘rtacha 10 × 0.3 = 3 ta."],
+"bernoulli>geometric":["xuddi shu tangani birinchi raqam tushguncha tashlashda davom etamiz. Shunga qadar tashlashlar soni geometrik taqsimotdir.","raqam ehtimoli 0.3 bo‘lsa, birinchi raqam o‘rtacha 1 ÷ 0.3 ≈ 3.3 tashlashdan keyin chiqadi."],
+"geometric>negbin":["“birinchi muvaffaqiyatgacha” ni r marta ketma-ket qo‘shsak, “r-muvaffaqiyatgacha” hosil bo‘ladi. r = 1 bo‘lsa geometrik taqsimot bilan bir xil.","muvaffaqiyat ehtimoli 0.5 bo‘lganda uchinchi muvaffaqiyatgacha bo‘lgan muvaffaqiyatsizliklar sonining o‘rtachasi 3 × 0.5 ÷ 0.5 = 3 marta."],
+"negbin>poisson":["muvaffaqiyatlarni juda ko‘p to‘plab, muvaffaqiyatsizliklar juda kam bo‘lsa, o‘rtacha muvaffaqiyatsizlik soni λ bitta qiymatga aylanadi. Bu shakl Puasson.","r = 1000, p = 0.996 bo‘lsa o‘rtacha muvaffaqiyatsizlik soni λ = 1000 × 0.004 = 4, bu Puasson(4) ga deyarli teng."],
+"beta>betabinom":["do‘konlarda xarid qilish darajasi p har doim biroz boshqacha va bu p beta taqsimotga bo‘ysunadi, deb olamiz. Shu ustida n ta mijozdan nechta xarid qilganini sanasak, beta-binomial hosil bo‘ladi.","xarid darajasi do‘konlar orasida tebransa, bir xil o‘rtachaga ega oddiy binomialga qaraganda natijalar kengroq tarqaladi."],
+"betabinom>binomial":["α + β juda katta bo‘lsa, xarid darajasi p bitta qiymat atrofida mahkam to‘planadi va tebranmaydi. Shunda oddiy binomial bilan bir xil bo‘ladi.","α = 300, β = 700 bo‘lsa, p deyarli 0.3 ga qotadi va binomial(n, 0.3) dan farqini ajratish qiyin."],
+"betabinom>discunif":["α = β = 1 bo‘lganda muvaffaqiyat ehtimoli p 0 va 1 orasida hamma joyda teng mumkin. Natijada muvaffaqiyatlar soni 0, 1, …, n ning hammasi bir xil ehtimollikka ega bo‘ladi.","n = 10 bo‘lsa muvaffaqiyatlar soni 0 dan 10 gacha har biri 1/11 ≈ 0.091 ehtimollik bilan teng."],
+"hypergeom>binomial":["quti juda katta bo‘lsa, bir nechta sharni olganda qolgan ulush deyarli o‘zgarmaydi. Olingan sharni qaytarib solganga o‘xshaydi va binomial bo‘ladi.","10 000 ta shardan qizil shar 30% boʻlgan joydan 10 ta olinsa, qaytarib qoʻyilganda ham qaytarmaganda ham ehtimollar oʻnlik kasrning uchinchi xonasigacha deyarli bir xil."],
+"binomial>poisson":["sinovlar soni juda ko‘p, muvaffaqiyat juda kam bo‘lsa, o‘rtacha soni λ = np yagona parametr bilan shakl belgilanadi. Bu Puasson.","n = 1000, p = 0.004 bo‘lgan binomial va Puasson(4) ehtimolliklari orasidagi farq 0.0004 dan kichik."],
+"binomial>normal":["sinovlar soni ko‘paysa, ustunlar grafigi qo‘ng‘iroq shakliga o‘tadi. O‘rtacha np, dispersiya np(1 − p) bo‘lgan normal bilan hisoblash mumkin.","100 marta tanga tashlasak, raqamlar soni taxminan normal(50, 25), ya’ni 50 ± 10 oralig‘ida ~95%. np va n(1 − p) ikkalasi ham 10 dan katta bo‘lsa yaxshi mos keladi."],
+"poisson>normal":["o‘rtacha hodisalar soni λ katta bo‘lsa, Puasson ham qo‘ng‘iroq shakliga o‘tadi. O‘rtacha va dispersiya ikkalasi λ.","kuniga o‘rtacha 100 ta bo‘lsa, taxminan normal(100, 100), ya’ni 80–120 oralig‘i odatiy."],
+"poisson>exponential":["Puasson “bir soatda necha marta keladi” ni sanaydi, eksponensial esa “keyingisi qancha kutiladi” ni o‘lchaydi. Bir xil hodisalar oqimini ikki tomondan ko‘rishdir.","soatiga o‘rtacha 4 kishi kelsa, mijozlar orasidagi interval o‘rtacha 60 ÷ 4 = 15 daqiqali eksponensial taqsimot."],
+"normal>lognormal":["normalga bo‘ysunuvchi X ni e ning X darajasiga aylantirsak, u har doim musbat va o‘ng dumi uzun shaklga aylanadi. Bu log-normal.","kundalik daromadlilik (normal) ko‘paytirilib yig‘ilgan narx taxminan log-normalga yaqin bo‘ladi."],
+"lognormal>normal":["log-normal qiymatga logarifm olinsa, qayta normal hosil bo‘ladi. Shuning uchun daromad va narxni logarifmlab, normal vositalar bilan tahlil qilinadi.","Daromad 1 mln, 10 mln va 100 mln boʻlsa, logarifm boʻyicha ular teng oraliqda joylashgan qiymatlar boʻladi."],
+"normal>stdnormal":["o‘rtachani ayirib standart og‘ishga bo‘lsak, faqat “o‘rtachadan standart og‘ish necha marta uzoqligi” qoladi. Birlik yo‘qoladi va bitta Z jadvali bilan hisoblash mumkin.","bo‘yi 180 sm, o‘rtacha 170 sm, standart og‘ish 5 sm bo‘lsa, Z = (180 − 170) ÷ 5 = 2."],
+"stdnormal>chisq":["standart normal ν ta qiymat olib, har birini kvadratlab qo‘shsak, xi-kvadrat hosil bo‘ladi. Kvadrat bo‘lgani uchun manfiy qiymat yo‘q, o‘ngga cho‘ziladi.","erkinlik darajasi 4 bo‘lsa 4 ta kvadrat yig‘indisi, o‘rtacha 4. Namuna dispersiyasi shu taqsimotga bo‘ysunadi."],
+"stdnormal>t":["t — Z ning suratda, “baholangan standart og‘ish”ning maxrajda turishidir. Z t uchun asosiy qismdir.","maxraj tebranganda t dumlari Z dan qalinroq bo‘ladi. erkinlik darajasi 10 da ikki tomonlama 5% chegara 2.228 (Z da 1.96)."],
+"chisq>t":["populyatsiya standart og‘ishi noma’lum bo‘lsa, uni namunadan baholaymiz. Bu baho xi-kvadrat bo‘yicha tebranadi, maxraj tebranadi va Z o‘rniga t hosil bo‘ladi.","t = Z ÷ √(χ²/ν). Erkinlik darajasi katta bo‘lsa maxraj 1 ga yaqinlashadi."],
+"chisq>f":["ikki xi-kvadratni o‘z erkinlik darajasiga bo‘lib, nisbatini olsak F hosil bo‘ladi. Ikki guruhning tarqalishini solishtirishda ishlatiladi.","uch sinf ballarining dispersion tahlilida “sinflararo tarqalish ÷ sinf ichidagi tarqalish” F ni beradi."],
+"t>f":["t qiymatini kvadratlasak F(1, ν) hosil bo‘ladi. Shuning uchun ikki guruh t-sinovi va F-sinovi bir xil xulosaga keladi.","erkinlik darajasi 10: t chegarasi 2.228 ning kvadrati 4.96, bu F(1, 10) ning 5% chegarasiga teng."],
+"t>stdnormal":["erkinlik darajasi katta bo‘lsa standart og‘ishning bahosi aniqlashadi va t Z ga teng bo‘lib qoladi.","ikki tomonlama 5% chegara: erkinlik darajasi 10 da 2.228, 30 da 2.042, cheksizlikda 1.960."],
+"t>cauchy":["erkinlik darajasi 1 bo‘lgan t taqsimot aynan Koshi. t oilasida eng qalin dum shu.","dumlari shunchalik qalin bo‘lgani uchun o‘rtacha aniq qiymatga ega emas."],
+"stdnormal>cauchy":["standart normal ikkitasini bo‘lsak, maxraj nolga yaqin bo‘lganda juda katta qiymat chiqadi. Natija Koshi.","namunani qancha ko‘p yig‘masak ham o‘rtacha bitta qiymatga yig‘ilmaydigan mashhur misol."],
+"chisq>normal":["erkinlik darajasi katta bo‘lsa, xi-kvadrat ham qo‘ng‘iroq shakliga o‘tadi. O‘rtacha ν, dispersiya 2ν bo‘lgan normal bilan yaqinlashtirish mumkin.","erkinlik darajasi 100 bo‘lsa taxminan normal(100, 200), ya’ni 100 ± 28 oralig‘ida ~95%."],
+"gamma>chisq":["xi-kvadrat gamma taqsimotining bir turi. Gamma shakli r = ν/2, tezlik λ = 1/2 deb olinsa, xi-kvadrat ν hosil bo‘ladi.","xi-kvadrat(4) = gamma(r = 2, λ = 0.5)."],
+"gamma>exponential":["gamma — “r-chi hodisagacha kutilgan vaqt”. r = 1 bo‘lsa “birinchi hodisagacha”, ya’ni eksponensial.","r = 1, λ = 4 (soatiga 4 ta) bo‘lsa, o‘rtacha 15 daqiqa kutiladigan eksponensial."],
+"exponential>gamma":["eksponensial kutish vaqtlarini r marta ketma-ket qo‘shsak, r-chi hodisagacha vaqt hosil bo‘ladi. Bu gamma.","mijozlar orasidagi o‘rtacha interval 15 daqiqa bo‘lsa, uchinchi mijozgacha o‘rtacha 45 daqiqa."],
+"gamma>normal":["kutish vaqtlarini juda ko‘p qo‘shsak (r katta bo‘lsa), yig‘indi qo‘ng‘iroq shakliga o‘tadi. Markaziy limit teoremasi.","r = 100, λ = 1 bo‘lsa taxminan normal(100, 100)."],
+"gamma>beta":["ikki gamma X, Y bo‘lsa X ÷ (X + Y) “jamidagi X ulushi”. Bu 0 va 1 orasidagi nisbat, shuning uchun beta bo‘ladi.","X ~ gamma(2), Y ~ gamma(5) bo‘lsa, X/(X + Y) beta(2, 5), o‘rtacha 2/7 ≈ 0.29."],
+"exponential>weibull":["eksponensialda ishdan chiqish tezligi doim bir xil. Vaqt o‘qini ildiz bilan (k-darajali) egilsa, tezlik vaqtga qarab o‘zgaradigan Weibull hosil bo‘ladi. k = 1 bo‘lsa aynan eksponensial.","k > 1 bo‘lsa uzoq ishlatgan sari ko‘proq ishdan chiqadi (qarish), k < 1 bo‘lsa dastlab ko‘p ishdan chiqadi."],
+"exponential>laplace":["ikki eksponensial kutish vaqtining ayirmasi X₁ − X₂ nol atrofida o‘tkir va ikki tomoni simmetrik Laplas bo‘ladi.","|X₁ − X₂| ning moduli esa yana eksponensial bo‘ladi. Asl rasmdagi belgi bu jihatdan noto‘g‘ri edi."],
+"uniform>exponential":["0–1 tekis tasodifiy U ni −ln U ÷ λ ga aylantirsak, eksponensial tasodifiy sonlar hosil bo‘ladi. Kompyuter turli taqsimot sonlarini yasashning asosiy usuli (teskari almashtirish).","U = 0.5, λ = 2 bo‘lsa −ln 0.5 ÷ 2 ≈ 0.35."],
+"beta>uniform":["α = β = 1 bo‘lganda beta egri chizig‘i tekis bo‘lib, 0–1 tekis taqsimot bo‘ladi. “Hech narsa bilmaymiz” degan oldingi taqsimot sifatida ishlatiladi.","konvertatsiya darajasi umuman noma’lum bo‘lsa, beta(1, 1) dan boshlab ma’lumot bilan yangilanadi."],
+"beta>normal":["α va β katta bo‘lsa (ma’lumot ko‘p yig‘ilsa) beta tor qo‘ng‘iroq shakliga o‘tadi. Normal bilan yaqinlashtirish mumkin.","1 000 kishidan 300 kishi sotib olgan boʻlsa, Beta(301, 701) oʻrtacha 0,30 atrofida tor qoʻngʻiroq shaklidagi taqsimotdir."],
+"discunif>uniform":["1–n dan birini tanlab n ga bo‘lsak, n katta bo‘lganda qadam mayda bo‘ladi va 0–1 uzluksiz tekis taqsimot hosil bo‘ladi.","n = 1000 bo‘lsa 0.001 qadamli qiymatlar 0–1 ni deyarli teng qoplaydi."],
+"chisq>exponential":["erkinlik darajasi 2 bo‘lgan xi-kvadrat shakli bo‘yicha eksponensialning o‘zi bilan bir xil (λ = ½). Sinov taqsimoti va kutish vaqti taqsimoti shu yerda bevosita uchrashadi.","χ²(2)ning o‘rtachasi 2, ko‘rsatkichli (λ = ½) o‘rtachasi 1 ÷ ½ ham 2."],
+"exponential>chisq":["Kutish vaqti X ga 2λ ko‘paytirilsa, erkinlik darajasi 2 li xi-kvadrat hosil bo‘ladi. Umr ma’lumotlarining ishonch oralig‘ini xi-kvadrat jadvali bilan topish asosi shu.","λ = 0.5 bo‘lgan umr X ga 2λ = 1 ko‘paytirilsa, to‘g‘ridan-to‘g‘ri χ²(2) bo‘ladi."],
+"exponential>uniform":["Ko‘rsatkichli X ni e^(−λX) ga aylantirsak, 0–1 tekis taqsimot chiqadi. Bu −ln U ÷ λ (teskari almashtirish bilan namuna olish) ning teskarisi bo‘lib, ehtimollik integral almashtirishi deb ataladi.","λ = 2, X = 0.35 bo‘lsa, e^(−0.7) ≈ 0.50 — aynan mediana o‘rnida."],
+"laplace>exponential":["Markazi 0 bo‘lgan Laplas taqsimotida belgisini olib tashlasak (|X|) ko‘rsatkichli taqsimot chiqadi. Ikki dumdan birini burib ustiga qo‘yish kabi.","Laplas(0, b = 2) ning |X| si ko‘rsatkichli (λ = ½), o‘rtachasi 2."],
+"f>chisq":["Maxraj erkinlik darajasi ν₂ juda katta bo‘lsa, maxraj 1 ga yaqinlashadi va ν₁F xi-kvadrat(ν₁) ga aylanadi. Katta namunada F sinovi va xi-kvadrat (Wald) sinovi bir xil javob beradi.","F(3, 10000) ning yuqori 5% qiymati ≈ 2.61, ×3 = 7.82 — χ²(3) ning 7.81 ga deyarli teng."],
+"stdnormal>normal":["Standart normal Z ni σ ga ko‘paytirib, μ qo‘shsak, istalgan normal taqsimot hosil bo‘ladi. VAE faqat Z shovqinini tortib, μ va σ ni o‘rganadigan qayta parametrlash hiylasi aynan shu formula.","Z = 1.0, μ = 170, σ = 6 bo‘lsa, X = 176."],
+"weibull>exponential":["Veybull umrini (X/λ)^k ko‘rinishida tekislasak, doimiy nosozlik darajasiga ega ko‘rsatkichli (1) taqsimotga qaytadi. Veybull ehtimollik qog‘ozi (grafik qog‘oz) shu almashtirishni ishlatadi.","k = 2, λ = 10 da X = 10 bo‘lsa, (10/10)² = 1 — ko‘rsatkichli (1) ning o‘rtachasi bilan teng."],
+};
+
+/* ---------- edges ---------- */
+const EDGES=[
+["bernoulli","binomial","T","n ta qo‘shiladi","Alohida urinishlar soni bo‘yicha guruhlanadi"],
+["bernoulli","geometric","T","Birinchi muvaffaqiyatgacha takrorlanadi","Muvaffaqiyatgacha ketgan urinishlar soni"],
+["geometric","negbin","T","r-muvaffaqiyatgacha kutiladi","r ta qo‘shiladi (r=1 bo‘lsa geometrik)"],
+["negbin","poisson","L","r→∞, p→1, r(1−p)=λ","Tarqalish yo‘qolsa Puasson"],
+["beta","betabinom","T","p ~ Beta ustida binomial (aralash)","Ehtimollik guruhdan guruhga farq qilganda"],
+["betabinom","binomial","L","α+β→∞, α/(α+β)=p","Ehtimollik farqi yo‘qolsa binomial"],
+["betabinom","discunif","T","α=β=1 (0~n tekis)","Barcha sonlar teng ehtimolli"],
+["hypergeom","binomial","L","N→∞, K/N=p","Populyatsiya katta bo‘lsa, qaytarilmas ≈ qaytariladigan"],
+["binomial","poisson","L","n→∞, np=λ","Kam uchraydigan hodisa yaqinlashishi"],
+["binomial","normal","L","n→∞, μ=np, σ²=np(1−p)","Nisbat sinovining normal yaqinlashishi"],
+["poisson","normal","L","λ→∞, μ=σ²=λ","Hodisalar ko‘p bo‘lganda normal"],
+["poisson","exponential","T","Hodisalar orasidagi interval","Sanoq va kutish vaqti — bir jarayonning ikki yuzi"],
+["normal","lognormal","T","Y = eˣ","Ko‘paytma o‘sish"],
+["lognormal","normal","T","X = ln Y","Logarifmdan keyin normal tahlil"],
+["normal","stdnormal","T","Z = (X−μ)/σ","Birlik yo‘q qilinadi, bitta jadval bilan hisoblanadi"],
+["stdnormal","chisq","T","Z₁²+…+Z_ν²","Namunaviy dispersiyaning taqsimoti"],
+["stdnormal","t","T","Z / √(χ²_ν/ν) ning suratida","σ ni baholaganda"],
+["chisq","t","T","√(χ²_ν/ν) maxrajda","σ ni baholaganda"],
+["chisq","f","T","(χ²₁/ν₁)/(χ²₂/ν₂)","Ikki dispersiyani solishtirish"],
+["t","f","T","T² ~ F(1, ν)","t sinovi = ikki guruhli F sinovi"],
+["t","stdnormal","L","ν→∞","Namuna katta bo‘lsa z bilan teng"],
+["t","cauchy","T","ν = 1","Eng yo‘g‘on dumli t"],
+["stdnormal","cauchy","T","Z₁ / Z₂","Normallarni bo‘lsak o‘rtacha yo‘qoladi"],
+["chisq","normal","L","ν→∞","Erkinlik darajasi katta bo‘lsa normal yaqinlashish"],
+["gamma","chisq","T","r=ν/2, λ=½","Xi-kvadrat — gammaning bir holi"],
+["gamma","exponential","T","r = 1","Faqat bitta hodisani kutish"],
+["exponential","gamma","T","r ta qo‘shiladi","r-hodisagacha kutish"],
+["gamma","normal","L","r→∞","Yig‘indi ko‘p bo‘lsa normal"],
+["gamma","beta","T","X/(X+Y), X~Γ(α), Y~Γ(β)","Umumiy ichidagi nisbat taqsimoti"],
+["exponential","weibull","T","λ·E^(1/k) (k=1 bo‘lsa ko‘rsatkichli)","ishdan chiqish tezligi o‘zgaruvchan umr"],
+["exponential","laplace","T","X₁ − X₂","Ikki tomonga simmetrik shovqin"],
+["uniform","exponential","T","−ln U / λ","Teskari almashtirish bilan namuna olish"],
+["beta","uniform","T","α = β = 1","Axborotsiz oldindan taqsimot"],
+["beta","normal","L","α, β→∞","Ma’lumot ko‘p bo‘lsa normal yaqinlashish"],
+["discunif","uniform","L","n→∞, X/n","Panjara zichlashsa uzluksiz"],
+/* 고급 관계: 「고급 관계 보기」를 켰을 때만 지도에 나타남 */
+["chisq","exponential","T","ν = 2 → ko‘rsatkichli (λ = ½)","Sinov taqsimoti va kutish vaqti taqsimoti uchrashadigan nuqta",1],
+["exponential","chisq","T","2λX ~ χ²(2)","Umr ma’lumotlarining ishonch oralig‘i — xi-kvadrat jadvali bilan",1],
+["exponential","uniform","T","e^(−λX) ~ U(0, 1)","Ehtimollik integral almashtirishi (teskari almashtirish bilan namunaning teskarisi)",1],
+["laplace","exponential","T","|X| (μ = 0) → ko‘rsatkichli (1/b)","Laplasning ikki dumini burish",1],
+["f","chisq","L","ν₁F → χ²(ν₁), ν₂→∞","Katta namunada F sinovi ≈ xi-kvadrat sinovi",1],
+["stdnormal","normal","T","X = μ + σZ","Qayta parametrlash (VAE), normal tasodifiy sonlar yaratish",1],
+["weibull","exponential","T","(X/λ)^k ~ Exp(1)","Veybull ehtimollik qog‘ozi, umr ma’lumotlarini tekshirish",1]
+].map(([a,b,k,lab,why,adv],i)=>({i,a,b,k,lab,why,adv:!!adv}));
+
+/* ---------- closures: 같은 분포로 되돌아오는 연산 (모두 독립 가정) ---------- */
+const CLOSE=[
+{id:"normal",op:"ΣX",res:"N(Σμ, Σσ²)",easy:"Normallarni qo‘shsak yana normal. O‘rtachalar va dispersiyalar qo‘shiladi.",ex:"N(10, 4) + N(20, 9) = N(30, 13)"},
+{id:"poisson",op:"ΣX",res:"Poisson(Σλ)",easy:"Ikki do‘konning soatlik mijozlar sonini qo‘shsak ham Puasson.",ex:"Poisson(3) + Poisson(5) = Poisson(8)"},
+{id:"chisq",op:"ΣX",res:"χ²(Σν)",easy:"Xi-kvadratlarni qo‘shsak erkinlik darajalari qo‘shiladi. Sinov statistikasini toifalar bo‘yicha yig‘ish mumkin bo‘lishining sababi shu.",ex:"χ²(2) + χ²(3) = χ²(5)"},
+{id:"lognormal",op:"ΠX",res:"LogN(Σμ, Σσ²)",easy:"Logarifmik normallarni ko‘paytirsak ham logarifmik normal bo‘ladi. Ko‘paytma o‘sish bir necha marta to‘planganda ham bir xil shakl qolishini bildiradi.",ex:"Har yili daromadi logarifmik normal bo‘lsa, 10 yillik jami ham logarifmik normal."},
+{id:"exponential",op:"min X",res:"Exp(Σλ)",easy:"Bir necha detaldan eng birinchi nosozlik vaqti ham ko‘rsatkichli. Nosozlik darajalari qo‘shiladi (ketma-ket tizim, raqobatli xavf).",ex:"Nosozlik darajasi 0.1, 0.2 bo‘lgan detallar → birinchi nosozlik Exp(0.3), o‘rtacha 3.3."},
+{id:"geometric",op:"min X",res:"Geom(1 − Π(1 − pᵢ))",easy:"Bir necha kishi bir vaqtda urinib, kimdir birinchi bo‘lib muvaffaqiyatga erishgan vaqt ham geometrik taqsimot.",ex:"p = 0.2, 0.3 → 1 − 0.8 × 0.7 = 0.44"},
+{id:"cauchy",op:"X̄ (o‘rtacha)",res:"Cauchy(x₀, γ) o‘zi",easy:"Koshi namunasining o‘rtachasini qancha olsak ham yana o‘sha Koshi. Katta sonlar qonuni ishlamaydigan namunaviy misol.",ex:"n = 1 000 000 tadan iborat oʻrtacha ham n = 1 bilan bir xil tarqalishga ega"},
+{id:"gamma",op:"ΣX (λ bir xil bo‘lganda)",res:"Gamma(Σr, λ)",easy:"Nisbati λ bir xil bo‘lgan gammalarni qo‘shsak r qo‘shiladi. λ turli bo‘lsa gamma bo‘lmaydi.",ex:"Gamma(2, 1) + Gamma(3, 1) = Gamma(5, 1)",adv:1},
+{id:"cauchy",op:"1/X (x₀ = 0)",res:"Cauchy(0, 1/γ)",easy:"Markazi 0 bo‘lgan Koshining teskarisi ham Koshi. 0 yaqinidagi qiymatlar katta bo‘lib, katta qiymatlar 0 yaqiniga o‘tadi.",ex:"Cauchy(0, 2) ning teskarisi Cauchy(0, 0.5)",adv:1}
+];
+
+/* ---------- param table ---------- */
+const PT=[
+["Bernulli","p","stats.bernoulli(p)",""],
+["Binomial","n, p","stats.binom(n, p)",""],
+["Geometrik","p (urinishlar soni, 1 dan)","stats.geom(p)","1 dan sanaladi"],
+["Manfiy binomial","r, p (muvaffaqiyatsizliklar soni)","stats.nbinom(n=r, p=p)","Muvaffaqiyatsizliklar soni sanaladi"],
+["Beta-binomial","n, α, β","stats.betabinom(n, a, b)","scipy 1.4 va undan yuqori"],
+["Diskret tekis","1 … n","stats.randint(1, n+1)","Oxirgi qiymat kiritilmaydi"],
+["Puasson","λ","stats.poisson(mu=λ)",""],
+["Gipergeometrik","Umumiy N, muvaffaqiyat K, tanlash n","stats.hypergeom(M=N, n=K, N=n)","Harfning ma’nosi o‘zgaradi"],
+["normal","μ, σ²","stats.norm(loc=μ, scale=σ)","scale σ (dispersiya emas)"],
+["log-normal","μ, σ","stats.lognorm(s=σ, scale=e^μ)","s va scale"],
+["beta","α, β","stats.beta(a, b)",""],
+["tekis","a, b","stats.uniform(loc=a, scale=b−a)","Oxirgi nuqta emas, kenglik"],
+["xi-kvadrat","ν","stats.chi2(df=ν)",""],
+["t","ν","stats.t(df=ν)",""],
+["F","ν₁, ν₂","stats.f(dfn=ν₁, dfd=ν₂)",""],
+["gamma","r, λ (nisbat)","stats.gamma(a=r, scale=1/λ)","scale = 1/λ"],
+["eksponensial","λ (nisbat)","stats.expon(scale=1/λ)","scale = 1/λ"],
+["Koshi","x₀, γ","stats.cauchy(loc=x₀, scale=γ)",""],
+["Weibull","k, λ","stats.weibull_min(c=k, scale=λ)","weibull_max bilan adashtirmang"],
+["Laplas","μ, b","stats.laplace(loc=μ, scale=b)",""]
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const famColor=f=>cssv(FAM[f].v);
+const deg={}; D.forEach(d=>deg[d.id]=0); EDGES.filter(e=>!e.adv).forEach(e=>{deg[e.a]++;deg[e.b]++;});
+
+/* summary */
+(function(){
+  const BE=EDGES.filter(e=>!e.adv), nT=BE.filter(e=>e.k==="T").length, nL=BE.length-nT, nA=EDGES.length-BE.length, nC=CLOSE.filter(c=>!c.adv).length, nCA=CLOSE.length-nC;
+  const hubs=Object.entries(deg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>byId[id].ko+" "+n);
+  $("#summary").innerHTML=
+   `<div class="sumcard"><b>Taqsimotlar</b><span class="big">${D.length}</span> diskret ${D.filter(d=>d.fam==="count").length} · uzluksiz ${D.filter(d=>d.fam!=="count").length}</div>\n    <div class="sumcard"><b>Bog‘lanish</b><span class="big">${BE.length}</span> almashtirish·maxsus hol ${nT} · limit yaqinlashish ${nL} · ilg‘or +${nA}</div>\n    <div class="sumcard"><b>Yopiqlik (↻)</b><span class="big">${nC}</span> qo‘shish·ko‘paytirish·minimum·o‘rtacha · ilg‘or +${nCA}</div>\n    <div class="sumcard wide"><b>Eng ko‘p bog‘langan taqsimotlar (bog‘lanishlar soni)</b>${hubs.join(" · ")}</div>\n    <div class="sumcard wide"><b>O‘qish usuli</b>Xarita diskret ehtimollik olami va uzluksiz ehtimollik olamiga bo‘lingan. Ikki olamni bog‘lovchi ko‘priklarning ko‘pchiligi normalga yig‘iladigan limitdir.</div>`;
+})();
+
+/* ---------- 3D relation map: two worlds, 3D charts ---------- */
+const stage=$("#stage");
+let sel=null, showT=true, showL=true, showC=true, showAdv=false, spin=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#v-spin").setAttribute("aria-pressed",String(spin));
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.1,400);
+const world=new THREE.Group(); scene.add(world);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));
+const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(6,14,10); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-8,6,-6); scene.add(dl2);
+const portrait=()=>stage.clientWidth<stage.clientHeight*1.05;
+const defYaw=()=>portrait()?-Math.PI/2:-0.08, defPitch=()=>portrait()?0.9:0.62;
+let yaw=defYaw(), pitch=defPitch(), tYaw=yaw, tPitch=pitch, zoom=1;
+
+/* positions on the floor (x, z) */
+const POS={bernoulli:[-15.5,3],geometric:[-15.5,-3],negbin:[-11.5,-7],hypergeom:[-11.5,7],betabinom:[-11.5,-1],binomial:[-7.5,3],poisson:[-7.5,-3],discunif:[-7.5,-8],
+  normal:[1.5,0],lognormal:[0.5,5],stdnormal:[5.5,3],chisq:[9.5,2],t:[7.5,7],f:[11.5,6],cauchy:[3.5,8.5],gamma:[9.5,-3],exponential:[12.5,-7],weibull:[15.5,-3.5],laplace:[15.5,-10],beta:[4.5,-5],uniform:[7.5,-9.5]};
+D.forEach(d=>{ const p=POS[d.id]; d.pos=[p[0],0,p[1]]; d.disc=d.fam==="count"; });
+
+/* two worlds */
+const WORLDS=[{key:"disc",title:"Diskret ehtimollik olami",sub:"Qiymatlarni bittama-bittama sanash mumkin · tayoqcha (ehtimollik massasi)",x0:-18,x1:-5,z0:-10.5,z1:9.5,col:"--f-count"},
+              {key:"cont",title:"Uzluksiz ehtimollik olami",sub:"Oraliqdagi istalgan qiymatni o‘lchash mumkin · egri chiziq (ehtimollik zichligi)",x0:-2,x1:18,z0:-12.5,z1:11,col:"--f-normal"}];
+WORLDS.forEach(w=>{
+  const g=new THREE.BoxGeometry(w.x1-w.x0,0.3,w.z1-w.z0);
+  w.mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({transparent:true,opacity:0.22,depthWrite:false}));
+  w.mesh.position.set((w.x0+w.x1)/2,-0.32,(w.z0+w.z1)/2); world.add(w.mesh);
+  w.edge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({transparent:true,opacity:0.7}));
+  w.edge.position.copy(w.mesh.position); world.add(w.edge);
+  const el=document.createElement("div"); el.className="worldlbl"; el.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>`; stage.appendChild(el);
+  w.el=el; w.v=new THREE.Vector3(w.x0+0.3,0,w.z0);
+});
+
+/* 3D chart for each distribution */
+const CW=2.8, CHT=2.3, DEP=0.55;
+const CARD_V={beta:2,uniform:1};
+function chartSeries(d){
+  const sw=d.sw, [x0,x1]=sw.xr;
+  const vals=sw.vals; const v=(d.id in CARD_V)?CARD_V[d.id]:vals[Math.floor(vals.length/2)];
+  const fn=d.id==="stdnormal"?((x)=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)):sw.fn;
+  const pts=[];
+  if(sw.disc){ for(let k=Math.ceil(x0);k<=Math.floor(x1);k++) pts.push([k,fn(k,v)]); }
+  else { for(let j=0;j<=90;j++){const x=x0+(x1-x0)*j/90; pts.push([x,fn(x,v)]);} }
+  let cap=0; pts.forEach(([x,y])=>{ if(isFinite(y)&&(sw.disc||x>=x0+0.06*(x1-x0))) cap=Math.max(cap,y); });
+  if(!sw.disc) cap*=1.12; if(!(cap>0)) cap=1;
+  return {pts,cap,x0,x1,disc:sw.disc};
+}
+const nodeObj={};
+D.forEach(d=>{
+  const root=new THREE.Group(); root.position.set(...d.pos); world.add(root);
+  const bb=new THREE.Group(); root.add(bb);           // billboard (turns to face the viewer)
+  const mats=[];
+  const ped=new THREE.Mesh(new THREE.BoxGeometry(CW+0.4,0.16,DEP+0.5),new THREE.MeshLambertMaterial({transparent:true}));
+  ped.position.y=-0.08; bb.add(ped); mats.push(ped.material);
+  const chart=new THREE.Group(); bb.add(chart);
+  const s=chartSeries(d); const H=y=>Math.max(0,Math.min(isFinite(y)?y:s.cap,s.cap))/s.cap*CHT;
+  const cmat=new THREE.MeshLambertMaterial({transparent:true,opacity:0.95}); mats.push(cmat);
+  if(s.disc){
+    const span=s.x1-s.x0+1, bw=CW/span*0.72;
+    s.pts.forEach(([k,y])=>{ const h=H(y); if(h<0.02)return; const m=new THREE.Mesh(new THREE.BoxGeometry(bw,h,DEP),cmat); m.position.set(-CW/2+((k-s.x0)+0.5)/span*CW,h/2,0); chart.add(m); });
+  } else {
+    const X=x=>-CW/2+(x-s.x0)/(s.x1-s.x0)*CW;
+    const shape=new THREE.Shape(); shape.moveTo(X(s.pts[0][0]),0); s.pts.forEach(([x,y])=>shape.lineTo(X(x),H(y))); shape.lineTo(X(s.pts[s.pts.length-1][0]),0); shape.lineTo(X(s.pts[0][0]),0);
+    const g=new THREE.ExtrudeGeometry(shape,{depth:DEP,bevelEnabled:false,steps:1}); g.translate(0,0,-DEP/2);
+    chart.add(new THREE.Mesh(g,cmat));
+    const top=new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.pts.map(([x,y])=>new THREE.Vector3(X(x),H(y)+0.01,DEP/2+0.01))),new THREE.LineBasicMaterial({transparent:true}));
+    chart.add(top); mats.push(top.material);
+  }
+  const el=document.createElement("button");
+  el.className="lbl"; el.type="button"; el.innerHTML=esc(d.ko)+(CLOSE.some(c=>c.id===d.id&&!c.adv)?'<span class="cl" title="Yopilish munosabati bor">↻</span>':"")+"<small>"+esc(d.sym)+"</small>";
+  el.setAttribute("aria-label",d.ko+" taqsimotni tanlash");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; select(d.id,false);});
+  stage.appendChild(el);
+  nodeObj[d.id]={root,bb,chart,ped,cmat,mats,el,d};
+});
+
+/* edges: inside a world → straight path on the floor; between worlds → arched bridge */
+const edgeObj=[];
+EDGES.forEach(e=>{
+  const da=byId[e.a], db=byId[e.b];
+  const A=new THREE.Vector3(da.pos[0],0.06,da.pos[2]), B=new THREE.Vector3(db.pos[0],0.06,db.pos[2]);
+  const dir=B.clone().sub(A).normalize(); const bridge=da.disc!==db.disc;
+  const s=A.clone().add(dir.clone().multiplyScalar(1.7)), t=B.clone().sub(dir.clone().multiplyScalar(1.7));
+  let pts, conePos, coneDir, mid;
+  if(bridge){
+    const c=s.clone().lerp(t,0.5); c.y=5.5+0.08*s.distanceTo(t);
+    const curve=new THREE.QuadraticBezierCurve3(s,c,t); pts=curve.getPoints(60);
+    conePos=curve.getPoint(0.62); coneDir=curve.getTangent(0.62).normalize(); mid=curve.getPoint(0.5);
+  } else { pts=[s,t]; conePos=s.clone().lerp(t,0.62); coneDir=dir; mid=s.clone().lerp(t,0.5); }
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const mat=e.k==="T"?new THREE.LineBasicMaterial({transparent:true,opacity:0.9})
+                     :new THREE.LineDashedMaterial({transparent:true,opacity:0.95,dashSize:0.4,gapSize:0.26});
+  const line=new THREE.Line(geo,mat); if(e.k==="L") line.computeLineDistances(); world.add(line);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.6,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0.95}));
+  cone.position.copy(conePos); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),coneDir); world.add(cone);
+  const el=document.createElement("button"); el.type="button"; el.className="ebtn "+e.k; el.textContent=(bridge?"ko‘prik · ":"")+e.lab;
+  el.setAttribute("aria-label",byId[e.a].ko+" → "+byId[e.b].ko+" bog‘lanish tavsifini ko‘rish");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; openEdge(e);});
+  stage.appendChild(el);
+  edgeObj.push({e,line,cone,el,mid,bridge});
+});
+
+/* closure rings: 받침대를 두른 고리 */
+const ringObj={};
+[...new Set(CLOSE.map(c=>c.id))].forEach(id=>{
+  const d=byId[id];
+  const m=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.07,8,64),new THREE.MeshBasicMaterial({transparent:true,opacity:0.9}));
+  m.rotation.x=Math.PI/2; m.position.set(d.pos[0],0.04,d.pos[2]); world.add(m);
+  ringObj[id]={mesh:m,basic:CLOSE.some(c=>c.id===id&&!c.adv)};
+});
+function applyTheme(){
+  const cT=new THREE.Color(cssv("--transform")), cL=new THREE.Color(cssv("--limit")), ink=new THREE.Color(cssv("--ink")), surf=new THREE.Color(cssv("--surface"));
+  WORLDS.forEach(w=>{const c=new THREE.Color(cssv(w.col)); w.mesh.material.color=c; w.edge.material.color=c.clone();});
+  D.forEach(d=>{const n=nodeObj[d.id]; const c=new THREE.Color(famColor(d.fam)); n.cmat.color=c; n.ped.material.color=surf.clone().lerp(c,0.25);
+    n.mats.forEach(m=>{ if(m.isLineBasicMaterial) m.color=ink.clone(); });});
+  edgeObj.forEach(o=>{const c=o.e.k==="T"?cT:cL;o.line.material.color=c.clone();o.cone.material.color=c.clone();});
+  const cC=new THREE.Color(cssv("--closure")); Object.values(ringObj).forEach(r=>r.mesh.material.color=cC.clone());
+  if(ribbon) ribbon.rebuild();
+}
+let selEdge=null;
+function refreshVisibility(){
+  const nb=new Set();
+  if(selEdge){ nb.add(selEdge.a); nb.add(selEdge.b); }
+  else if(sel){nb.add(sel); EDGES.forEach(e=>{if(e.adv&&!showAdv)return; if(e.a===sel)nb.add(e.b); if(e.b===sel)nb.add(e.a);});}
+  const any=!!(sel||selEdge);
+  edgeObj.forEach(o=>{
+    const vis=(o.e.k==="T"?showT:showL)&&(!o.e.adv||showAdv);
+    const on=selEdge?o.e===selEdge:(!sel||o.e.a===sel||o.e.b===sel);
+    o.line.visible=o.cone.visible=vis;
+    o.line.material.opacity=on?0.95:0.08; o.cone.material.opacity=on?0.95:0.08;
+    o.el.style.display=(vis&&on)?"block":"none";
+    o.el.classList.toggle("dot",!any);
+    o.el.classList.toggle("on",o.e===selEdge);
+  });
+  Object.entries(ringObj).forEach(([id,r])=>{ r.mesh.visible=showC&&(r.basic||showAdv); r.mesh.material.opacity=(selEdge?false:(!sel||sel===id))?0.9:0.12; });
+  D.forEach(d=>{const n=nodeObj[d.id];const on=!any||nb.has(d.id);
+    n.mats.forEach(m=>m.opacity=on?(m===n.cmat?0.95:1):0.14);
+    const hl=d.id===sel||(selEdge&&nb.has(d.id));
+    n.cmat.emissive=new THREE.Color(hl?famColor(d.fam):"#000000"); n.cmat.emissiveIntensity=hl?0.35:0;
+    n.el.classList.toggle("dim",!on); n.el.classList.toggle("sel",!!hl);
+    n.root.scale.setScalar(d.id===sel?1.3:(hl?1.15:1));});
+}
+function miniChart(cv,d){
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||150, H=cv.clientHeight||90; cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const s=chartSeries(d), fc=famColor(d.fam); const L=6,R=W-6,T=6,B=H-8;
+  const X=x=>L+(x-s.x0)/(s.x1-s.x0)*(R-L), Y=y=>B-Math.min(isFinite(y)?y:s.cap,s.cap)/s.cap*(B-T);
+  g.strokeStyle=cssv("--line"); g.beginPath(); g.moveTo(L,B+.5); g.lineTo(R,B+.5); g.stroke();
+  if(s.disc){ const span=s.x1-s.x0+1, bw=Math.max(2,(R-L)/span*0.7); s.pts.forEach(([k,y])=>{const px=L+((k-s.x0)+0.5)/span*(R-L); g.fillStyle=fc; g.fillRect(px-bw/2,Y(y),bw,B-Y(y));}); }
+  else { g.beginPath(); g.moveTo(X(s.pts[0][0]),B); s.pts.forEach(([x,y])=>g.lineTo(X(x),Y(y))); g.lineTo(X(s.pts[s.pts.length-1][0]),B); g.closePath(); g.globalAlpha=.3; g.fillStyle=fc; g.fill(); g.globalAlpha=1;
+    g.beginPath(); s.pts.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))); g.strokeStyle=fc; g.lineWidth=2.5; g.stroke(); }
+}
+function openEdge(e){
+  sel=null; selEdge=e; spin=false; $("#v-spin").setAttribute("aria-pressed","false");
+  refreshVisibility(); renderIndex(); renderInfobar();
+  const A=byId[e.a], B=byId[e.b], ez=EASY[e.a+">"+e.b]||["",""]; const bridge=A.fam==="count"&&B.fam!=="count";
+  const box=$("#edgebox"); box.hidden=false;
+  box.innerHTML=`<div class="ebhead"><span class="kind ${e.k}">${e.k==="T"?"변환·특수 경우":"극한 근사"}</span>${e.adv?'<span class="adv">고급</span>':""}${bridge?'<span class="kind B">두 세계를 잇는 다리</span>':""}<b>${esc(A.ko)} → ${esc(B.ko)}</b><span class="sp"></span><button class="chip" id="ebclose">Yopish</button></div>\n  <div class="ebflow"><figure><canvas id="ebA"></canvas><figcaption>${esc(A.ko)} <small>${esc(A.sym)}</small></figcaption></figure>\n  <div class="ebarrow ${e.k}"><span>${esc(e.lab)}</span><i>→</i></div>\n  <figure><canvas id="ebB"></canvas><figcaption>${esc(B.ko)} <small>${esc(B.sym)}</small></figcaption></figure></div>\n  <dl class="ebdl"><dt>Shart</dt><dd class="mono">${esc(e.lab)}</dd><dt>Oddiy til bilan</dt><dd>${esc(ez[0])}</dd><dt>Raqamda</dt><dd>${esc(ez[1])}</dd><dt>Qayerda ishlatiladi</dt><dd>${esc(e.why)}</dd></dl>\n  <div class="ebnote">${e.k==="T"?"실선(변환·특수 경우): 조건을 지키면 <b>정확히</b> 같은 분포가 됩니다.":"점선(극한 근사): 조건이 끝까지 가야 같아지고, 중간 단계에서는 <b>비슷해지는</b> 것입니다."}</div>\n  <div class="ebbtns"><button class="chip" data-go="${A.id}">${esc(A.ko)} lug‘at kartasi</button><button class="chip" data-go="${B.id}">${esc(B.ko)} lug‘at kartasi</button></div>`;
+  miniChart($("#ebA"),A); miniChart($("#ebB"),B);
+  if(innerWidth<700) box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("#ebclose").onclick=()=>closeEdge();
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+function closeEdge(){ selEdge=null; const box=$("#edgebox"); if(box){box.hidden=true; box.innerHTML="";} refreshVisibility(); renderInfobar(); }
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+function camDist(){ const a=camera.aspect; const base=a<1.05?Math.max(36,13.8/(0.384*a)):Math.max(30,22.5/(0.384*a)); return base/zoom; }
+const tmp=new THREE.Vector3();
+function place(el,v,dx,dy){
+  tmp.copy(v).applyMatrix4(world.matrixWorld).project(camera);
+  if(tmp.z>1){el.style.visibility="hidden";return;}
+  el.style.visibility="visible";
+  const x=(tmp.x*0.5+0.5)*stage.clientWidth, y=(-tmp.y*0.5+0.5)*stage.clientHeight;
+  el.style.transform=`translate(${Math.round(x+dx(el))}px,${Math.round(y+dy(el))}px)`;
+}
+const baseV=new THREE.Vector3();
+function frame(){
+  if(spin&&!dragging) tYaw+=0.0018;
+  yaw+=(tYaw-yaw)*0.12; pitch+=(tPitch-pitch)*0.12;
+  world.rotation.set(pitch,yaw,0);
+  D.forEach(d=>{ nodeObj[d.id].bb.rotation.y=-yaw; });
+  camera.position.set(0,0,camDist()); camera.lookAt(0,0,0);
+  world.updateMatrixWorld();
+  renderer.render(scene,camera);
+  D.forEach(d=>{const n=nodeObj[d.id]; baseV.set(d.pos[0],-0.2,d.pos[2]); place(n.el,baseV,el=>-el.offsetWidth/2,()=>4);});
+  edgeObj.forEach(o=>{ if(o.el.style.display==="block") place(o.el,o.mid,el=>-el.offsetWidth/2,el=>-el.offsetHeight/2);});
+  WORLDS.forEach(w=>{ w.v.z=portrait()?w.z1:w.z0; place(w.el,w.v,()=>0,el=>-el.offsetHeight-4); });
+  requestAnimationFrame(frame);
+}
+/* drag */
+let dragging=false, px=0, py=0, pid=null, moved=0;
+stage.addEventListener("pointerdown",e=>{ dragging=true;pid=e.pointerId;px=e.clientX;py=e.clientY;moved=0;stage.classList.add("dragging");});
+window.addEventListener("pointermove",e=>{ if(!dragging||e.pointerId!==pid)return; const dx=e.clientX-px,dy=e.clientY-py; px=e.clientX;py=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  tYaw+=dx*0.008; if(e.pointerType!=="touch") tPitch=Math.max(0.05,Math.min(1.45,tPitch+dy*0.006)); });
+const endDrag=()=>{dragging=false;pid=null;stage.classList.remove("dragging");};
+window.addEventListener("pointerup",endDrag); window.addEventListener("pointercancel",endDrag);
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(0.6,Math.min(3,zoom*Math.exp(-e.deltaY*0.0012)));},{passive:false});
+stage.addEventListener("click",e=>{ if(e.target.closest(".lbl,.ebtn")||moved>=6)return; if(selEdge) closeEdge(); else if(sel) select(null); });
+
+$("#t-T").onclick=function(){showT=!showT;this.setAttribute("aria-pressed",showT);refreshVisibility();};
+$("#t-L").onclick=function(){showL=!showL;this.setAttribute("aria-pressed",showL);refreshVisibility();};
+$("#t-C").onclick=function(){showC=!showC;this.setAttribute("aria-pressed",showC);refreshVisibility();};
+$("#t-A").onclick=function(){showAdv=!showAdv;this.setAttribute("aria-pressed",showAdv);if(selEdge&&selEdge.adv&&!showAdv)closeEdge(); refreshVisibility(); renderInfobar(); if(sel)renderDetail();};
+const nearTurn=v=>Math.round((tYaw-v)/(2*PI))*2*PI+v;
+$("#v-front").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=defPitch();};
+$("#v-side").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=1.42;};
+$("#v-spin").onclick=function(){spin=!spin;this.setAttribute("aria-pressed",spin);};
+$("#v-reset").onclick=()=>select(null);
+$("#axisnote").innerHTML="<b>Ikki olam</b> Diskret ehtimollik olami (tayoqcha) va uzluksiz ehtimollik olami (egri chiziq) ajratilgan. <b>Ko‘prik</b> ikki olamni bog‘lovchi osma arkalar: diskret taqsimot limitda uzluksizga aylanadi (binomial → normal) yoki bir jarayonning ikki yuzi bo‘ladi (Puasson → ko‘rsatkichli). <b>Boshqarish</b> sudrab aylantirish, g‘ildirak bilan kattalashtirish, yorliqni bosib taqsimotni tanlash, <b>chiziq ustidagi nuqta (yoki shart belgisi)ni bosib bog‘lanishni tushuntirish</b>. Telefonda chapga-o‘ngga surib aylantiring; «Tepadan ko‘rish» bilan umumiy joylashuvni ko‘ring.";
+
+/* ---------- dictionary index & detail ---------- */
+const TB="tables.html";
+const TABLE={stdnormal:["z","Z jadvali (standart normal taqsimot jadvali)","z qiymatini kiritsangiz, jadvaldan chap tomondagi maydonni topib beradi."],
+  normal:["z","Z jadvali bo‘yicha o‘qish (standartlashtirgandan keyin)","Z = (X − μ)/σ ga aylantirib, so‘ng Z jadvalidan o‘qing."],
+  t:["t","t jadvali","Erkinlik darajasi va dum maydoni bo‘yicha chegaraviy qiymatni topasiz. Bir tomonlama va ikki tomonlama sohalar birga beriladi."],
+  chisq:["c","χ² jadvali (xi-kvadrat taqsimot jadvali)","Erkinlik darajasi va o‘ng dum maydoni bo‘yicha chegaraviy qiymatni topasiz."],
+  f:["f","F jadvali","Har bir α uchun jadvalda surat va maxraj erkinlik darajalari bo‘yicha chegaraviy qiymatni topasiz."]};
+const tableLink=id=>({z:"table_z.html",t:"table_t.html",c:"table_chi2.html",f:"table_f.html"})[TABLE[id][0]]||TB;
+let famFilter=null;
+function renderFamChips(){
+  $("#famchips").innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="chip" data-fam="${k}" aria-pressed="${famFilter===k}"><span class="dot" style="background:var(${f.v})"></span>${f.ko}</button>`).join("");
+  $("#famchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{famFilter=famFilter===b.dataset.fam?null:b.dataset.fam;renderFamChips();renderIndex();});
+}
+function renderIndex(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.filter(d=>(!famFilter||d.fam===famFilter)&&(!q||[d.ko,d.en,d.sym,d.short,d.story,d.uses.join(" "),d.py].join(" ").toLowerCase().includes(q)));
+  $("#index").innerHTML=list.length?list.map(d=>`<button class="ix" data-id="${d.id}" style="--fc:var(${FAM[d.fam].v})" aria-current="${d.id===sel}"><span class="n">${esc(d.ko)}</span><span class="e">${esc(d.en)}</span>${TABLE[d.id]?'<span class="tbadge">분포표</span>':""}<div class="s">${esc(d.short)}</div></button>`).join(""):`<p class="none">Taqsimot topilmadi. Boshqa so‘z bilan qidirib ko‘ring.</p>`;
+  $("#index").querySelectorAll(".ix").forEach(b=>b.onclick=()=>select(b.dataset.id,true));
+}
+$("#q").addEventListener("input",renderIndex);
+
+function relBtn(e,dir){
+  const other=dir==="out"?e.b:e.a; const d=byId[other];
+  return `<button class="rel ${e.k}" data-go="${other}"><span class="k">${dir==="out"?"→ ":"← "}${esc(d.ko)}</span><span class="c">${esc(e.lab)}</span>${e.adv?'<span class="adv">고급</span>':""}</button>`;
+}
+function linkList(keys){
+  if(!keys.length) return `<p class="none">Hozircha bog‘langan tushuntirish yo‘q. Keyingi kontent uchun nomzod.</p>`;
+  return `<ul class="mylinks">${keys.map(k=>`<li><a href="${C[k][0]}">${esc(C[k][1])}<span>${esc(C[k][2])}</span></a></li>`).join("")}</ul>`;
+}
+function renderDetail(){
+  const box=$("#detail");
+  if(!sel){ box.innerHTML=`<p class="none" style="margin:0">Yuqoridagi ro‘yxat yoki 3D xaritadan taqsimotni tanlasangiz, bu yerda lug‘at kartasi ochiladi.</p>`; if(ribbon) ribbon.clear(); return; }
+  const d=byId[sel]; const okE=e=>!e.adv||showAdv; const out=EDGES.filter(e=>e.a===d.id&&okE(e)), inn=EDGES.filter(e=>e.b===d.id&&okE(e));
+  const hidA=EDGES.filter(e=>e.adv&&!showAdv&&(e.a===d.id||e.b===d.id)).length+CLOSE.filter(c=>c.adv&&!showAdv&&c.id===d.id).length;
+  const cls=CLOSE.filter(c=>c.id===d.id&&(!c.adv||showAdv));
+  box.style.setProperty("--fc",`var(${FAM[d.fam].v})`);
+  box.innerHTML=`\n  <div class="dhead"><h2>${esc(d.ko)} taqsimoti</h2><span class="sym">${esc(d.sym)}</span><span class="fam">${FAM[d.fam].ko}</span><span class="sym" style="font-family:var(--body)">${esc(d.en)}</span></div>\n  <div class="dgrid">\n    <div>\n      <p class="story">${esc(d.story)}</p>\n      <dl class="facts"><dt>Qiymatlar oralig‘i</dt><dd>${esc(d.sup)}</dd><dt>${d.fam==="count"?"확률질량":"확률밀도"}</dt><dd>${esc(d.f)}</dd><dt>O‘rtacha</dt><dd>${esc(d.mean)}</dd><dt>Dispersiya</dt><dd>${esc(d.vr)}</dd></dl>\n      <div class="subh">Bu taqsimotdan chiqadigan yo‘llar</div>\n      <div class="rels">${out.length?out.map(e=>relBtn(e,"out")).join(""):'<span class="none">없음</span>'}</div>\n      <div class="subh">Bu taqsimotga kiradigan yo‘llar</div>\n      <div class="rels">${inn.length?inn.map(e=>relBtn(e,"in")).join(""):'<span class="none">없음</span>'}</div>\n      ${cls.length?`<div class="subh">자기 자신으로 돌아오는 길 (↻ 닫힘)</div><div class="rels">${cls.map(c=>`<span class="rel C" title="${esc(c.easy)}"><span class="k">↻ ${esc(c.op)}</span><span class="c">→ ${esc(c.res)}</span>${c.adv?'<span class="adv">고급</span>':""}</span>`).join("")}</div><p class="none" style="margin:4px 0 0;font-size:13px">${esc(cls[0].easy)}</p>`:""}\n      ${hidA?`<p class="none" style="margin:6px 0 0;font-size:13px">고급 관계 ${hidA}개가 더 있습니다. 지도 위 「고급 관계 보기」를 켜면 보입니다.</p>`:""}\n      ${TABLE[d.id]?`<div class="subh">2편 분포표 바로 가기</div><a class="tablego" href="${tableLink(d.id)}"><b>${esc(TABLE[d.id][1])} →</b><span>${esc(TABLE[d.id][2])}</span></a>`:""}\n      <div class="subh">Qayerda ishlatiladi</div>\n      <ul class="uses">${d.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>\n    </div>\n    <div>\n      <div class="subh">3D shakl relyefi · parametrlarni o‘zgartirib</div>\n      <div id="ribbonbox"><div id="ribbon"></div><div class="rcap" id="rcap"></div></div>\n    </div>\n  </div>\n  <div class="dgrid" style="margin-top:6px">\n    <div>\n      <div class="subh">Python chaqiruvi (scipy.stats)</div>\n      <div class="codebox"><button class="copy" data-copy="py-${d.id}">Nusxalash</button><pre id="py-${d.id}">from scipy import stats\nimport numpy as np\n\n${esc(d.py)}</pre></div>\n    </div>\n    <div>\n      <div class="subh">Generativ AI so‘rovi namunasi</div>\n      <div class="codebox prompt"><button class="copy" data-copy="pr-${d.id}">Nusxalash</button><pre id="pr-${d.id}">${esc(d.pr)}</pre></div>\n      <div class="subh">Birga ko‘riladigan kontentlar</div>\n      ${linkList(d.links)}\n    </div>\n  </div>`;
+  box.querySelectorAll(".rel").forEach(b=>b.onclick=()=>select(b.dataset.go,false));
+  wireCopy(box);
+  ribbon.mount($("#ribbon"),d);
+}
+function renderInfobar(){
+  const ib=$("#infobar");
+  if(selEdge){ib.innerHTML=`<span class="none">Bog‘lanish tavsifi ko‘rilmoqda. Xaritaning bo‘sh joyini bosing yoki «Yopish»ni bosing.</span>`;return;}
+  if(!sel){ib.innerHTML=`<span class="none">Taqsimot yorlig‘ini bossangiz, bog‘langan aloqalar; chiziq ustidagi nuqtani bossangiz, o‘sha bog‘lanishning shart tavsifi chiqadi.</span>`;return;}
+  const d=byId[sel]; const n=EDGES.filter(e=>(!e.adv||showAdv)&&(e.a===sel||e.b===sel)).length;
+  ib.innerHTML=`<span class="dot" style="background:var(${FAM[d.fam].v})"></span><span><span class="nm">${esc(d.ko)}</span> · ${esc(d.short)} · bog‘lanish ${n} ta</span><span class="sp"></span>${TABLE[sel]?`<a class="chip tablechip" href="${tableLink(sel)}">${esc(TABLE[sel][1])} →</a>`:`<span class="none" style="font-size:13px">분포표 없음</span>`}<button class="chip" id="godetail">Lug‘at kartasiga o‘tish ↓</button>`;
+  $("#godetail").onclick=()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function select(id,scroll,keepSpin){
+  if(selEdge){ selEdge=null; const bx=$("#edgebox"); if(bx){bx.hidden=true;bx.innerHTML="";} }
+  sel=id||null;
+  if(sel){ const d=byId[sel]; if(!keepSpin){spin=false; $("#v-spin").setAttribute("aria-pressed","false");}
+    // turn so the node faces the viewer
+    try{history.replaceState(null,"","#"+sel);}catch(e){}
+  } else { try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
+  refreshVisibility(); renderIndex(); renderInfobar(); renderDetail();
+  if(scroll&&sel) $("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- ribbon (3D shape terrain) ---------- */
+const ribbon=(function(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,0.1,100), grp=new THREE.Group(); sc.add(grp);
+  let host=null, cur=null, ry=-0.6, rx=0.42, tRy=ry, labels=[], drag=false, lx=0, ly=0, rid=null;
+  r.domElement.addEventListener("pointerdown",e=>{drag=true;rid=e.pointerId;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==rid)return;tRy+=(e.clientX-lx)*0.01;if(e.pointerType!=="touch")rx=Math.max(-0.2,Math.min(1.3,rx+(e.clientY-ly)*0.008));lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointerup",()=>drag=false); window.addEventListener("pointercancel",()=>drag=false);
+  function clear(){ while(grp.children.length){const o=grp.children.pop();o.geometry&&o.geometry.dispose();o.material&&o.material.dispose();} labels.forEach(l=>l.el.remove()); labels=[]; }
+  function build(){
+    clear(); if(!cur||!host) return;
+    const sw=cur.sw, nv=sw.vals.length, [x0,x1]=sw.xr;
+    const X=x=>(x-x0)/(x1-x0)*12-6, Z=i=>4-(i/(Math.max(1,nv-1)))*8;
+    const series=sw.vals.map(v=>{
+      if(sw.disc){const pts=[];for(let k=Math.ceil(x0);k<=Math.floor(x1);k++)pts.push([k,sw.fn(k,v)]);return pts;}
+      const pts=[];for(let j=0;j<=160;j++){const x=x0+(x1-x0)*j/160;pts.push([x,sw.fn(x,v)]);}return pts;
+    });
+    let cap=0; series.forEach(s=>s.forEach(([x,y])=>{ if(isFinite(y)&&x>=x0+0.06*(x1-x0)) cap=Math.max(cap,y); }));
+    if(sw.disc) series.forEach(s=>s.forEach(([,y])=>{if(isFinite(y))cap=Math.max(cap,y);}));
+    cap*= sw.disc?1:1.25; if(!(cap>0)) cap=1;
+    const Y=y=>Math.min(isFinite(y)?y:cap,cap)/cap*4.4;
+    const c0=new THREE.Color(cssv("--f-test")), c1=new THREE.Color(famColor(cur.fam)), mut=new THREE.Color(cssv("--muted"));
+    // floor
+    const fl=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(6,0,4.6),new THREE.Vector3(6,0,-4.6),new THREE.Vector3(-6,0,-4.6),new THREE.Vector3(-6,0,4.6)]);
+    grp.add(new THREE.Line(fl,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.5})));
+    const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(-6,4.8,4.6)]);
+    grp.add(new THREE.Line(ax,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.6})));
+    series.forEach((s,i)=>{
+      const col=c0.clone().lerp(c1,nv>1?i/(nv-1):1); const z=Z(i);
+      if(sw.disc){
+        const seg=[]; s.forEach(([x,y])=>{seg.push(new THREE.Vector3(X(x),0,z),new THREE.Vector3(X(x),Y(y),z));});
+        grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineBasicMaterial({color:col})));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z))),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.35})));
+      }else{
+        const top=s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:col})));
+        // translucent curtain
+        const pos=[]; for(let j=0;j<top.length-1;j++){const a=top[j],b=top[j+1];pos.push(a.x,0,z,b.x,0,z,b.x,b.y,z, a.x,0,z,b.x,b.y,z,a.x,a.y,z);}
+        const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+        grp.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false})));
+      }
+      const el=document.createElement("div"); el.className="layerlbl"; el.style.color="var(--ink)";
+      el.textContent=String(sw.vals[i]); host.appendChild(el); labels.push({el,v:new THREE.Vector3(6.4,0,z)});
+    });
+    const fmt=v=>Math.abs(v)>=100||Number.isInteger(v)?String(v):(+v.toFixed(2)).toString();
+    [[x0,-6],[x1,6]].forEach(([v,x])=>{const el=document.createElement("div");el.className="layerlbl";el.textContent="x = "+fmt(v);host.appendChild(el);labels.push({el,v:new THREE.Vector3(x,-0.5,4.6),c:true});});
+    const yl=document.createElement("div"); yl.className="layerlbl"; yl.textContent=cur.fam==="count"?"ehtimollik":"zichlik"; host.appendChild(yl); labels.push({el:yl,v:new THREE.Vector3(-6,5.2,4.6),c:true});
+    $("#rcap").innerHTML=`Old qatordan <b>${esc(sw.lab)}</b> = ${sw.vals.join(", ")}. Rang qanchalik to‘q bo‘lsa, qiymat orqadagi. Chapga-o‘ngga surib aylantirib ko‘ring.`;
+  }
+  const v=new THREE.Vector3();
+  function loop(){
+    if(host&&cur&&host.isConnected){
+      ry+=(tRy-ry)*0.15; grp.rotation.set(rx,ry,0); cam.position.set(0,1.2,19); cam.lookAt(0,1.2,0); grp.updateMatrixWorld();
+      r.render(sc,cam);
+      labels.forEach(l=>{v.copy(l.v).applyMatrix4(grp.matrixWorld).project(cam);const x=(v.x*.5+.5)*host.clientWidth,y=(-v.y*.5+.5)*host.clientHeight;l.el.style.transform=`translate(${Math.round(x+(l.c?-l.el.offsetWidth/2:4))}px,${Math.round(y-l.el.offsetHeight/2)}px)`;});
+    }
+    requestAnimationFrame(loop);
+  }
+  function size(){ if(!host)return; const w=host.clientWidth,h=host.clientHeight; r.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<420?48:38; cam.updateProjectionMatrix(); }
+  function mount(el,d){ host=el; cur=d; host.appendChild(r.domElement); size(); build(); }
+  requestAnimationFrame(loop);
+  return {mount,clear,size,rebuild:build};
+})();
+
+/* ---------- relation table ---------- */
+function renderTable(){
+  const rows=EDGES.map(e=>`<tr><td><button class="link" data-go="${e.a}">${esc(byId[e.a].ko)}</button> → <button class="link" data-go="${e.b}">${esc(byId[e.b].ko)}</button></td><td><span class="kind ${e.k}">${e.k==="T"?"변환":"극한"}</span>${e.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(e.lab)}</td><td>${esc(e.why)}</td><td class="easy">${esc((EASY[e.a+">"+e.b]||[""])[0])}</td></tr>`).join("");
+  $("#reltable").innerHTML=`<thead><tr><th>Manba → manzil</th><th>Tur</th><th>Shart·formula</th><th>Nega kerak</th><th>Oddiy til bilan</th></tr></thead><tbody>${rows}</tbody>`;
+  $("#reltable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#closetable").innerHTML=`<thead><tr><th>Taqsimot</th><th>Amal</th><th>Natija</th><th>Oddiy til bilan</th><th>Raqamda</th></tr></thead><tbody>${CLOSE.map(c=>`<tr><td><button class="link" data-go="${c.id}">${esc(byId[c.id].ko)}</button></td><td><span class="kind C">↻ ${esc(c.op)}</span>${c.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(c.res)}</td><td class="easy">${esc(c.easy)}</td><td>${esc(c.ex)}</td></tr>`).join("")}</tbody>`;
+  $("#closetable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#paramtable").innerHTML=`<thead><tr><th>Taqsimot</th><th>Darslik yozuvi</th><th>scipy chaqiruvi</th><th>Ogohlantirish</th></tr></thead><tbody>${PT.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody>`;
+}
+/* ---------- my content map ---------- */
+function renderContentMap(){
+  const map={}; D.forEach(d=>d.links.forEach(k=>{(map[k]=map[k]||[]).push(d.id);}));
+  map.prompt=map.prompt||[];
+  const order=Object.keys(C).filter(k=>map[k]);
+  $("#contentmap").innerHTML=order.map(k=>`<div class="cm"><a href="${C[k][0]}">${esc(C[k][1])}</a><div style="font-size:12px;color:var(--muted)">${esc(C[k][2])}</div><div class="tags">${map[k].length?map[k].map(id=>`<button data-go="${id}">${esc(byId[id].ko)}</button>`).join(""):'<span class="none" style="font-size:12.5px">프롬프트 작성법 전반</span>'}</div></div>`).join("");
+  $("#contentmap").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{select(b.dataset.go,false);$("#map").scrollIntoView({behavior:"smooth"});});
+}
+/* ---------- copy ---------- */
+function wireCopy(root){
+  root.querySelectorAll(".copy").forEach(b=>{ if(b._w)return; b._w=1; b.onclick=async()=>{
+    const pre=document.getElementById(b.dataset.copy); const txt=pre.innerText;
+    try{ await navigator.clipboard.writeText(txt); b.textContent="Nusxalandi"; }
+    catch(e){ const rg=document.createRange(); rg.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); b.textContent="Tanlandi · uzoq bosib nusxalang"; }
+    setTimeout(()=>b.textContent="Nusxalash",1800);
+  };});
+}
+
+/* ---------- init ---------- */
+renderFamChips(); renderTable(); renderContentMap(); wireCopy(document);
+applyTheme(); resize();
+const h=(location.hash||"").slice(1);
+select(byId[h]?h:"normal",false,!byId[h]);
+window.addEventListener("resize",()=>{resize();ribbon.size();});
+if(window.ResizeObserver){ new ResizeObserver(()=>{resize();}).observe(stage); }
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(byId[k]&&k!==sel) select(k,false);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+requestAnimationFrame(frame);
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.uz.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

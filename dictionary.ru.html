@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dictionary.html", "en": "dictionary.en.html", "zh": "dictionary.zh.html", "ja": "dictionary.ja.html", "uz": "dictionary.uz.html", "ru": "dictionary.ru.html", "vi": "dictionary.vi.html"}, "cur": "ru", "auto": true, "key": "probability_distribution_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://adminmrobo.github.io/probability_distribution_dictionary/thumbs/part1.webp">
+<title>Словарь распределений вероятностей</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 지도 먼저, 사전은 아래: 3D 관계 지도 → 선택 분포 카드 → 관계표 → 파이썬 → 프롬프트 → 내 콘텐츠 */
+:root{
+  --paper:#ffffff; --surface:#ffffff; --ink:#18212c; --muted:#5a6575; --line:#d8dde5;
+  --accent:#1f7a80;
+  --transform:#b8402c; --limit:#2c8a55; --closure:#a23a86;
+  --f-count:#d4693a; --f-normal:#1f7a80; --f-wait:#b98613; --f-unit:#7357b8; --f-test:#2d63b8; --f-tail:#6b7280;
+  --code-bg:#eef2f5;
+  --display:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --paper:#10151c; --surface:#171f29; --ink:#e5e9ef; --muted:#9ba6b4; --line:#2a3441;
+  --accent:#4fb3b9; --transform:#ef7a63; --limit:#5cc48a; --closure:#e58cc9;
+  --f-count:#f0915f; --f-normal:#4fb3b9; --f-wait:#e2b445; --f-unit:#a58ef0; --f-test:#6e9cf0; --f-tail:#a3abb8;
+  --code-bg:#1d2733; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+.byline{color:var(--muted);font-size:14px}
+.lead{max-width:68ch;margin:10px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.sumcard b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sumcard .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+section{padding:26px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* 3D stage */
+.stagebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+button.chip,.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.chip:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.swatch-line{width:22px;height:0;border-top:2.5px solid var(--transform);display:inline-block}
+.swatch-line.dash{border-top:2.5px dashed var(--limit)}
+.swatch-ring{width:12px;height:12px;border:2.5px solid var(--closure);border-radius:50%;display:inline-block}
+.lbl .cl{color:var(--closure);font-weight:700;margin-left:3px}
+.adv{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:5px;white-space:nowrap}
+#t-A[aria-pressed="true"]{outline:2px solid var(--accent)}
+#stage{position:relative;height:min(68vh,620px);min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.dragging{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font:600 12.5px/1.2 var(--body);color:var(--ink);background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:6px;padding:3px 7px;cursor:pointer;will-change:transform}
+.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+.lbl.sel{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lbl.sel small{color:var(--surface);opacity:.75}
+.lbl.dim{opacity:.3}
+.worldlbl{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.worldlbl b{font:700 15px/1.25 var(--display);color:var(--ink)}
+.worldlbl span{font:12px/1.3 var(--body);color:var(--muted)}
+.elbl{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;pointer-events:none;white-space:nowrap;display:none}
+.elbl.T{color:var(--transform)} .elbl.L{color:var(--limit)}
+.ebtn{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;cursor:pointer;white-space:nowrap;display:none}
+.ebtn.T{color:var(--transform)} .ebtn.L{color:var(--limit)}
+.ebtn.dot{width:16px;height:16px;padding:0;border-radius:50%;font-size:0;background:currentColor;border:2px solid var(--surface);opacity:.85}
+.ebtn.dot:hover{opacity:1;transform-origin:center}
+.ebtn.on{background:currentColor}
+.ebtn.on.T,.ebtn.on.L{color:var(--surface)}
+.ebtn.on.T{background:var(--transform);border-color:var(--transform)} .ebtn.on.L{background:var(--limit);border-color:var(--limit)}
+.edgebox{border-top:1px solid var(--line);padding:14px 14px 12px;background:var(--paper)}
+.ebhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ebhead b{font-size:17px}
+.ebhead .sp{flex:1}
+.edgebox .kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.edgebox .kind.T{color:var(--transform);border:1px solid var(--transform)}
+.edgebox .kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.edgebox .kind.B{color:var(--accent);border:1px solid var(--accent)}
+.ebflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ebflow figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px}
+.ebflow canvas{display:block;width:100%;height:90px}
+.ebflow figcaption{font-size:13px;font-weight:700;text-align:center}
+.ebflow figcaption small{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.ebarrow{display:flex;flex-direction:column;align-items:center;max-width:180px;text-align:center;font-size:12.5px;font-weight:600}
+.ebarrow i{font-style:normal;font-size:28px;line-height:1}
+.ebarrow.T{color:var(--transform)} .ebarrow.L{color:var(--limit)}
+.ebdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 8px;font-size:14.5px}
+.ebdl dt{color:var(--muted);font-weight:700}
+.ebdl dd{margin:0}
+.ebdl dd.mono{font-family:var(--mono);font-size:13.5px}
+.ebnote{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ebbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:520px){.ebflow{grid-template-columns:1fr}.ebarrow{flex-direction:row;gap:8px;max-width:none}.ebarrow i{transform:rotate(90deg)}.ebdl{grid-template-columns:1fr}.ebdl dt{margin-top:4px}}
+.tbadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:1px}
+.ix[aria-current="true"] .tbadge{color:var(--surface);border-color:var(--surface)}
+a.tablego{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;margin:0 0 14px}
+a.tablego b{color:var(--accent);display:block}
+a.tablego span{font-size:13.5px;color:var(--muted)}
+a.tablechip{text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:600}
+.infobar{flex-wrap:wrap}
+.layerlbl{position:absolute;left:0;top:0;font:600 11px/1.2 var(--body);color:var(--muted);pointer-events:none;letter-spacing:.03em;white-space:nowrap}
+.infobar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;min-height:52px}
+.infobar .nm{font-weight:700}
+.infobar .sp{flex:1}
+.axisnote{font-size:13.5px;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
+.axisnote b{color:var(--ink)}
+
+/* dictionary index */
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#q{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:220px;flex:1;max-width:360px}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ix{text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fc);border-radius:8px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.ix:hover{border-color:var(--fc)}
+.ix .n{font-weight:700;font-size:15px}
+.ix .e{font-size:12.5px;color:var(--muted);margin-left:4px;font-weight:400}
+.ix .s{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.ix[aria-current="true"]{background:var(--ink);color:var(--surface)}
+.ix[aria-current="true"] .s,.ix[aria-current="true"] .e{color:var(--surface);opacity:.8}
+
+/* detail */
+#detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px;scroll-margin-top:12px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.dhead h2{margin:0}
+.dhead .sym{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.fam{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff;background:var(--fc)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.story{font-size:16.5px;max-width:65ch;margin:0 0 12px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14.5px}
+dl.facts dt{color:var(--muted);font-weight:600}
+dl.facts dd{margin:0;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rel{font:inherit;font-size:13px;border-radius:7px;padding:4px 9px;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left}
+.rel .k{font-weight:700}
+.rel.T{border-left:3px solid var(--transform)} .rel.L{border-left:3px dashed var(--limit)} .rel.C{border-left:3px double var(--closure);cursor:default}
+.rel .c{color:var(--muted);margin-left:4px}
+ul.uses{margin:0 0 14px;padding-left:20px}
+ul.uses li{margin:2px 0}
+.subh{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:16px 0 6px}
+.subh:first-child{margin-top:0}
+#ribbonbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ribbon{position:relative;height:300px;touch-action:pan-y;cursor:grab}
+#ribbon canvas{display:block;width:100%;height:100%}
+.rcap{font-size:13px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.rcap b{color:var(--ink)}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink);tab-size:4}
+.codebox{position:relative}
+.codebox pre{padding-top:34px}
+.copy{position:absolute;top:6px;right:6px;font:600 12px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.prompt pre{white-space:pre-wrap;font-family:var(--body);font-size:14px;line-height:1.6}
+.mylinks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.mylinks a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:14px}
+.mylinks a span{display:block;font-size:12px;color:var(--muted)}
+.none{font-size:14px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+td.easy{min-width:260px;color:var(--muted);font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--paper);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.kind.T{color:var(--transform);border:1px solid var(--transform)}
+.kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.kind.C{color:var(--closure);border:1px double var(--closure)}
+td button.link{font:inherit;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+.prose{max-width:70ch}
+.prose p{margin:0 0 10px}
+.notes{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;position:relative;font-size:14.5px}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--transform);color:#fff;font:700 12px/22px var(--body);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+.step b{display:block;color:var(--accent);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.contentmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
+.cm a{font-weight:700;text-decoration:none}
+.cm .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cm .tags button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:1px 8px;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  .sumcard{font-size:13px;padding:9px 11px}
+  .sumcard .big{font-size:20px}
+  .sumcard.wide{grid-column:1/-1}
+  .wrap{padding:0 16px}
+  #detail{padding:14px}
+  #stage{min-height:400px;height:62vh}
+  .lbl{font-size:11px;padding:2px 5px}
+  .lbl small{display:none}
+  .worldlbl b{font-size:13px}
+  .worldlbl span{display:none}
+  .elbl{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Словарь распределений вероятностей">
+<meta name="dc.title" content="Словарь распределений вероятностей">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Словарь распределений вероятности и лаборатория таблиц распределений">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dictionary.html"><link rel="alternate" hreflang="en" href="dictionary.en.html"><link rel="alternate" hreflang="zh-CN" href="dictionary.zh.html"><link rel="alternate" hreflang="ja" href="dictionary.ja.html"><link rel="alternate" hreflang="uz" href="dictionary.uz.html"><link rel="alternate" hreflang="ru" href="dictionary.ru.html"><link rel="alternate" hreflang="vi" href="dictionary.vi.html"><link rel="alternate" hreflang="x-default" href="dictionary.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Статья по статистике · карта связей 21 распределения · <a href="index.html">Оглавление</a> · <a href="tables.html">Лаборатория чтения таблиц распределений →</a></div>
+  <h1>Словарь распределений вероятностей</h1>
+  <div class="byline">Автор: Ан Сансун (генеральный директор M-Robo)</div>
+  <p class="lead">Часто используемые распределения не независимы. Одно является частным случаем другого, получено заменой переменной или приближается при росте выборки (предельный переход). На 3D-карте нажмите название распределения — связанные пути подсветятся, а в словаре ниже появятся формула, применение, вызов в Python и промпт для генеративного ИИ.</p>
+  <div class="summary" id="summary"></div>
+</header>
+
+<section id="map" aria-labelledby="h-map">
+  <h2 id="h-map">3D-карта связей</h2>
+  <div class="stagebox">
+    <div class="toolbar" role="group" aria-label="Настройки вида карты">
+      <button class="chip" id="t-T" aria-pressed="true"><span class="swatch-line"></span>Преобразование·частный случай</button>
+      <button class="chip" id="t-L" aria-pressed="true"><span class="swatch-line dash"></span>Предельное приближение</button>
+      <button class="chip" id="t-C" aria-pressed="true"><span class="swatch-ring"></span>Замкнутость (↻)</button>
+      <button class="chip" id="t-A" aria-pressed="false" title="Связи, условия которых сложны или смысл видно только из формулы">Показать продвинутые связи</button>
+      <span class="sp"></span>
+      <button class="chip" id="v-front">Наклонно</button>
+      <button class="chip" id="v-side">Сверху</button>
+      <button class="chip" id="v-spin" aria-pressed="true">Автовращение</button>
+      <button class="chip" id="v-reset">Снять выбор</button>
+    </div>
+    <div id="stage" aria-label="3D-граф связей распределений вероятностей. Дискретные и непрерывные распределения разделены, нажмите название распределения, чтобы выбрать его."></div>
+    <div id="edgebox" class="edgebox" hidden aria-live="polite"></div>
+    <div class="infobar" id="infobar" aria-live="polite"></div>
+    <div class="axisnote" id="axisnote"></div>
+  </div>
+</section>
+
+<section id="dict" aria-labelledby="h-dict">
+  <h2 id="h-dict">Словарь распределений</h2>
+  <div class="searchrow">
+    <label for="q" class="eyebrow">Поиск</label>
+    <input id="q" type="search" placeholder="Поиск по названию или применению (например: ожидание, тест, nbinom)" autocomplete="off">
+    <div id="famchips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div class="index" id="index"></div>
+  <article id="detail" aria-live="polite"></article>
+</section>
+
+<section id="table" aria-labelledby="h-table">
+  <h2 id="h-table">Сводка связей</h2>
+  <p class="prose">Стрелки на карте разобраны по строкам. Строки с пометкой «продвинутое» появляются только при включении «Показать продвинутые связи». Сплошные линии — точные преобразования или частные случаи, пунктирные — приближения при предельном переходе параметра. Нажмите название распределения, чтобы перейти к карточке словаря.</p>
+  <div class="tablewrap"><table id="reltable"></table></div>
+  <h3 class="subh" style="margin-top:22px">Замкнутость: операции, возвращающие то же распределение</h3>
+  <p class="prose">Случаи, когда сложение, умножение или выбор минимума одинаковых распределений дают то же распределение. На карте отмечены кольцом-подставкой (↻). Все предполагают независимые случайные величины.</p>
+  <div class="tablewrap"><table id="closetable"></table></div>
+</section>
+
+<section id="notes" aria-labelledby="h-notes">
+  <h2 id="h-notes">Что исправить при чтении исходной схемы</h2>
+  <p class="prose">Инфографика matharium, на которой основан словарь, наглядно показывает связи, но в нескольких местах направление стрелок или условия не совпадают. При переносе в учебные материалы исправьте, как написано ниже. Каждый пункт можно проверить Python-кодом ниже.</p>
+  <ol class="notes">
+    <li><b>Экспоненциальное → Лаплас</b>: на схеме |X₁ − X₂| снова даёт экспоненциальное (отсутствие памяти). Лаплас — это разность X₁ − X₂ без модуля.</li>
+    <li><b>Направление стрелки Коши</b>: отношение двух стандартных нормальных Z₁/Z₂ даёт Коши. На схеме стрелка идёт от Коши к стандартному нормальному, то есть направление обратное.</li>
+    <li><b>Формула плотности Коши</b>: правильная формула f(x) = 1 / (πγ[1 + ((x − x₀)/γ)²]).</li>
+    <li><b>Хи-квадрат ↔ гамма «ν = 2r»</b>: выполняется только при коэффициенте λ = ½. χ²(ν) = Gamma(r = ν/2, λ = ½).</li>
+    <li><b>Пропущено распределение Стьюдента t</b>: самое частое в тестах. t = Z / √(χ²_ν/ν), t(1) = Коши, t² ~ F(1, ν), при ν → ∞ — Z. Добавлено в этот словарь.</li>
+    <li><b>Экспоненциальное → Вейбулл «k = γ»</b>: точнее, если E ~ Exp(1), то λ·E^(1/k) ~ Weibull(k, λ), а при k = 1 получается просто экспоненциальное.</li>
+    <li><b>Отрицательное биномиальное → Пуассон</b>: одного n → ∞ недостаточно. Чтобы зафиксировать r(1 − p) = λ, одновременно p → 1.</li>
+    <li><b>Опорные точки геометрического и отрицательного биномиального</b>: на схеме геометрическое считает «число попыток» (1, 2, …), отрицательное биномиальное — «число неудач» (0, 1, …). Отрицательное биномиальное при r = 1 равно геометрическому минус 1. Так же и в scipy.</li>
+    <li><b>Обозначение гипергеометрического</b>: (M, N, K) на схеме и hypergeom(M, n, N) в scipy имеют разный смысл. См. таблицу Python ниже.</li>
+  </ol>
+</section>
+
+<section id="python" aria-labelledby="h-py">
+  <h2 id="h-py">Как вызвать в Python</h2>
+  <div class="prose">
+    <p>Все распределения в scipy.stats устроены одинаково. Передайте параметры, чтобы создать <b>объект распределения</b>, затем вызывайте методы. Для дискретных распределений используют pmf, для непрерывных — pdf.</p>
+  </div>
+  <div class="codebox"><button class="copy" data-copy="py-common">Копировать</button><pre id="py-common">from scipy import stats
+import numpy as np
+
+X = stats.norm(loc=0, scale=1)   # создать объект распределения (loc=положение, scale=масштаб)
+
+X.pdf(1.0)        # плотность (для дискретных — X.pmf(k))
+X.cdf(1.96)       # накопленная вероятность P(X ≤ x)
+X.sf(1.96)        # вероятность хвоста P(X > x) = 1 − cdf, односторонний p-value
+X.ppf(0.975)      # квантиль (обратная cdf) → 1.959…
+X.mean(), X.var(), X.interval(0.95)
+X.rvs(size=1000, random_state=42)   # генерация случайных чисел
+
+# подгонка к данным (непрерывные распределения)
+data = stats.gamma(a=2, scale=3).rvs(500, random_state=1)
+a, loc, scale = stats.gamma.fit(data, floc=0)   # обычно безопасно зафиксировать loc</pre></div>
+
+  <h3 style="margin-top:20px">Учебная нотация → параметры scipy</h3>
+  <p class="prose">Это то, что генеративный ИИ чаще всего путает. Особенно у экспоненциального и гамма-распределения: scipy принимает не коэффициент λ, а масштаб scale = 1/λ.</p>
+  <div class="tablewrap"><table id="paramtable"></table></div>
+
+  <h3 style="margin-top:20px">Проверка связей экспериментом</h3>
+  <p class="prose">Проверяем стрелки на карте случайными числами. Если p-value теста Колмогорова-Смирнова (KS) больше 0,01, значит «нет оснований считать, что распределение отличается от целевого». Для распределений с тяжёлыми хвостами, как Коши, p-value сильно колеблется от запуска к запуску.</p>
+  <div class="codebox"><button class="copy" data-copy="py-verify">Копировать</button><pre id="py-verify">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(42)
+N = 200_000
+
+# 1) отношение двух стандартных нормальных → Коши
+z1, z2 = rng.standard_normal((2, N))
+print("Z1/Z2 ~ Cauchy      ", stats.kstest(z1 / z2, "cauchy").pvalue)
+
+# 2) сумма 4 квадратов стандартных нормальных → χ²(4)
+q = (rng.standard_normal((N, 4)) ** 2).sum(axis=1)
+print("ΣZ² ~ χ²(4)         ", stats.kstest(q, "chi2", args=(4,)).pvalue)
+
+# 3) Z / √(χ²/ν) → t(ν),  t² → F(1, ν)
+c = rng.chisquare(9, N)
+t = rng.standard_normal(N) / np.sqrt(c / 9)
+print("t(9)                ", stats.kstest(t, "t", args=(9,)).pvalue)
+print("t² ~ F(1, 9)        ", stats.kstest(t**2, "f", args=(1, 9)).pvalue)
+
+# 4) разность двух экспоненциальных → Лаплас, модуль разности → снова экспоненциальное
+e1, e2 = rng.exponential(1.0, (2, N))
+print("E1−E2 ~ Laplace     ", stats.kstest(e1 - e2, "laplace").pvalue)
+print("|E1−E2| ~ Exp       ", stats.kstest(np.abs(e1 - e2), "expon").pvalue)
+
+# 5) −ln U → экспоненциальное (метод обратного преобразования)
+u = rng.uniform(size=N)
+print("−ln U ~ Exp(1)      ", stats.kstest(-np.log(u), "expon").pvalue)
+
+# 6) отношение гамма → бета
+x, y = rng.gamma(2, 1, N), rng.gamma(5, 1, N)
+print("X/(X+Y) ~ Beta(2,5) ", stats.kstest(x / (x + y), "beta", args=(2, 5)).pvalue)
+
+# 7) биномиальное(1000, 0.004) ≈ Пуассон(4): максимальная разница pmf
+k = np.arange(15)
+gap = np.abs(stats.binom.pmf(k, 1000, 0.004) - stats.poisson.pmf(k, 4)).max()
+print("max |Bin − Poi|     ", gap)   # около 0.0004</pre></div>
+  <p class="prose" style="margin-top:8px;font-size:14px;color:var(--muted)">Запущено в scipy 1.18.1. Только пункт про Коши дал низкое p ≈ 0,03, при другом seed результаты сильно меняются.</p>
+</section>
+
+<section id="prompt" aria-labelledby="h-prompt">
+  <h2 id="h-prompt">Как писать промпт для генеративного ИИ</h2>
+  <div class="prose">
+    <p>Если просто спросить «Какое это распределение?», ИИ сразу назовёт нормальное. Распределение лучше выбирать по <b>истории возникновения данных</b>, а не по форме. Сначала опишите эту историю в промпте.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 · Роль и читатель</b>для кого результат (лекция, отчёт, только код)</div>
+    <div class="step"><b>2 · История порождения данных</b>считали или измеряли, единицы, диапазон (≥ 0? 0~1?), независимы ли</div>
+    <div class="step"><b>3 · Кандидаты и обоснование</b>попросите объяснить 2–3 кандидата вместе с их связями на карте</div>
+    <div class="step"><b>4 · Требования к проверке</b>сначала сравнить среднее и дисперсию, QQ-график, AIC, таблица параметров scipy</div>
+    <div class="step"><b>5 · Формат вывода</b>отделить код от интерпретации и задать объём</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Базовый шаблон</h3>
+      <div class="codebox prompt"><button class="copy" data-copy="pr-base">Копировать</button><pre id="pr-base">Ты статистик-аналитик. Результат читает [менеджер без статистики / студент].
+
+[История данных]
+- Что: [дневное число обращений в колл-центр / время до ремонта в минутах …]
+- Считали или измеряли: [целые счётчики / непрерывное время (мин)]
+- Диапазон: [≥ 0, верхней границы нет]
+- Независимость: [дни независимы / есть эффект дня недели]
+
+[Запрос]
+1. 2–3 кандидата распределений и почему каждый подходит к истории выше
+2. Связь между кандидатами (частный случай, предел) — по одной строке
+3. Сначала таблица параметров scipy.stats (особенно: scale = 1/λ?)
+4. Код подгонки, QQ-график, сравнение по AIC
+5. Вывод в 3 строках и 1 запасной вариант, если допущения нарушаются
+
+Если значения неизвестны, не выдумывай, оставь вопросом.</pre></div>
+    </div>
+    <div>
+      <h3>Строки, которые заранее не дают ошибок</h3>
+      <ul class="uses">
+        <li>«Покажи в таблице, для экспоненциального и гамма: rate или scale?»</li>
+        <li>«Напиши, считает ли геометрическое от 1 или от 0.»</li>
+        <li>«Подставь наши числа в параметры hypergeom(M, n, N) и покажи, что означает каждый.»</li>
+        <li>«Запиши lognorm через s = σ, scale = e^μ.»</li>
+        <li>«Если среднее и дисперсия сильно различаются, проверь отрицательное биномиальное вместо Пуассона.»</li>
+        <li>«Если используешь нормальную аппроксимацию, напиши условия, при которых она годна (np ≥ 10 и т. п.).»</li>
+      </ul>
+      <p class="prose" style="font-size:14px">Для каждой карточки распределения есть пример промпта под это распределение. Общее построение промптов — в <a href="https://adminmrobo.github.io/generative-ai-prompt-strategy/">разборе стратегии использования генеративного ИИ</a>.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Пример для подготовки лекции</h3>
+  <div class="codebox prompt"><button class="copy" data-copy="pr-lecture">Копировать</button><pre id="pr-lecture">Сделай 10-минутное занятие для студентов вводного курса статистики.
+Тема: как биномиальное распределение приближается к Пуассону и нормальному.
+- Таблица для n = 10, 50, 500 при p = 0,01 и 0,3
+- 4 вопроса, где студент угадывает, какое приближение лучше (с ответами и пояснениями)
+- Проверочный код на Python (только scipy.stats.binom, poisson, norm, до 20 строк)
+- Условия приближения (np, n(1−p)) показать цифрами, а не заставлять заучивать</pre></div>
+</section>
+
+<section id="mine" aria-labelledby="h-mine">
+  <h2 id="h-mine">Связанные материалы</h2>
+  <p class="prose">Собраны разборы, связанные с этими распределениями. Нажмите название распределения, чтобы выбрать его на карте.</p>
+  <div class="contentmap" id="contentmap"></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Указатель знаний — искать на этой странице</h2>
+<p class="kgx-sub">Здесь собраны понятия, методы, биологические соответствия, утверждения и открытые вопросы со страницы. Ищите, нажимайте на пункт, чтобы увидеть соседей, и «Перейти к объяснению», чтобы вернуться к тексту.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Пакет онтологии и библиографии — забрать знания этой страницы</h2>
+<p class="kgx-sub">Скачать указатель знаний с источниками. Подходит для Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV) и объединения страниц (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dictionary", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector", "ru": "Вектор (стрелка)"}, "page": "dictionary", "anchor": "#h-notes", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "ru": "Смещение, а не место. Складываются координаты."}}, {"id": "lab:concept/pmf", "type": "Concept", "label": {"ko": "확률질량함수", "en": "PMF", "ru": "Функция массы вероятности"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions", "ru": "Распределения вероятностей (нормальное, Пуассона, экспоненциальное, равномерное, биномиальное)"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이", "ru": "Названия форм данных. Вероятность = площадь"}}, {"id": "lab:concept/independence", "type": "Concept", "label": {"ko": "독립", "en": "Independence", "ru": "Независимость"}, "page": "dictionary", "anchor": "#reltable", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cdf", "type": "Concept", "label": {"ko": "누적분포함수", "en": "CDF", "ru": "Функция распределения"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/p-value", "type": "Concept", "label": {"ko": "p값", "en": "p-value", "ru": "p-значение"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.", "ru": "Вероятность получить такой или более экстремальный результат при условии, что различий нет. Это не вероятность истинности гипотезы."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm", "ru": "Длина (норма)"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "피타고라스로 잰 화살표 길이", "ru": "Длина стрелки, измеренная по Пифагору"}}, {"id": "lab:concept/pdf", "type": "Concept", "label": {"ko": "확률밀도함수", "en": "PDF", "ru": "Функция плотности вероятности"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/qq-plot", "type": "Method", "label": {"ko": "QQ 플롯", "en": "Quantile-Quantile plot", "ru": "QQ-график"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.", "ru": "Следуют ли мои данные нормальному (или эталонному) распределению? Если точки ложатся на диагональ, данные похожи на эталонное распределение."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance", "ru": "Дисперсия"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.", "ru": "Насколько значения разбросаны вокруг среднего. Доля дисперсии, которую объясняет главная компонента, показывает объём информации."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean", "ru": "Среднее"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "ru": "Сумма всех значений, делённая на их количество. Показывает центр данных."}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products", "ru": "Геометрия векторов и скалярного произведения"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/discrete-distributions", "type": "Topic", "label": {"ko": "이산분포", "en": "Discrete distributions", "ru": "Дискретные распределения"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions", "ru": "Связи между распределениями"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/independence", "type": "Topic", "label": {"ko": "독립", "en": "Independence", "ru": "Независимость"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions", "ru": "Непрерывные распределения"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/p-value", "type": "Topic", "label": {"ko": "p값", "en": "p-value", "ru": "p-значение"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics", "ru": "Нормированные пространства и расстояния"}, "page": "dictionary", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics", "ru": "Вероятность и статистика"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion", "ru": "Разброс"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency", "ru": "Обобщённые величины"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#h-notes", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:broader", "o": "lab:topic/discrete-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/independence", "p": "lab:broader", "o": "lab:topic/independence", "anchor": "#reltable", "confidence": "medium"}, {"s": "lab:concept/cdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/p-value", "p": "lab:broader", "o": "lab:topic/p-value", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/pdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:method/qq-plot", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:prerequisiteOf", "o": "lab:concept/pdf", "anchor": "#h-py", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"확률분포 딕셔너리","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"확률분포 딕셔너리와 분포표 연구실","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/pmf"},{"@id":"lab:concept/distributions"},{"@id":"lab:concept/independence"},{"@id":"lab:concept/cdf"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-notes","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/pmf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률질량함수","@language":"ko"},{"@value":"PMF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/discrete-distributions"}],"skos:broader":[{"@id":"lab:topic/discrete-distributions"}],"lab:prerequisiteOf":[{"@id":"lab:concept/pdf"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:concept/independence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#reltable","lab:broader":[{"@id":"lab:topic/independence"}],"skos:broader":[{"@id":"lab:topic/independence"}]},{"@id":"lab:concept/cdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"누적분포함수","@language":"ko"},{"@value":"CDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/p-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"skos:definition":[{"@value":"차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/p-value"}],"skos:broader":[{"@id":"lab:topic/p-value"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"피타고라스로 잰 화살표 길이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/pdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률밀도함수","@language":"ko"},{"@value":"PDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:method/qq-plot","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"QQ 플롯","@language":"ko"},{"@value":"Quantile-Quantile plot","@language":"en"}],"skos:definition":[{"@value":"내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/discrete-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"이산분포","@language":"ko"},{"@value":"Discrete distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/independence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/p-value","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Словарь распределений вероятностей", "number": "01", "series": "Словарь распределений вероятности и лаборатория таблиц распределений", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/pmf", "lab:concept/distributions", "lab:concept/independence", "lab:concept/cdf"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ан Сангсун (2026). Словарь распределений вероятностей. Словарь распределений вероятностей и лаборатория таблиц распределений, v1.1.", "title_ko": "확률분포 딕셔너리", "series_ko": "확률분포 딕셔너리와 분포표 연구실", "suggestedCitation_ko": "안상선 (2026). 확률분포 딕셔너리. 확률분포 딕셔너리와 분포표 연구실, v1.1.", "language": ["ru"], "translationOf": "dictionary.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div>Исходная схема: инфографика «How Probability Distributions Are Connected» (matharium). Связи переработаны, добавлено распределение Стьюдента и некоторые связи.</div>
+  <div style="margin-top:6px"><a href="tables.html">Далее: Лаборатория чтения таблиц распределений (гл. 1 Z · гл. 2 t · гл. 3 χ² · гл. 4 F · приложение: степени свободы · ловушки интерпретации)</a></div>
+  <div style="margin-top:6px">Автор: Ан Сансун (генеральный директор M-Robo) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">О себе</a></div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- math ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function lgam(x){ if(x<0.5) return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x); x-=1; let a=LG[0]; const t=x+7.5; for(let i=1;i<9;i++) a+=LG[i]/(x+i); return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a); }
+const lbeta=(a,b)=>lgam(a)+lgam(b)-lgam(a+b);
+const lch=(n,k)=>(k<0||k>n)?-Infinity:lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const E=Math.exp, LN=Math.log, SQ=Math.sqrt, PI=Math.PI;
+const nrm=(x,m,s)=>E(-((x-m)**2)/(2*s*s))/(s*SQ(2*PI));
+const tpdf=(x,v)=>E(lgam((v+1)/2)-lgam(v/2))/SQ(v*PI)*Math.pow(1+x*x/v,-(v+1)/2);
+const gpdf=(x,r,l)=>x<=0?0:E(r*LN(l)+(r-1)*LN(x)-l*x-lgam(r));
+function irwinMean(m,n){ const s=m*n; let tot=0; for(let k=0;k<=n;k++){ const d=s-k; tot+=((k%2)?-1:1)*E(lch(n,k))*Math.pow(d,n-1)*Math.sign(d);} return n*tot/(2*E(lgam(n))); }
+
+/* ---------- content links ---------- */
+const G="https://adminmrobo.github.io/";
+const C={
+  ch03:[G+"statistics_note_ch03_discrete-probability-distribution/1-1_discrete_distributions.html","Статистические заметки, гл. 3 · Дискретные распределения вероятностей","statistics_note_ch03"],
+  ch03b:[G+"statistics_note_ch03_discrete-probability-distribution/1-2_pmf_pdf.html","Статистические заметки, гл. 3 · Функция массы и функция плотности вероятности","statistics_note_ch03"],
+  normal:[G+"statistics_note_ch04_statistical-estimation/2-2_normal_distribution.html","Статистические заметки, гл. 4 · Нормальное распределение","statistics_note_ch04"],
+  tcf:[G+"statistics_note_ch04_statistical-estimation/2-3_t_chi_f.html","Статистические заметки, гл. 4 · t, хи-квадрат, F","statistics_note_ch04"],
+  samp:[G+"statistics_note_ch04_statistical-estimation/2-4_sampling_distribution.html","Статистические заметки, гл. 4 · Выборочные распределения","statistics_note_ch04"],
+  dof:[G+"statistics_note_ch04_statistical-estimation/2-5_degrees_of_freedom.html","Статистические заметки, гл. 4 · Степени свободы","statistics_note_ch04"],
+  beer:[G+"statistics_note_ch04_statistical-estimation/2-7_beer_yeast_t.html","Статистические заметки, гл. 4 · Пивная дрожжи и t","statistics_note_ch04"],
+  hyp:[G+"statistics_note_ch05_hypothesis-testing/3-1_hypothesis_testing.html","Статистические заметки, гл. 5 · Проверка гипотез","statistics_note_ch05"],
+  two:[G+"statistics_note_ch05_hypothesis-testing/3-4_two_sample_tests.html","Статистические заметки, гл. 5 · Тесты двух выборок","statistics_note_ch05"],
+  anova:[G+"statistics_note_ch05_hypothesis-testing/3-5_anova.html","Статистические заметки, гл. 5 · Дисперсионный анализ","statistics_note_ch05"],
+  bprob:[G+"bayesian-statistics-for-data-scientists/02_probability.html","Байесовская статистика · Вероятность","bayesian-statistics"],
+  bthink:[G+"bayesian-statistics-for-data-scientists/03_bayesian_thinking.html","Байесовская статистика · Байесовское мышление","bayesian-statistics"],
+  ab:[G+"bayesian-statistics-for-data-scientists/04_ab_test.html","Байесовская статистика · A/B-тест","bayesian-statistics"],
+  mc:[G+"bayesian-statistics-for-data-scientists/08_monte_carlo.html","Байесовская статистика · Монте-Карло","bayesian-statistics"],
+  risk:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-3_risk-measures.html","Разбор диссертации, гл. 1 · Измерение риска","my_article_00"],
+  garch:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-5_arch-garch.html","Разбор диссертации, гл. 1 · ARCH и GARCH","my_article_00"],
+  btc:[G+"my_article_01_bitcoin_price_analytics/crypto_info_efficiency.html","Информационная эффективность криптоактивов","my_article_01"],
+  poll:[G+"my_article_08_poll_reweighting_lab/X1_poll_reweighting.html","Коррекция смещения опросов общественного мнения","my_article_08"],
+  claim:[G+"insurtech__case_classification_model_01/1_claim_question.html","Страхование: пример классификации · наличие страхового случая","insurtech_classification"],
+  charge:[G+"insurtech__case_regreesion_model_01/1_charges_question.html","Страхование: пример регрессии · страховой взнос","insurtech_regression"],
+  anomaly:[G+"Anomaly_detection_tatics/","Тактика обнаружения аномалий","Anomaly_detection"],
+  markov:[G+"markov_player/markov_player.html","Следующий ход игрока (марковская цепь)","markov_player"],
+  ridge:[G+"Regression_ridge_lasso/RG_ridge_lasso.html","Ридж и лассо","Regression_ridge_lasso"],
+  ts:[G+"timeseries-trilogy/1_3_arima14.html","Трилогия о временных рядах · ARIMA","timeseries-trilogy"],
+  prompt:[G+"generative-ai-prompt-strategy/","Стратегия использования генеративного ИИ","generative-ai-prompt-strategy"]
+};
+
+/* ---------- families ---------- */
+const FAM={
+  count:{ko:"Дискретные счётчики",v:"--f-count"},
+  normal:{ko:"Нормальное семейство",v:"--f-normal"},
+  wait:{ko:"Положительные величины · время ожидания",v:"--f-wait"},
+  unit:{ko:"Интервал 0~1",v:"--f-unit"},
+  test:{ko:"Статистика критерия",v:"--f-test"},
+  tail:{ko:"Тяжёлые хвосты",v:"--f-tail"}
+};
+
+/* ---------- distributions ---------- */
+const D=[
+{id:"bernoulli",ko:"Бернулли",en:"Bernoulli",sym:"Bernoulli(p)",fam:"count",pos:[-8.3,4,3],
+ short:"Однократное да/нет",story:"Один бросок монеты: 1 при успехе, 0 при неудаче. Кирпичик всех дискретных распределений счётчиков.",
+ sup:"{0, 1}",f:"P(X=1)=p, P(X=0)=1−p",mean:"p",vr:"p(1−p)",
+ uses:["Результаты 0/1, например клик, покупка, страховой случай","Целевая переменная логистической регрессии","Результат одного пользователя в A/B-тесте","Дропаут: маска, которая отключает нейроны с вероятностью p"],
+ py:`X = stats.bernoulli(p=0.3)
+X.pmf([0, 1])                 # [0.7, 0.3]
+X.rvs(size=10, random_state=0)`,
+ pr:`У меня есть данные с колонкой 0/1 — наличие страхового случая. Рассмотри их как распределение Бернулли и сделай:\n1) общую вероятность случая p и 95% доверительный интервал\n2) таблицу p по возрастным группам\n3) код с scipy.stats\n4) резюме для неспециалиста в 3 строках\nЕсли p меньше 0,05, добавь замечания о несбалансированных данных.`,
+ links:["ch03","claim"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],xr:[0,1],disc:true,fn:(k,p)=>k===1?p:(k===0?1-p:0)}},
+
+{id:"binomial",ko:"Биномиальное",en:"Binomial",sym:"Bin(n, p)",fam:"count",pos:[2,3.5,3],
+ short:"Число успехов из n",story:"Повторяем Бернулли n независимых раз и считаем число успехов. Из этого выводятся приближения Пуассоном и нормальным.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ",mean:"np",vr:"np(1−p)",
+ uses:["Число бракованных изделий в партии","Число сторонников в опросе","Проверка конверсии (тест долей)"],
+ py:`X = stats.binom(n=10, p=0.3)\nX.pmf(3), X.cdf(3)\nstats.binomtest(k=37, n=100, p=0.3)        # точный биномиальный тест\n# Предел: при большом n и малом p почти совпадает с Пуассоном\nstats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)`,
+ pr:`В опросе 1 000 человек, за — 412. Биномиальное распределение:\n1) 95% доверительный интервал доли «за» двумя способами: точным (Клоппер–Пирсон) и нормальной аппроксимацией\n2) Объясните через условия n·p, когда разница между методами становится заметной\n3) Код на scipy\nДобавьте абзац: что нужно поправить, если доли пола и возраста в выборке отличаются от генеральной совокупности.`,
+ links:["ch03","poll","ab"],
+ sw:{lab:"n (p=0.3)",vals:[5,10,15,20,30,40,50],xr:[0,30],disc:true,fn:(k,n)=>k>n?0:E(lch(n,k)+k*LN(0.3)+(n-k)*LN(0.7))}},
+
+{id:"geometric",ko:"Геометрическое",en:"Geometric",sym:"Geom(p)",fam:"count",pos:[-7.8,7.2,3],
+ short:"Число попыток до первого успеха",story:"Сколько раз надо бросить, пока не получится успех. Прошлые неудачи не влияют на будущее: распределение без памяти.",
+ sup:"{1, 2, …}",f:"P(X=k)=(1−p)ᵏ⁻¹p",mean:"1/p",vr:"(1−p)/p²",
+ uses:["Число визитов до первой покупки","Число повторных передач в сети","Число игровых раундов до ухода из игры"],
+ py:`X = stats.geom(p=0.3)          # scipy тоже считает от 1 (число попыток)\nX.pmf(1)                         # 0.3\nX.mean()                         # 1/p = 3.33`,
+ pr:`Есть данные о числе визитов пользователя приложения до первой оплаты. Используя геометрическое распределение:\n1) оценку p и «вероятность оплаты в течение 5 визитов»\n2) способ проверить допущение об отсутствии памяти (таблица конверсии по номеру визита)\n3) если не подходит — альтернативы: отрицательное биномиальное или дискретное Вейбулла\nПоясни с кодом scipy. Сначала скажи, считаем от 1 или от 0.`,
+ links:["ch03","markov"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6],xr:[1,15],disc:true,fn:(k,p)=>k<1?0:Math.pow(1-p,k-1)*p}},
+
+{id:"negbin",ko:"Отрицательное биномиальное",en:"Negative binomial",sym:"NB(r, p)",fam:"count",pos:[-2.5,7,3],
+ short:"Число неудач до r-го успеха",story:"Сумма r геометрических величин. На практике чаще используется как альтернатива Пуассону для счётчиков с дисперсией больше среднего (сверхдисперсия).",
+ sup:"{0, 1, 2, …} (число неудач)",f:"P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ",mean:"r(1−p)/p",vr:"r(1−p)/p²",
+ uses:["Счётчики со сверхдисперсией: страховые выплаты, дефекты, аварии","Число экспрессии генов (RNA-seq)","Число покупок на клиента"],
+ py:`X = stats.nbinom(n=5, p=0.5)    # n=r, считаем неудачи\nX.pmf(0)                          # 0.5**5 = 0.03125\n# перевод из среднего μ и дисперсии v: p = μ/v, r = μ²/(v−μ)\nmu, v = 4.0, 9.0\nstats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0`,
+ pr:`Среднее число жалоб клиентов в месяц — 4, дисперсия — 9.\n1) объясни, почему Пуассон не подходит, через среднее и дисперсию\n2) вычисли параметры (r, p) отрицательного биномиального для scipy.stats.nbinom\n3) код сравнения AIC для Пуассона и отрицательного биномиального\n4) результат в 3 строках для руководителя операций\nПокажи таблицей, что scipy nbinom считает число неудач.`,
+ links:["ch03"],
+ sw:{lab:"r (p=0.5)",vals:[1,2,3,5,7,10],xr:[0,25],disc:true,fn:(k,r)=>E(lch(k+r-1,k)+r*LN(0.5)+k*LN(0.5))}},
+
+{id:"betabinom",ko:"Бета-биномиальное",en:"Beta-binomial",sym:"BetaBin(n, α, β)",fam:"count",pos:[2.5,7,3],
+ short:"Биномиальное с плавающей вероятностью",story:"Число успехов, когда вероятность успеха p различается между людьми или магазинами и эта разница подчиняется бета-распределению. Разброс больше, чем у биномиального.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·B(k+α, n−k+β)/B(α, β)",mean:"nα/(α+β)",vr:"nαβ(α+β+n)/[(α+β)²(α+β+1)]",
+ uses:["Разница в конверсии между магазинами и рекламами","Байесовское предсказательное распределение в A/B-тесте","Сверхдисперсионные доли, например средний балл игроков"],
+ py:`X = stats.betabinom(n=10, a=2, b=3)\nX.pmf(4), X.mean()\nstats.betabinom(10, 1, 1).pmf([0, 5, 10])   # α=β=1 → равномерно по 0~10`,
+ pr:`Есть данные по 30 магазинам: число посетителей и число покупателей.\n1) проверь, случайна ли разница в доле покупок между магазинами, сравнив биномиальное и бета-биномиальное\n2) оцени α, β (методом моментов и методом максимального правдоподобия)\n3) предскажи интервал числа покупателей для нового магазина с 200 посетителями\nПокажи код scipy.stats.betabinom.`,
+ links:["ab","bthink"],
+ sw:{lab:"α = β (n=10)",vals:[0.5,1,2,4,8,20],xr:[0,10],disc:true,fn:(k,a)=>E(lch(10,k)+lbeta(k+a,10-k+a)-lbeta(a,a))}},
+
+{id:"discunif",ko:"Дискретное равномерное",en:"Discrete uniform",sym:"DU{1, …, n}",fam:"count",pos:[7.5,7,3],
+ short:"Как у кубика: все значения равновероятны",story:"n значений, у каждого вероятность 1/n. Основа случайного жеребьёвки и рандомизированного распределения.",
+ sup:"{1, …, n}",f:"P(X=k)=1/n",mean:"(n+1)/2",vr:"(n²−1)/12",
+ uses:["Выбор индекса при бутстрапе","Жеребьёвка и рандомизированное распределение","Нулевая гипотеза проверки честности"],
+ py:`X = stats.randint(1, 7)       # от 1 до 6 (конец 7 не включается)\nX.pmf(3), X.mean()             # 1/6, 3.5\nnp.random.default_rng(0).integers(1, 7, size=10)`,
+ pr:`У меня есть таблица результатов 600 бросков кубика. Считая равномерное дискретное распределение нулевой гипотезой:\n1) Выполни критерий хи-квадрат (scipy.stats.chisquare).\n2) Составь таблицу остатков: какие грани выпадают чаще ожидаемого.\n3) Оцени мощность: при вероятности 1/5 для одной грани можно ли её обнаружить за 600 бросков? Покажи симуляцией.\nДай код и пояснения.`,
+ links:["ch03b"],
+ sw:{lab:"n",vals:[2,3,4,6,8,10],xr:[1,10],disc:true,fn:(k,n)=>(k>=1&&k<=n)?1/n:0}},
+
+{id:"poisson",ko:"Пуассон",en:"Poisson",sym:"Poisson(λ)",fam:"count",pos:[-3.8,2.6,3],
+ short:"Число редких событий за единицу времени",story:"Число редких событий, рассеянных по широкому интервалу времени или пространства. Среднее и дисперсия равны λ. Интервалы между событиями подчиняются экспоненциальному распределению.",
+ sup:"{0, 1, 2, …}",f:"P(X=k)=e^(−λ)·λᵏ/k!",mean:"λ",vr:"λ",
+ uses:["Количество звонков, заказов или заявок в час","Веб-трафик, число серверных ошибок","Базовый уровень для обнаружения аномалий (резкий рост числа событий)"],
+ py:`X = stats.poisson(mu=4)\nX.pmf(2), X.sf(9)             # P(X>9): вероятность 10 и более случаев в день\ncounts = X.rvs(365, random_state=0)\ncounts.mean(), counts.var()   # должны быть близки — признак Пуассона`,
+ pr:`Есть csv с ежедневным числом обращений за 365 дней (date, claims). Используя Пуассон:\n1) Сравни среднее и дисперсию, оцени сверхдисперсию.\n2) Построй пуассоновскую регрессию с эффектом дня недели (statsmodels GLM).\n3) Если есть сверхдисперсия, сравни с отрицательным биномиальным по AIC.\n4) Сколько раз за год будет «15 и более обращений в день»?\nРазбей ответ на код и интерпретацию.`,
+ links:["ch03","anomaly"],
+ sw:{lab:"λ",vals:[1,2,4,7,10,15],xr:[0,30],disc:true,fn:(k,l)=>E(k*LN(l)-l-lgam(k+1))}},
+
+{id:"hypergeom",ko:"Гипергеометрическое",en:"Hypergeometric",sym:"HG(N, K, n)",fam:"count",pos:[7.5,4,3],
+ short:"Выборка без возвращения",story:"Число успехов при извлечении n предметов без возвращения из урны, где N предметов, из них K успешных. Если урна большая, распределение приближается к биномиальному.",
+ sup:"max(0, n−N+K) ~ min(n, K)",f:"P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)",mean:"nK/N",vr:"n(K/N)(1−K/N)(N−n)/(N−1)",
+ uses:["Приёмочный контроль партии","Точный тест Фишера","Анализ обогащения генных наборов"],
+ py:`# порядок scipy: M = общее N, n = число успехов K, N = число извлечений n  ← осторожно с именами\nX = stats.hypergeom(M=50, n=20, N=10)\nX.pmf(4), X.mean()             # среднее 10·20/50 = 4\nstats.fisher_exact([[8, 2], [1, 5]])`,
+ pr:`Из партии 500 деталей без возвращения проверяем 20. Партия принимается, если брака не больше 2.\n1) Вероятность приёмки при доле брака 1%, 3%, 5%, 10% (кривая OC).\n2) Таблица: насколько отличается биномиальное приближение.\n3) Код scipy.stats.hypergeom — отдельной строкой покажи подстановку наших чисел в M, n, N.`,
+ links:["ch03","poll"],
+ sw:{lab:"Число извлечений n (N=50, K=20)",vals:[2,5,10,15,20,30],xr:[0,20],disc:true,fn:(k,n)=>{const N=50,K=20;if(k<Math.max(0,n-(N-K))||k>Math.min(n,K))return 0;return E(lch(K,k)+lch(N-K,n-k)-lch(N,n));}}},
+
+{id:"normal",ko:"Нормальное",en:"Normal",sym:"N(μ, σ²)",fam:"normal",pos:[-2,0,0],
+ short:"Сумма малых факторов, колоколообразная форма",story:"Сумма многих малых слагаемых приближается к колоколообразной форме независимо от исходного распределения (центральная предельная теорема). Поэтому большинство предельных стрелок ведут сюда.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))",mean:"μ",vr:"σ²",
+ uses:["Ошибки измерений, остатки регрессии","Доверительный интервал для среднего","Обнаружение аномалий по z-оценке","Априорное распределение гребневой регрессии (L2)","Гауссовские процессы, инициализация весов (He, Xavier normal)"],
+ py:`X = stats.norm(loc=170, scale=6)   # scale — стандартное отклонение σ, а не дисперсия\nX.cdf(180) - X.cdf(160)            # доля между 160 и 180\nX.ppf([0.025, 0.975])\nstats.shapiro(data)                  # проверка нормальности\nstats.probplot(data, dist="norm")    # координаты QQ-графика`,
+ pr:`Есть 2 000 измерений датчика. Хочу проверить предположение о нормальности:\n1) Код гистограммы с нормальной кривой и QQ-графика\n2) Интерпретация тестов Шапиро–Уилка и Андерсона–Дарлинга (с учётом того, что на больших выборках даже малые отклонения значимы)\n3) Сравнение с t-распределением, если хвосты толстые\n4) Ожидаемое и фактическое число значений за пределами 3σ\nВ комментарии к коду укажите, что scale — это стандартное отклонение.`,
+ links:["normal","samp","anomaly","ridge","ts"],
+ sw:{lab:"σ",vals:[0.5,0.75,1,1.5,2,3],xr:[-6,6],disc:false,fn:(x,s)=>nrm(x,0,s)}},
+
+{id:"stdnormal",ko:"Стандартное нормальное",en:"Standard normal",sym:"Z ~ N(0, 1)",fam:"test",pos:[-6,-3.5,-3],
+ short:"Нормальное без единиц измерения, основа для тестов",story:"Если из нормальной величины вычесть среднее и разделить на стандартное отклонение, получится стандартное нормальное распределение. Из Z строятся хи-квадрат, t, F и Коши.",
+ sup:"(−∞, ∞)",f:"φ(z)=e^(−z²/2)/√(2π)",mean:"0",vr:"1",
+ uses:["Z-тест, тест долей","Сравнение стандартизированных оценок","Квантили 1.645, 1.96, 2.576","Шум в диффузионных моделях и VAE, репараметризация X = μ + σZ"],
+ py:`Z = stats.norm()                # loc=0, scale=1\nZ.ppf(0.975)                     # 1.959964\n2 * Z.sf(2.3)                    # двусторонний p-value\nstats.zscore(data)               # стандартизация данных`,
+ pr:`Есть баллы двух классов (разные среднее и стандартное отклонение).\n1) Переведи баллы каждого ученика в z-оценки и сравни классы.\n2) Для каждого класса вычисли исходный балл, отделяющий верхние 5%.\n3) Односторонний и двусторонний p-value при z = 2.3.\nДай код scipy.stats.norm и объяснение для неспециалистов.`,
+ links:["normal","hyp"],
+ sw:{lab:"t(ν) стремится к Z",vals:[1,2,4,8,16,64],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"lognormal",ko:"Логнормальное",en:"Lognormal",sym:"LogN(μ, σ²)",fam:"wait",pos:[-8,0,0],
+ short:"Величина, растущая перемножением",story:"Величина, растущая произведением нескольких коэффициентов, после логарифмирования становится нормальной. Правый хвост длинный, значения всегда положительны.",
+ sup:"(0, ∞)",f:"f(y)=1/(yσ√(2π))·e^(−(ln y−μ)²/(2σ²))",mean:"e^(μ+σ²/2)",vr:"(e^(σ²)−1)·e^(2μ+σ²)",
+ uses:["Цены акций (геометрическое броуновское движение)","Доходы, размеры страховых выплат, цены недвижимости","Время отклика веб-сервиса"],
+ py:`mu, sigma = 0.0, 0.6\nY = stats.lognorm(s=sigma, scale=np.exp(mu))   # s=σ, scale=e^μ\nY.mean(), Y.median()                          # среднее > медианы\ns, loc, scale = stats.lognorm.fit(data, floc=0)\nnp.log(scale)                                  # оценка μ`,
+ pr:`Есть данные о страховых выплатах (положительные, длинный правый хвост).\n1) Подгони три модели: логнормальную, гамма и Вейбулла. Сравни по AIC и QQ-графику.\n2) Для каждой модели найди выплату на уровне 99%-квантиля.\n3) Сначала таблица соответствия параметров scipy lognorm (s и scale) и μ, σ.\nОбъясни разницу среднего и медианы.`,
+ links:["risk","btc","charge"],
+ sw:{lab:"σ (μ=0)",vals:[0.25,0.4,0.6,0.8,1,1.3],xr:[0.001,5],disc:false,fn:(y,s)=>y<=0?0:E(-((LN(y))**2)/(2*s*s))/(y*s*SQ(2*PI))}},
+
+{id:"beta",ko:"Бета",en:"Beta",sym:"Beta(α, β)",fam:"unit",pos:[3.5,0,0],
+ short:"Распределение вероятности вероятности",story:"Распределение значений на отрезке от 0 до 1. Удобно читать как убеждение: α−1 успехов и β−1 неудач. Для биномиальных данных бета обновляется прямо по формуле.",
+ sup:"(0, 1)",f:"f(x)=x^(α−1)(1−x)^(β−1)/B(α, β)",mean:"α/(α+β)",vr:"αβ/[(α+β)²(α+β+1)]",
+ uses:["Апостериорное и априорное распределения в байесовском A/B-тесте","Сэмплирование Томпсона (бандиты)","Оценка долей и процентов, оценка сроков (PERT)"],
+ py:`prior = stats.beta(a=1, b=1)                 # равномерное априорное\npost = stats.beta(a=1 + 37, b=1 + 63)          # 37 конверсий из 100\npost.mean(), post.interval(0.95)\n# вероятность, что вариант B лучше A\nrng = np.random.default_rng(0)\n(stats.beta(1+45, 1+55).rvs(10**5, random_state=rng) >\n post.rvs(10**5, random_state=rng)).mean()`,
+ pr:`Вариант A: 37 конверсий из 1 000, вариант B: 45 из 1 000. Байесовский подход:\n1) Апостериорные распределения обоих вариантов при равномерном априорном Beta(1,1)\n2) Вероятность того, что B лучше A, и ожидаемые потери\n3) Меняется ли вывод, если априорное распределение Beta(2,50)\nПокажите код на scipy и графики. Рядом — результат частотного теста пропорций.`,
+ links:["bthink","ab"],
+ sw:{lab:"α (β=3)",vals:[0.5,1,2,3,5,8],xr:[0.001,0.999],disc:false,fn:(x,a)=>E((a-1)*LN(x)+2*LN(1-x)-lbeta(a,3))}},
+
+{id:"uniform",ko:"Равномерное",en:"Uniform",sym:"U(0, 1)",fam:"unit",pos:[8,0,0],
+ short:"Исходная точка всех случайных чисел",story:"Равномерно от 0 до 1. Подставив U в обратную функцию распределения, можно получить любое распределение (метод обратного преобразования). Это исходная точка всех симуляций.",
+ sup:"(0, 1)",f:"f(x)=1",mean:"1/2",vr:"1/12",
+ uses:["Метод Монте-Карло","Обратное преобразование (−ln U → экспоненциальное)","Распределение p-value при нулевой гипотезе","Инициализация весов (Xavier uniform), случайный поиск гиперпараметров"],
+ py:`U = stats.uniform(loc=0, scale=1)     # отрезок [loc, loc+scale]\nu = U.rvs(5, random_state=0)\n-np.log(u) / 2.0                        # случайные числа экспоненциального (λ=2)\nstats.norm.ppf(u)                       # случайные числа стандартного нормального`,
+ pr:`Сделайте учебный пример оценки числа π методом Монте-Карло:\n1) Оценка и ошибка при n = 100, 10 000, 1 000 000 равномерных случайных числах\n2) График, на котором ошибка убывает как 1/√n\n3) Код выборки экспоненциальных и нормальных чисел методом обратного преобразования из тех же равномерных чисел\nУложитесь в 30 строк.`,
+ links:["mc"],
+ sw:{lab:"Среднее n равномерных (центральная предельная теорема)",vals:[1,2,3,4,6,8],xr:[0,1],disc:false,fn:(x,n)=>Math.max(0,irwinMean(x,n))}},
+
+{id:"chisq",ko:"Хи-квадрат",en:"Chi-squared",sym:"χ²(ν)",fam:"test",pos:[-1,-3.5,-3],
+ short:"Сумма квадратов стандартных нормальных",story:"Сумма квадратов ν стандартных нормальных величин. Выборочная дисперсия следует этому распределению, поэтому его используют для оценки дисперсии и проверки согласия.",
+ sup:"(0, ∞)",f:"f(x)=x^(ν/2−1)e^(−x/2)/(2^(ν/2)Γ(ν/2))",mean:"ν",vr:"2ν",
+ uses:["Доверительный интервал для дисперсии","Тест согласия и независимости","Опорное распределение критерия отношения правдоподобия","Отбор признаков (chi2-оценка SelectKBest)"],
+ py:`X = stats.chi2(df=4)\nX.ppf(0.95)                      # критическое значение 9.488\nstats.chisquare(observed, expected)\nchi2, p, dof, exp = stats.chi2_contingency(table)\n# частный случай гаммы: χ²(ν) = Gamma(a=ν/2, scale=2)\nstats.gamma(a=2, scale=2).ppf(0.95)   # 9.488`,
+ pr:`Есть таблица сопряжённости пол (2) × тариф (3).\n1) Критерий хи-квадрат независимости и объяснение, откуда берётся число степеней свободы.\n2) Если в ячейке ожидаемая частота меньше 5, предложи альтернативы (точный тест Фишера, объединение категорий).\n3) Размер эффекта V Крамера.\nДай код scipy. Покажи симуляцией в 5 строк, что хи-квадрат — это сумма квадратов стандартных нормальных.`,
+ links:["tcf","dof"],
+ sw:{lab:"ν",vals:[1,2,3,4,6,9,12],xr:[0.01,25],disc:false,fn:(x,v)=>gpdf(x,v/2,0.5)}},
+
+{id:"t",ko:"Стьюдента",en:"Student t",sym:"t(ν)",fam:"test",pos:[-4,-6.5,-3],
+ short:"Z при неизвестной σ",story:"Если стандартное отклонение генеральной совокупности оценивается по выборке, распределение становится t с более тяжёлыми хвостами, чем Z. При ν=1 это Коши, при росте ν оно стремится к Z. В исходной схеме этого не было, поэтому добавлено.",
+ sup:"(−∞, ∞)",f:"f(x)=Γ((ν+1)/2)/(√(νπ)Γ(ν/2))·(1+x²/ν)^(−(ν+1)/2)",mean:"0 (ν>1)",vr:"ν/(ν−2) (ν>2)",
+ uses:["Тесты средних на малых выборках и сравнение двух групп","Проверка коэффициентов регрессии","Доходности с тяжёлыми хвостами (GARCH-t)"],
+ py:`T = stats.t(df=9)\nT.ppf(0.975)                      # 2.262 (для Z — 1.96)\nstats.ttest_1samp(x, popmean=5)\nstats.ttest_ind(a, b, equal_var=False)   # тест Уэлча\ndf, loc, scale = stats.t.fit(returns)     # подгонка хвостов доходностей`,
+ pr:`Есть оценки удовлетворённости двух новых продуктов A и B (по 12 человек в каждом).\n1) Какой выбрать: t-тест Уэлча или Стьюдента, с проверкой равенства дисперсий.\n2) 95%-доверительный интервал и размер эффекта (d Коэна).\n3) Если нормальность под вопросом при n=12, проверь перестановочным тестом.\nДай код scipy. Объясни, почему вместо 1.96 берётся критическое значение 2.20.`,
+ links:["tcf","beer","two","garch"],
+ sw:{lab:"ν",vals:[1,2,3,5,10,30],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"f",ko:"F",en:"F (Fisher–Snedecor)",sym:"F(ν₁, ν₂)",fam:"test",pos:[-0.5,-7.5,-3],
+ short:"Отношение двух дисперсий",story:"Отношение двух хи-квадратов, деленных на свои степени свободы. Служит основой для дисперсионного анализа и общего теста регрессии: сравнивает межгрупповую изменчивость с внутригрупповой.",
+ sup:"(0, ∞)",f:"X=(χ²₁/ν₁)/(χ²₂/ν₂)",mean:"ν₂/(ν₂−2) (ν₂>2)",vr:"2ν₂²(ν₁+ν₂−2)/[ν₁(ν₂−2)²(ν₂−4)] (ν₂>4)",
+ uses:["Однофакторный и двухфакторный дисперсионный анализ","Общая значимость регрессионной модели","Тест равенства дисперсий двух групп","Сравнение вложенных моделей, отбор признаков (f_classif)"],
+ py:`F = stats.f(dfn=5, dfd=10)\nF.sf(3.2)                          # p-value\nstats.f_oneway(g1, g2, g3)          # однофакторный дисперсионный анализ\nstats.t(10).ppf(0.975)**2, stats.f(1, 10).ppf(0.95)   # равны: t² = F(1,ν)`,
+ pr:`Есть ежедневные CTR трёх рекламных текстов за 30 дней.\n1) Таблица однофакторного дисперсионного анализа (суммы квадратов, степени свободы, F, p) по шагам вычисления.\n2) Если значимо — апостериорный тест Тьюки (HSD).\n3) Если дисперсии неравны — альтернатива, ANOVA Уэлча.\nДай код scipy и statsmodels. Объясни на одном рисунке, что F — это отношение двух хи-квадратов.`,
+ links:["tcf","anova"],
+ sw:{lab:"ν₁ (ν₂=10)",vals:[1,2,5,10,20,50],xr:[0.01,5],disc:false,fn:(x,d1)=>{const d2=10;return E(0.5*(d1*LN(d1*x)+d2*LN(d2)-(d1+d2)*LN(d1*x+d2))-LN(x)-lbeta(d1/2,d2/2));}}},
+
+{id:"gamma",ko:"Гамма",en:"Gamma",sym:"Gamma(r, λ)",fam:"wait",pos:[3.5,-3.5,0],
+ short:"Время до r-го события",story:"Сумма r экспоненциальных времён ожидания. r не обязано быть целым, распределение гибко описывает положительные величины со смещением вправо. Хи-квадрат и экспоненциальное — частные случаи гаммы.",
+ sup:"(0, ∞)",f:"f(x)=λʳ·x^(r−1)·e^(−λx)/Γ(r)",mean:"r/λ",vr:"r/λ²",
+ uses:["Размеры страховых выплат, количество осадков","Сопряжённое априорное распределение для λ Пуассона","Общее время нескольких последовательных этапов процесса","Априорное распределение точности (1/σ²) в байесовских моделях"],
+ py:`r, lam = 3, 1.0\nX = stats.gamma(a=r, scale=1/lam)   # scale = 1/λ — самая частая ошибка\nX.mean()                             # r/λ = 3\na, loc, scale = stats.gamma.fit(data, floc=0)\na, 1/scale                           # оценка (r, λ)`,
+ pr:`Есть 800 записей о времени выполнения заявок на ремонт (в часах).\n1) Подгонка гаммы, логнормального и Вейбулла; сравнение по AIC.\n2) Таблица перевода r, λ гаммы в a и scale scipy (проверь scale = 1/λ).\n3) Вероятность завершения за 48 часов и 90%-квантиль.\nРазбей ответ на код и интерпретацию.`,
+ links:["charge","bprob"],
+ sw:{lab:"r (λ=1)",vals:[1,1.5,2,3,5,8],xr:[0.01,15],disc:false,fn:(x,r)=>gpdf(x,r,1)}},
+
+{id:"exponential",ko:"Экспоненциальное",en:"Exponential",sym:"Exp(λ)",fam:"wait",pos:[8,-3.5,0],
+ short:"Время до следующего события",story:"Время ожидания следующего события в пуассоновском процессе. Уже прошедшее ожидание не влияет на оставшееся (отсутствие памяти).",
+ sup:"[0, ∞)",f:"f(x)=λe^(−λx)",mean:"1/λ",vr:"1/λ²",
+ uses:["Интервалы прихода клиентов, очереди","Срок службы детали с постоянной интенсивностью отказов","Базовая модель анализа выживаемости"],
+ py:`lam = 2.0\nX = stats.expon(scale=1/lam)      # не rate, а scale=1/λ\nX.mean(), X.sf(1.0)               # 0.5, e^(−2)\nloc, scale = stats.expon.fit(gaps, floc=0)\n1/scale                           # оценка λ = 1 / выборочное среднее`,
+ pr:`Есть журнал моментов прихода клиентов в магазин.\n1) Вычисли интервалы между приходами, подгони экспоненциальное распределение, QQ-график.\n2) Проверь, отличается ли λ по времени суток (возможен неоднородный пуассоновский процесс).\n3) Среднее время ожидания при двух кассирах (формула M/M/2).\nДай код и комментарий: scipy expon принимает scale=1/λ.`,
+ links:["markov"],
+ sw:{lab:"λ",vals:[0.5,0.75,1,1.5,2,3],xr:[0,5],disc:false,fn:(x,l)=>x<0?0:l*E(-l*x)}},
+
+{id:"cauchy",ko:"Коши",en:"Cauchy",sym:"Cauchy(x₀, γ)",fam:"tail",pos:[-8,-7,0],
+ short:"Распределение без среднего",story:"Отношение двух стандартных нормальных. Хвосты настолько тяжёлые, что ни среднего, ни дисперсии нет. Это контрпример закона больших чисел: выборочное среднее не сходится.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(πγ[1+((x−x₀)/γ)²])",mean:"нет",vr:"нет",
+ uses:["Спектр резонанса (лоренцева форма)","Стресс-тест робастного оценивания","Крайняя модель хвоста как t(1)","Шум с тяжёлыми хвостами, полу-коши априорное для масштабного параметра"],
+ py:`X = stats.cauchy(loc=0, scale=1)\nx = X.rvs(10**5, random_state=0)\nnp.cumsum(x)[[99, 9999, 99999]] / [100, 10000, 100000]  # среднее не стабилизируется\nnp.median(x)                                          # медиана стабильна`,
+ pr:`Хочу показать на занятии распределение без среднего.\n1) График накопленного среднего для 100 000 коши-чисел и для нормальных.\n2) Интуитивно: почему медиана остаётся устойчивой?\n3) Что использовать вместо среднего и стандартного отклонения, если доходности с тяжёлыми хвостами?\nКод на 15 строк.`,
+ links:["risk"],
+ sw:{lab:"γ",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,g)=>1/(PI*g*(1+(x/g)**2))}},
+
+{id:"weibull",ko:"Вейбулла",en:"Weibull",sym:"Weibull(k, λ)",fam:"wait",pos:[4,-7.5,0],
+ short:"Срок службы с изменяющейся интенсивностью отказов",story:"모양 k로 고장률의 흐름을 나타냅니다. k<1이면 초기 불량처럼 고장률이 줄고, k=1이면 지수, k>1이면 노화처럼 늘어납니다.",
+ sup:"[0, ∞)",f:"f(x)=(k/λ)(x/λ)^(k−1)·e^(−(x/λ)ᵏ)",mean:"λΓ(1+1/k)",vr:"λ²[Γ(1+2/k)−Γ(1+1/k)²]",
+ uses:["Срок службы оборудования и деталей, предиктивное обслуживание","Распределение скорости ветра (ветроэнергетика)","Прочность материалов"],
+ py:`X = stats.weibull_min(c=1.5, scale=1.0)   # c=k, scale=λ\nX.mean(), X.sf(2.0)                         # вероятность продержаться больше 2 часов\nc, loc, scale = stats.weibull_min.fit(life, floc=0)\nc > 1                                       # True — отказы из-за старения`,
+ pr:`Есть время до отказа 60 насосов (часть ещё не отказала — цензурирование).\n1) Подгонка Вейбулла с учётом цензурирования (lifelines WeibullFitter).\n2) По оценке k определи тип: ранние отказы, случайные или старение.\n3) Момент, когда вероятность отказа достигает 10% (B10), и предложение интервала обслуживания.\nРазбей на код и пояснение для технического персонала.`,
+ links:[],
+ sw:{lab:"k (λ=1)",vals:[0.5,1,1.5,2,3,5],xr:[0.01,3],disc:false,fn:(x,k)=>x<=0?0:k*Math.pow(x,k-1)*E(-Math.pow(x,k))}},
+
+{id:"laplace",ko:"Лапласа",en:"Laplace (double exponential)",sym:"Laplace(μ, b)",fam:"tail",pos:[8.5,-7.5,0],
+ short:"Острое распределение с длинными хвостами",story:"Разность двух экспоненциальных времён ожидания. Вершина острая, хвосты толще нормальных. Если взять его как априорное, получится регрессия лассо (L1).",
+ sup:"(−∞, ∞)",f:"f(x)=e^(−|x−μ|/b)/(2b)",mean:"μ",vr:"2b²",
+ uses:["Априорное распределение лассо-регрессии","Шум для дифференциальной приватности","Медианная регрессия (наименьшие абсолютные отклонения)"],
+ py:`X = stats.laplace(loc=0, scale=1)     # scale=b\nX.var()                                 # 2b² = 2\n# дифференциальная приватность: шум при чувствительности 1, ε=0.5\nnoise = stats.laplace(scale=1/0.5).rvs(1000, random_state=0)`,
+ pr:`Напиши слайды лекции, объясняющие гребневую и лассо-регрессию с байесовской точки зрения.\n1) Почему нормальное априорное даёт гребень (L2), а лапласово — лассо (L1). Три строки формул.\n2) Код, рисующий плотности обоих априорных на одном графике.\n3) Почему лассо обнуляет коэффициенты точно: объясни через острую вершину.\nПиши для неспециалистов.`,
+ links:["ridge"],
+ sw:{lab:"b",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,b)=>E(-Math.abs(x)/b)/(2*b)}}
+];
+const byId={}; D.forEach(d=>byId[d.id]=d);
+
+/* easy explanations for each relation: [쉽게 말하면, 숫자로 보면] */
+const EASY={
+"bernoulli>binomial":["Бернулли — одно подбрасывание монеты. Если бросить ту же монету n раз и считать число орлов, получится биномиальное распределение.","Если вероятность орла 0.3 и монету бросили 10 раз, число орлов подчиняется Бин(10, 0.3), среднее 10 × 0.3 = 3."],
+"bernoulli>geometric":["Монету бросают, пока не выпадет первый орёл. Число бросков до этого момента — геометрическое распределение.","При вероятности орла 0.3 в среднем нужно 1 ÷ 0.3 ≈ 3.3 броска до первого орла."],
+"geometric>negbin":["Если продолжать «до первого успеха» r раз подряд, получится «до r-го успеха». При r = 1 это геометрическое распределение.","При вероятности успеха 0.5 число неудач до третьего успеха в среднем равно 3 × 0.5 ÷ 0.5 = 3."],
+"negbin>poisson":["Если успехов очень много, а неудач почти нет, остаётся только среднее число неудач λ. Эта форма — распределение Пуассона.","При r = 1000 и p = 0.996 среднее число неудач λ = 1000 × 0.004 = 4, что почти совпадает с Пуассоном(4)."],
+"beta>betabinom":["Вероятность покупки у каждого магазина своя и сама следует бета-распределению. Если считать покупателей и брать n человек, получится бета-биномиальное распределение.","Поскольку вероятность колеблется от магазина к магазину, результаты оказываются шире, чем у обычного биномиального с тем же средним."],
+"betabinom>binomial":["Если α + β очень велики, вероятность почти не меняется и сходится к одному значению. Тогда получается обычное биномиальное.","При α = 300, β = 700 вероятность почти фиксирована на 0.3, и результаты трудно отличить от Бин(n, 0.3)."],
+"betabinom>discunif":["При α = β = 1 вероятность успеха p равновероятна на всём отрезке от 0 до 1. Поэтому каждое число успехов 0, 1, …, n одинаково вероятно.","При n = 10 каждое число успехов от 0 до 10 имеет вероятность 1/11 ≈ 0.091."],
+"hypergeom>binomial":["Если урна очень большая, то после извлечения нескольких шаров доля оставшихся почти не меняется. Это как с возвратом, и получается биномиальное.","Из 10 000 шаров с 30% красных вынимаем 10. Вероятность почти одинакова с возвратом и без него, до третьего знака после запятой."],
+"binomial>poisson":["Если испытаний очень много, а успехи очень редки, форма определяется одним средним λ = np. Это распределение Пуассона.","Для Бин(1000, 0.004) и Пуассона(4) разница в вероятностях меньше 0.0004."],
+"binomial>normal":["Когда испытаний много, столбчатая диаграмма принимает колоколообразную форму. Её можно приблизить нормальным распределением со средним np и дисперсией np(1 − p).","При 100 бросках монеты число орлов примерно Норм(50, 25): около 95% попадает в 50 ± 10. Приближение хорошо работает, когда np и n(1 − p) не меньше 10."],
+"poisson>normal":["С ростом среднего числа событий λ распределение Пуассона тоже становится колоколообразным. Среднее и дисперсия равны λ.","При среднем 100 событиях в день примерно Норм(100, 100): обычный диапазон 80–120."],
+"poisson>exponential":["Пуассон отвечает на вопрос «сколько раз придёт за час», а экспоненциальное — «сколько ждать до следующего». Это один и тот же поток событий, но с разных сторон.","Если в среднем приходит 4 человека в час, то интервал между посетителями — экспоненциальный со средним 60 ÷ 4 = 15 минут."],
+"normal>lognormal":["Если значение X нормальное, то e в степени X всегда положительно и имеет длинный правый хвост. Это логнормальное распределение.","Цена, которая росла перемножением ежедневных нормальных доходностей, близка к логнормальной."],
+"lognormal>normal":["Если взять логарифм логнормальной величины, получится нормальное распределение. Поэтому доходы и цены часто логарифмируют и анализируют нормальными методами.","Доходы 1 млн, 10 млн и 100 млн в логарифмической шкале лежат с одинаковым шагом."],
+"normal>stdnormal":["Вычитаем среднее и делим на стандартное отклонение — остаётся только «на сколько стандартных отклонений от среднего». Единицы исчезают, и можно пользоваться одной таблицей Z.","Рост 180 см при среднем 170 см и стандартном отклонении 5 см даёт Z = (180 − 170) ÷ 5 = 2."],
+"stdnormal>chisq":["Если взять ν стандартных нормальных величин, возвести каждую в квадрат и сложить, получится хи-квадрат. Значения неотрицательны и скошены вправо.","При 4 степенях свободы это сумма четырёх квадратов с средним 4. Выборочная дисперсия следует этому распределению."],
+"stdnormal>t":["t — это Z, делённое на оценку стандартного отклонения. Z — один из его ингредиентов.","Знаменатель тоже случаен, поэтому хвосты t толще, чем у Z. При 10 степенях свободы двусторонний 5%-порог равен 2.228 (у Z — 1.96)."],
+"chisq>t":["Если σ генеральной совокупности неизвестна, её оценивают по выборке. Оценка дрожит, как хи-квадрат, из-за этого знаменатель случаен, и вместо Z получаем t.","t = Z ÷ √(χ²/ν). С ростом числа степеней свободы знаменатель приближается к 1."],
+"chisq>f":["Если разделить два хи-квадрата на их степени свободы и взять отношение, получится F. Оно используется для сравнения разброса двух групп.","В дисперсионном анализе для трёх классов F — это отношение межклассового разброса к внутриклассовому."],
+"t>f":["Если возвести t в квадрат, получится F(1, ν). Поэтому t-тест для двух групп и F-тест дают одинаковый вывод.","При 10 степенях свободы квадрат критического значения t, 2.228, равен 4.96 — это 5%-порог F(1, 10)."],
+"t>stdnormal":["С ростом числа степеней свободы оценка стандартного отклонения становится точнее, и t сходится к Z.","Двусторонний 5%-порог: 2.228 при ν = 10, 2.042 при ν = 30, 1.960 в пределе."],
+"t>cauchy":["Распределение t с одной степенью свободы — это и есть Коши. Из всех t это самый толстый хвост.","Хвосты настолько тяжёлые, что среднее не определено."],
+"stdnormal>cauchy":["Если разделить одну стандартную нормальную на другую, при знаменателе около нуля получаются огромные значения. Так возникает Коши.","Классический пример: сколько бы ни собирали наблюдений, выборочное среднее не стабилизируется."],
+"chisq>normal":["При большом числе степеней свободы хи-квадрат тоже становится колоколообразным. Его можно приблизить нормальным со средним ν и дисперсией 2ν.","При 100 степенях свободы примерно Норм(100, 200): около 95% попадает в 100 ± 28."],
+"gamma>chisq":["Хи-квадрат — частный случай гамма-распределения. При форме r = ν/2 и скорости λ = 1/2 получаем хи-квадрат с ν степенями свободы.","Хи-квадрат(4) = Гамма(r = 2, λ = 0.5)."],
+"gamma>exponential":["Гамма описывает время до r-го события. При r = 1 это время до первого события — экспоненциальное распределение.","При r = 1 и λ = 4 (4 события в час) среднее время ожидания — 15 минут, распределение экспоненциальное."],
+"exponential>gamma":["Если сложить r экспоненциальных интервалов, получится время до r-го события. Это и есть гамма.","Если клиенты приходят в среднем каждые 15 минут, то до третьего клиента в среднем 45 минут."],
+"gamma>normal":["Если сложить много интервалов (большое r), сумма становится колоколообразной — это центральная предельная теорема.","При r = 100 и λ = 1 примерно Норм(100, 100)."],
+"gamma>beta":["Если X и Y — гамма-величины, то X ÷ (X + Y) — доля X в сумме. Это число от 0 до 1, и его распределение бета.","Если X ~ Гамма(2), Y ~ Гамма(5), то X/(X + Y) ~ Бета(2, 5), среднее 2/7 ≈ 0.29."],
+"exponential>weibull":["У экспоненциального распределения интенсивность отказов постоянна. Если растянуть ось времени степенью k, интенсивность начнёт меняться — получится Вейбулл. При k = 1 это обычное экспоненциальное.","При k > 1 чем дольше работает, тем чаще отказывает (старение). При k < 1 много отказов в начале."],
+"exponential>laplace":["Разность двух экспоненциальных времён ожидания X₁ − X₂ симметрична относительно нуля, острая в центре — это Лаплас.","Если взять модуль |X₁ − X₂|, получится экспоненциальное распределение. Исходная запись на схеме здесь была неточна."],
+"uniform>exponential":["Если взять равномерное U на (0, 1) и вычислить −ln U ÷ λ, получится экспоненциальное число. Так компьютер генерирует случайные числа разных распределений (метод обратного преобразования).","При U = 0.5 и λ = 2: −ln 0.5 ÷ 2 ≈ 0.35."],
+"beta>uniform":["При α = β = 1 кривая бета плоская, это равномерное на (0, 1). Используется как априорное «ничего не знаю».","Если конверсия совсем неизвестна, стартуем с Бета(1, 1) и обновляем по данным."],
+"beta>normal":["С ростом α и β (по мере накопления данных) бета становится узкой колоколообразной кривой, которую можно приблизить нормальным.","Если 300 из 1 000 купили, бета(301, 701) — узкий колоколообразный график вокруг среднего 0,30."],
+"discunif>uniform":["Выбираем одно из 1…n и делим на n. С ростом n шаг становится мельче, и получается непрерывное равномерное на (0, 1).","При n = 1000 значения с шагом 0.001 почти равномерно заполняют весь отрезок от 0 до 1."],
+"chisq>exponential":["Хи-квадрат с 2 степенями свободы имеет ту же форму, что и экспоненциальное (λ = ½). Здесь распределения для проверок и для времени ожидания напрямую встречаются.","χ²(2) имеет среднее 2, и экспоненциальное (λ = ½) тоже имеет среднее 1 ÷ ½ = 2."],
+"exponential>chisq":["Если умножить экспоненциальное время ожидания X на 2λ, получится χ² с 2 степенями свободы. На этом основано построение доверительных интервалов по таблице χ² для данных о сроке службы.","Если λ = 0.5 и срок службы X умножить на 2λ = 1, получится χ²(2) без изменений."],
+"exponential>uniform":["Если преобразовать экспоненциальное X через e^(−λX), получится равномерное на [0, 1]. Это обратный ход метода обратного преобразования выборки (−ln U ÷ λ), которое называется преобразованием вероятностной интегральной функции.","При λ = 2 и X = 0.35 получаем e^(−0.7) ≈ 0.50, то есть точно середину (медиану)."],
+"laplace>exponential":["Если у распределения Лапласа с центром в нуле убрать знак (|X|), получится экспоненциальное. Это как сложить один хвост пополам.","У |X| для Лапласа (0, b = 2) получается экспоненциальное (λ = ½) со средним 2."],
+"f>chisq":["Когда знаменатель ν₂ становится очень большим, знаменатель близок к 1, и ν₁F приближается к χ²(ν₁). При большой выборке тест F и тест χ² (Вальда) дают одинаковый ответ.","Верхние 5% F(3, 10000) ≈ 2.61, а ×3 = 7.82, что почти равно 7.81 для χ²(3)."],
+"stdnormal>normal":["Умножив стандартную нормальную Z на σ и прибавив μ, можно получить любое нормальное распределение. Именно эта формула лежит в основе трюка перепараметризации в VAE: шум Z выбирается отдельно, а μ и σ обучаются.","При Z = 1.0, μ = 170, σ = 6 получаем X = 176."],
+"weibull>exponential":["Если растянуть срок службы Вейбулла в виде (X/λ)^k, оно возвращается к экспоненциальному (1) с постоянной интенсивностью отказов. На этом преобразовании основана вероятностная бумага Вейбулла (график).","При k = 2, λ = 10 и X = 10 получаем (10/10)² = 1, что совпадает со средним экспоненциального (1)."],
+};
+
+/* ---------- edges ---------- */
+const EDGES=[
+["bernoulli","binomial","T","сложить n штук","группировать отдельные испытания по числу"],
+["bernoulli","geometric","T","повторять до первого успеха","число испытаний до успеха"],
+["geometric","negbin","T","сложить r штук (при r=1 — геометрическое)","ждать r-го успеха"],
+["negbin","poisson","L","r→∞, p→1, r(1−p)=λ","если разброс исчезает — Пуассон"],
+["beta","betabinom","T","p ~ Beta над биномиальным (смесь)","когда вероятность различается по группам"],
+["betabinom","binomial","L","α+β→∞, α/(α+β)=p","если различия вероятностей исчезают — биномиальное"],
+["betabinom","discunif","T","α=β=1 (равномерно от 0 до n)","все числа успехов равновозможны"],
+["hypergeom","binomial","L","N→∞, K/N=p","если популяция велика, без возвращения ≈ с возвращением"],
+["binomial","poisson","L","n→∞, np=λ","приближение для редких событий"],
+["binomial","normal","L","n→∞, μ=np, σ²=np(1−p)","нормальное приближение в тесте долей"],
+["poisson","normal","L","λ→∞, μ=σ²=λ","при большом числе событий — нормальное"],
+["poisson","exponential","T","интервалы между событиями","число событий и время ожидания — два лица одного процесса"],
+["normal","lognormal","T","Y = eˣ","мультипликативный рост"],
+["lognormal","normal","T","X = ln Y","после логарифмирования — анализ нормальным"],
+["normal","stdnormal","T","Z = (X−μ)/σ","исключить единицы измерения, считать по одной таблице"],
+["stdnormal","chisq","T","Z₁²+…+Z_ν²","распределение выборочной дисперсии"],
+["stdnormal","t","T","числитель Z / √(χ²_ν/ν)","когда оцениваем σ"],
+["chisq","t","T","знаменатель √(χ²_ν/ν)","когда оцениваем σ"],
+["chisq","f","T","(χ²₁/ν₁)/(χ²₂/ν₂)","сравнение двух дисперсий"],
+["t","f","T","T² ~ F(1, ν)","тест t = F-тест для двух групп"],
+["t","stdnormal","L","ν→∞","при большой выборке совпадает с z"],
+["t","cauchy","T","ν = 1","самая тяжелохвостая t"],
+["stdnormal","cauchy","T","Z₁ / Z₂","деление нормальных — среднее исчезает"],
+["chisq","normal","L","ν→∞","при большой степени свободы — нормальное приближение"],
+["gamma","chisq","T","r=ν/2, λ=½","χ² — частный случай гамма"],
+["gamma","exponential","T","r = 1","ждать только одно событие"],
+["exponential","gamma","T","сложить r штук","ждать r-го события"],
+["gamma","normal","L","r→∞","при большой сумме — нормальное"],
+["gamma","beta","T","X/(X+Y), X~Γ(α), Y~Γ(β)","распределение доли от целого"],
+["exponential","weibull","T","λ·E^(1/k) (при k=1 — экспоненциальное)","Срок службы с изменяющейся интенсивностью отказов"],
+["exponential","laplace","T","X₁ − X₂","симметричный шум по обе стороны"],
+["uniform","exponential","T","−ln U / λ","обратное преобразование выборки"],
+["beta","uniform","T","α = β = 1","априорное распределение без информации"],
+["beta","normal","L","α, β→∞","при большом объеме данных — нормальное приближение"],
+["discunif","uniform","L","n→∞, X/n","при сгущении решетки — непрерывное"],
+/* 고급 관계: 「고급 관계 보기」를 켰을 때만 지도에 나타남 */
+["chisq","exponential","T","ν = 2 → экспоненциальное (λ = ½)","точка, где тестовое и временное распределения совпадают",1],
+["exponential","chisq","T","2λX ~ χ²(2)","доверительный интервал для срока службы по таблице χ²",1],
+["exponential","uniform","T","e^(−λX) ~ U(0, 1)","преобразование вероятностной интегральной функции (обратное к обратному преобразованию выборки)",1],
+["laplace","exponential","T","|X| (μ = 0) → экспоненциальное (1/b)","сворачивание двух хвостов Лапласа",1],
+["f","chisq","L","ν₁F → χ²(ν₁), ν₂→∞","при большой выборке F-тест ≈ тест χ²",1],
+["stdnormal","normal","T","X = μ + σZ","перепараметризация (VAE), генерация нормальных случайных чисел",1],
+["weibull","exponential","T","(X/λ)^k ~ Exp(1)","вероятностная бумага Вейбулла, проверка данных о сроке службы",1]
+].map(([a,b,k,lab,why,adv],i)=>({i,a,b,k,lab,why,adv:!!adv}));
+
+/* ---------- closures: 같은 분포로 되돌아오는 연산 (모두 독립 가정) ---------- */
+const CLOSE=[
+{id:"normal",op:"ΣX",res:"N(Σμ, Σσ²)",easy:"нормальные складываются и остаются нормальными. Средние и дисперсии складываются.",ex:"N(10, 4) + N(20, 9) = N(30, 13)"},
+{id:"poisson",op:"ΣX",res:"Poisson(Σλ)",easy:"Суммарное число посетителей двух магазинов в час тоже распределено по Пуассону.",ex:"Poisson(3) + Poisson(5) = Poisson(8)"},
+{id:"chisq",op:"ΣX",res:"χ²(Σν)",easy:"Сумма χ²-величин даёт χ² с суммой степеней свободы. Поэтому статистику можно суммировать по категориям.",ex:"χ²(2) + χ²(3) = χ²(5)"},
+{id:"lognormal",op:"ΠX",res:"LogN(Σμ, Σσ²)",easy:"Произведение логнормальных тоже логнормально. Мультипликативный рост, накопленный много раз, сохраняет ту же форму.",ex:"Если годовая доходность логнормальна, то накопленная за 10 лет доходность тоже логнормальна."},
+{id:"exponential",op:"min X",res:"Exp(Σλ)",easy:"Момент первого отказа среди нескольких деталей тоже экспоненциален. Интенсивности отказов складываются (последовательная система, конкурирующие риски).",ex:"Детали с интенсивностями 0.1 и 0.2 → первый отказ Exp(0.3), среднее 3.3"},
+{id:"geometric",op:"min X",res:"Geom(1 − Π(1 − pᵢ))",easy:"Когда несколько человек одновременно пытаются, момент первого успеха тоже геометрический.",ex:"p = 0.2, 0.3 → 1 − 0.8 × 0.7 = 0.44"},
+{id:"cauchy",op:"X̄ (среднее)",res:"Cauchy(x₀, γ) без изменений",easy:"Сколько бы выборок Коши ни усреднять, результат снова Коши. Это классический пример, где закон больших чисел не работает.",ex:"Среднее по n = 1 000 000 имеет такой же разброс, как при n = 1"},
+{id:"gamma",op:"ΣX (при одинаковой λ)",res:"Gamma(Σr, λ)",easy:"Гамма-величины с одинаковым параметром λ при сложении дают сумму r. При разных λ гамма уже не получается.",ex:"Gamma(2, 1) + Gamma(3, 1) = Gamma(5, 1)",adv:1},
+{id:"cauchy",op:"1/X (x₀ = 0)",res:"Cauchy(0, 1/γ)",easy:"Обратная величина центрированного Коши тоже Коши. Значения около нуля становятся большими, а большие — около нуля.",ex:"Обратная величина Cauchy(0, 2) — это Cauchy(0, 0.5).",adv:1}
+];
+
+/* ---------- param table ---------- */
+const PT=[
+["Бернулли","p","stats.bernoulli(p)",""],
+["Биномиальное","n, p","stats.binom(n, p)",""],
+["Геометрическое","p (число испытаний, с 1)","stats.geom(p)","считается с 1"],
+["Отрицательное биномиальное","r, p (число неудач)","stats.nbinom(n=r, p=p)","считается число неудач"],
+["Бета-биномиальное","n, α, β","stats.betabinom(n, a, b)","scipy 1.4 и выше"],
+["Дискретное равномерное","1 … n","stats.randint(1, n+1)","без конечных значений"],
+["Пуассон","λ","stats.poisson(mu=λ)",""],
+["Гипергеометрическое","полное N, успехи K, выборка n","stats.hypergeom(M=N, n=K, N=n)","меняется смысл букв"],
+["Нормальное","μ, σ²","stats.norm(loc=μ, scale=σ)","scale — это σ (не дисперсия)"],
+["Логнормальное","μ, σ","stats.lognorm(s=σ, scale=e^μ)","s и scale"],
+["Бета","α, β","stats.beta(a, b)",""],
+["Равномерное","a, b","stats.uniform(loc=a, scale=b−a)","важна ширина, а не конечные точки"],
+["Хи-квадрат","ν","stats.chi2(df=ν)",""],
+["t","ν","stats.t(df=ν)",""],
+["F","ν₁, ν₂","stats.f(dfn=ν₁, dfd=ν₂)",""],
+["Гамма","r, λ (интенсивность)","stats.gamma(a=r, scale=1/λ)","scale = 1/λ"],
+["Экспоненциальное","λ (интенсивность)","stats.expon(scale=1/λ)","scale = 1/λ"],
+["Коши","x₀, γ","stats.cauchy(loc=x₀, scale=γ)",""],
+["Вейбулла","k, λ","stats.weibull_min(c=k, scale=λ)","не путать с weibull_max"],
+["Лапласа","μ, b","stats.laplace(loc=μ, scale=b)",""]
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const famColor=f=>cssv(FAM[f].v);
+const deg={}; D.forEach(d=>deg[d.id]=0); EDGES.filter(e=>!e.adv).forEach(e=>{deg[e.a]++;deg[e.b]++;});
+
+/* summary */
+(function(){
+  const BE=EDGES.filter(e=>!e.adv), nT=BE.filter(e=>e.k==="T").length, nL=BE.length-nT, nA=EDGES.length-BE.length, nC=CLOSE.filter(c=>!c.adv).length, nCA=CLOSE.length-nC;
+  const hubs=Object.entries(deg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>byId[id].ko+" "+n);
+  $("#summary").innerHTML=
+   `<div class="sumcard"><b>Распределения</b><span class="big">${D.length}</span> дискретных ${D.filter(d=>d.fam==="count").length} · непрерывных ${D.filter(d=>d.fam!=="count").length}</div>\n    <div class="sumcard"><b>Связи</b><span class="big">${BE.length}</span> преобразования и частные случаи ${nT} · предельные приближения ${nL} · продвинутые +${nA}</div>\n    <div class="sumcard"><b>Замкнутость (↻)</b><span class="big">${nC}</span> сложение, умножение, минимум, среднее · продвинутые +${nCA}</div>\n    <div class="sumcard wide"><b>Наиболее связанные распределения (число связей)</b>${hubs.join(" · ")}</div>\n    <div class="sumcard wide"><b>Как читать</b>Карта делится на мир дискретных и мир непрерывных распределений. Мосты между мирами — в основном пределы, ведущие к нормальному.</div>`;
+})();
+
+/* ---------- 3D relation map: two worlds, 3D charts ---------- */
+const stage=$("#stage");
+let sel=null, showT=true, showL=true, showC=true, showAdv=false, spin=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#v-spin").setAttribute("aria-pressed",String(spin));
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.1,400);
+const world=new THREE.Group(); scene.add(world);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));
+const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(6,14,10); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-8,6,-6); scene.add(dl2);
+const portrait=()=>stage.clientWidth<stage.clientHeight*1.05;
+const defYaw=()=>portrait()?-Math.PI/2:-0.08, defPitch=()=>portrait()?0.9:0.62;
+let yaw=defYaw(), pitch=defPitch(), tYaw=yaw, tPitch=pitch, zoom=1;
+
+/* positions on the floor (x, z) */
+const POS={bernoulli:[-15.5,3],geometric:[-15.5,-3],negbin:[-11.5,-7],hypergeom:[-11.5,7],betabinom:[-11.5,-1],binomial:[-7.5,3],poisson:[-7.5,-3],discunif:[-7.5,-8],
+  normal:[1.5,0],lognormal:[0.5,5],stdnormal:[5.5,3],chisq:[9.5,2],t:[7.5,7],f:[11.5,6],cauchy:[3.5,8.5],gamma:[9.5,-3],exponential:[12.5,-7],weibull:[15.5,-3.5],laplace:[15.5,-10],beta:[4.5,-5],uniform:[7.5,-9.5]};
+D.forEach(d=>{ const p=POS[d.id]; d.pos=[p[0],0,p[1]]; d.disc=d.fam==="count"; });
+
+/* two worlds */
+const WORLDS=[{key:"disc",title:"мир дискретных распределений",sub:"можно пересчитать отдельные значения · столбики (масса вероятности)",x0:-18,x1:-5,z0:-10.5,z1:9.5,col:"--f-count"},
+              {key:"cont",title:"мир непрерывных распределений",sub:"можно измерить любое значение на отрезке · кривая (плотность вероятности)",x0:-2,x1:18,z0:-12.5,z1:11,col:"--f-normal"}];
+WORLDS.forEach(w=>{
+  const g=new THREE.BoxGeometry(w.x1-w.x0,0.3,w.z1-w.z0);
+  w.mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({transparent:true,opacity:0.22,depthWrite:false}));
+  w.mesh.position.set((w.x0+w.x1)/2,-0.32,(w.z0+w.z1)/2); world.add(w.mesh);
+  w.edge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({transparent:true,opacity:0.7}));
+  w.edge.position.copy(w.mesh.position); world.add(w.edge);
+  const el=document.createElement("div"); el.className="worldlbl"; el.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>`; stage.appendChild(el);
+  w.el=el; w.v=new THREE.Vector3(w.x0+0.3,0,w.z0);
+});
+
+/* 3D chart for each distribution */
+const CW=2.8, CHT=2.3, DEP=0.55;
+const CARD_V={beta:2,uniform:1};
+function chartSeries(d){
+  const sw=d.sw, [x0,x1]=sw.xr;
+  const vals=sw.vals; const v=(d.id in CARD_V)?CARD_V[d.id]:vals[Math.floor(vals.length/2)];
+  const fn=d.id==="stdnormal"?((x)=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)):sw.fn;
+  const pts=[];
+  if(sw.disc){ for(let k=Math.ceil(x0);k<=Math.floor(x1);k++) pts.push([k,fn(k,v)]); }
+  else { for(let j=0;j<=90;j++){const x=x0+(x1-x0)*j/90; pts.push([x,fn(x,v)]);} }
+  let cap=0; pts.forEach(([x,y])=>{ if(isFinite(y)&&(sw.disc||x>=x0+0.06*(x1-x0))) cap=Math.max(cap,y); });
+  if(!sw.disc) cap*=1.12; if(!(cap>0)) cap=1;
+  return {pts,cap,x0,x1,disc:sw.disc};
+}
+const nodeObj={};
+D.forEach(d=>{
+  const root=new THREE.Group(); root.position.set(...d.pos); world.add(root);
+  const bb=new THREE.Group(); root.add(bb);           // billboard (turns to face the viewer)
+  const mats=[];
+  const ped=new THREE.Mesh(new THREE.BoxGeometry(CW+0.4,0.16,DEP+0.5),new THREE.MeshLambertMaterial({transparent:true}));
+  ped.position.y=-0.08; bb.add(ped); mats.push(ped.material);
+  const chart=new THREE.Group(); bb.add(chart);
+  const s=chartSeries(d); const H=y=>Math.max(0,Math.min(isFinite(y)?y:s.cap,s.cap))/s.cap*CHT;
+  const cmat=new THREE.MeshLambertMaterial({transparent:true,opacity:0.95}); mats.push(cmat);
+  if(s.disc){
+    const span=s.x1-s.x0+1, bw=CW/span*0.72;
+    s.pts.forEach(([k,y])=>{ const h=H(y); if(h<0.02)return; const m=new THREE.Mesh(new THREE.BoxGeometry(bw,h,DEP),cmat); m.position.set(-CW/2+((k-s.x0)+0.5)/span*CW,h/2,0); chart.add(m); });
+  } else {
+    const X=x=>-CW/2+(x-s.x0)/(s.x1-s.x0)*CW;
+    const shape=new THREE.Shape(); shape.moveTo(X(s.pts[0][0]),0); s.pts.forEach(([x,y])=>shape.lineTo(X(x),H(y))); shape.lineTo(X(s.pts[s.pts.length-1][0]),0); shape.lineTo(X(s.pts[0][0]),0);
+    const g=new THREE.ExtrudeGeometry(shape,{depth:DEP,bevelEnabled:false,steps:1}); g.translate(0,0,-DEP/2);
+    chart.add(new THREE.Mesh(g,cmat));
+    const top=new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.pts.map(([x,y])=>new THREE.Vector3(X(x),H(y)+0.01,DEP/2+0.01))),new THREE.LineBasicMaterial({transparent:true}));
+    chart.add(top); mats.push(top.material);
+  }
+  const el=document.createElement("button");
+  el.className="lbl"; el.type="button"; el.innerHTML=esc(d.ko)+(CLOSE.some(c=>c.id===d.id&&!c.adv)?'<span class="cl" title="Есть связь замыкания">↻</span>':"")+"<small>"+esc(d.sym)+"</small>";
+  el.setAttribute("aria-label",d.ko+" выбор распределения");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; select(d.id,false);});
+  stage.appendChild(el);
+  nodeObj[d.id]={root,bb,chart,ped,cmat,mats,el,d};
+});
+
+/* edges: inside a world → straight path on the floor; between worlds → arched bridge */
+const edgeObj=[];
+EDGES.forEach(e=>{
+  const da=byId[e.a], db=byId[e.b];
+  const A=new THREE.Vector3(da.pos[0],0.06,da.pos[2]), B=new THREE.Vector3(db.pos[0],0.06,db.pos[2]);
+  const dir=B.clone().sub(A).normalize(); const bridge=da.disc!==db.disc;
+  const s=A.clone().add(dir.clone().multiplyScalar(1.7)), t=B.clone().sub(dir.clone().multiplyScalar(1.7));
+  let pts, conePos, coneDir, mid;
+  if(bridge){
+    const c=s.clone().lerp(t,0.5); c.y=5.5+0.08*s.distanceTo(t);
+    const curve=new THREE.QuadraticBezierCurve3(s,c,t); pts=curve.getPoints(60);
+    conePos=curve.getPoint(0.62); coneDir=curve.getTangent(0.62).normalize(); mid=curve.getPoint(0.5);
+  } else { pts=[s,t]; conePos=s.clone().lerp(t,0.62); coneDir=dir; mid=s.clone().lerp(t,0.5); }
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const mat=e.k==="T"?new THREE.LineBasicMaterial({transparent:true,opacity:0.9})
+                     :new THREE.LineDashedMaterial({transparent:true,opacity:0.95,dashSize:0.4,gapSize:0.26});
+  const line=new THREE.Line(geo,mat); if(e.k==="L") line.computeLineDistances(); world.add(line);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.6,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0.95}));
+  cone.position.copy(conePos); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),coneDir); world.add(cone);
+  const el=document.createElement("button"); el.type="button"; el.className="ebtn "+e.k; el.textContent=(bridge?"мост · ":"")+e.lab;
+  el.setAttribute("aria-label",byId[e.a].ko+" → "+byId[e.b].ko+" показать пояснение связи");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; openEdge(e);});
+  stage.appendChild(el);
+  edgeObj.push({e,line,cone,el,mid,bridge});
+});
+
+/* closure rings: 받침대를 두른 고리 */
+const ringObj={};
+[...new Set(CLOSE.map(c=>c.id))].forEach(id=>{
+  const d=byId[id];
+  const m=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.07,8,64),new THREE.MeshBasicMaterial({transparent:true,opacity:0.9}));
+  m.rotation.x=Math.PI/2; m.position.set(d.pos[0],0.04,d.pos[2]); world.add(m);
+  ringObj[id]={mesh:m,basic:CLOSE.some(c=>c.id===id&&!c.adv)};
+});
+function applyTheme(){
+  const cT=new THREE.Color(cssv("--transform")), cL=new THREE.Color(cssv("--limit")), ink=new THREE.Color(cssv("--ink")), surf=new THREE.Color(cssv("--surface"));
+  WORLDS.forEach(w=>{const c=new THREE.Color(cssv(w.col)); w.mesh.material.color=c; w.edge.material.color=c.clone();});
+  D.forEach(d=>{const n=nodeObj[d.id]; const c=new THREE.Color(famColor(d.fam)); n.cmat.color=c; n.ped.material.color=surf.clone().lerp(c,0.25);
+    n.mats.forEach(m=>{ if(m.isLineBasicMaterial) m.color=ink.clone(); });});
+  edgeObj.forEach(o=>{const c=o.e.k==="T"?cT:cL;o.line.material.color=c.clone();o.cone.material.color=c.clone();});
+  const cC=new THREE.Color(cssv("--closure")); Object.values(ringObj).forEach(r=>r.mesh.material.color=cC.clone());
+  if(ribbon) ribbon.rebuild();
+}
+let selEdge=null;
+function refreshVisibility(){
+  const nb=new Set();
+  if(selEdge){ nb.add(selEdge.a); nb.add(selEdge.b); }
+  else if(sel){nb.add(sel); EDGES.forEach(e=>{if(e.adv&&!showAdv)return; if(e.a===sel)nb.add(e.b); if(e.b===sel)nb.add(e.a);});}
+  const any=!!(sel||selEdge);
+  edgeObj.forEach(o=>{
+    const vis=(o.e.k==="T"?showT:showL)&&(!o.e.adv||showAdv);
+    const on=selEdge?o.e===selEdge:(!sel||o.e.a===sel||o.e.b===sel);
+    o.line.visible=o.cone.visible=vis;
+    o.line.material.opacity=on?0.95:0.08; o.cone.material.opacity=on?0.95:0.08;
+    o.el.style.display=(vis&&on)?"block":"none";
+    o.el.classList.toggle("dot",!any);
+    o.el.classList.toggle("on",o.e===selEdge);
+  });
+  Object.entries(ringObj).forEach(([id,r])=>{ r.mesh.visible=showC&&(r.basic||showAdv); r.mesh.material.opacity=(selEdge?false:(!sel||sel===id))?0.9:0.12; });
+  D.forEach(d=>{const n=nodeObj[d.id];const on=!any||nb.has(d.id);
+    n.mats.forEach(m=>m.opacity=on?(m===n.cmat?0.95:1):0.14);
+    const hl=d.id===sel||(selEdge&&nb.has(d.id));
+    n.cmat.emissive=new THREE.Color(hl?famColor(d.fam):"#000000"); n.cmat.emissiveIntensity=hl?0.35:0;
+    n.el.classList.toggle("dim",!on); n.el.classList.toggle("sel",!!hl);
+    n.root.scale.setScalar(d.id===sel?1.3:(hl?1.15:1));});
+}
+function miniChart(cv,d){
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||150, H=cv.clientHeight||90; cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const s=chartSeries(d), fc=famColor(d.fam); const L=6,R=W-6,T=6,B=H-8;
+  const X=x=>L+(x-s.x0)/(s.x1-s.x0)*(R-L), Y=y=>B-Math.min(isFinite(y)?y:s.cap,s.cap)/s.cap*(B-T);
+  g.strokeStyle=cssv("--line"); g.beginPath(); g.moveTo(L,B+.5); g.lineTo(R,B+.5); g.stroke();
+  if(s.disc){ const span=s.x1-s.x0+1, bw=Math.max(2,(R-L)/span*0.7); s.pts.forEach(([k,y])=>{const px=L+((k-s.x0)+0.5)/span*(R-L); g.fillStyle=fc; g.fillRect(px-bw/2,Y(y),bw,B-Y(y));}); }
+  else { g.beginPath(); g.moveTo(X(s.pts[0][0]),B); s.pts.forEach(([x,y])=>g.lineTo(X(x),Y(y))); g.lineTo(X(s.pts[s.pts.length-1][0]),B); g.closePath(); g.globalAlpha=.3; g.fillStyle=fc; g.fill(); g.globalAlpha=1;
+    g.beginPath(); s.pts.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))); g.strokeStyle=fc; g.lineWidth=2.5; g.stroke(); }
+}
+function openEdge(e){
+  sel=null; selEdge=e; spin=false; $("#v-spin").setAttribute("aria-pressed","false");
+  refreshVisibility(); renderIndex(); renderInfobar();
+  const A=byId[e.a], B=byId[e.b], ez=EASY[e.a+">"+e.b]||["",""]; const bridge=A.fam==="count"&&B.fam!=="count";
+  const box=$("#edgebox"); box.hidden=false;
+  box.innerHTML=`<div class="ebhead"><span class="kind ${e.k}">${e.k==="T"?"변환·특수 경우":"극한 근사"}</span>${e.adv?'<span class="adv">고급</span>':""}${bridge?'<span class="kind B">두 세계를 잇는 다리</span>':""}<b>${esc(A.ko)} → ${esc(B.ko)}</b><span class="sp"></span><button class="chip" id="ebclose">Закрыть</button></div>\n  <div class="ebflow"><figure><canvas id="ebA"></canvas><figcaption>${esc(A.ko)} <small>${esc(A.sym)}</small></figcaption></figure>\n  <div class="ebarrow ${e.k}"><span>${esc(e.lab)}</span><i>→</i></div>\n  <figure><canvas id="ebB"></canvas><figcaption>${esc(B.ko)} <small>${esc(B.sym)}</small></figcaption></figure></div>\n  <dl class="ebdl"><dt>Условие</dt><dd class="mono">${esc(e.lab)}</dd><dt>Проще говоря</dt><dd>${esc(ez[0])}</dd><dt>В числах</dt><dd>${esc(ez[1])}</dd><dt>Где используется</dt><dd>${esc(e.why)}</dd></dl>\n  <div class="ebnote">${e.k==="T"?"실선(변환·특수 경우): 조건을 지키면 <b>정확히</b> 같은 분포가 됩니다.":"점선(극한 근사): 조건이 끝까지 가야 같아지고, 중간 단계에서는 <b>비슷해지는</b> 것입니다."}</div>\n  <div class="ebbtns"><button class="chip" data-go="${A.id}">Карточка словаря: ${esc(A.ko)}</button><button class="chip" data-go="${B.id}">Карточка словаря: ${esc(B.ko)}</button></div>`;
+  miniChart($("#ebA"),A); miniChart($("#ebB"),B);
+  if(innerWidth<700) box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("#ebclose").onclick=()=>closeEdge();
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+function closeEdge(){ selEdge=null; const box=$("#edgebox"); if(box){box.hidden=true; box.innerHTML="";} refreshVisibility(); renderInfobar(); }
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+function camDist(){ const a=camera.aspect; const base=a<1.05?Math.max(36,13.8/(0.384*a)):Math.max(30,22.5/(0.384*a)); return base/zoom; }
+const tmp=new THREE.Vector3();
+function place(el,v,dx,dy){
+  tmp.copy(v).applyMatrix4(world.matrixWorld).project(camera);
+  if(tmp.z>1){el.style.visibility="hidden";return;}
+  el.style.visibility="visible";
+  const x=(tmp.x*0.5+0.5)*stage.clientWidth, y=(-tmp.y*0.5+0.5)*stage.clientHeight;
+  el.style.transform=`translate(${Math.round(x+dx(el))}px,${Math.round(y+dy(el))}px)`;
+}
+const baseV=new THREE.Vector3();
+function frame(){
+  if(spin&&!dragging) tYaw+=0.0018;
+  yaw+=(tYaw-yaw)*0.12; pitch+=(tPitch-pitch)*0.12;
+  world.rotation.set(pitch,yaw,0);
+  D.forEach(d=>{ nodeObj[d.id].bb.rotation.y=-yaw; });
+  camera.position.set(0,0,camDist()); camera.lookAt(0,0,0);
+  world.updateMatrixWorld();
+  renderer.render(scene,camera);
+  D.forEach(d=>{const n=nodeObj[d.id]; baseV.set(d.pos[0],-0.2,d.pos[2]); place(n.el,baseV,el=>-el.offsetWidth/2,()=>4);});
+  edgeObj.forEach(o=>{ if(o.el.style.display==="block") place(o.el,o.mid,el=>-el.offsetWidth/2,el=>-el.offsetHeight/2);});
+  WORLDS.forEach(w=>{ w.v.z=portrait()?w.z1:w.z0; place(w.el,w.v,()=>0,el=>-el.offsetHeight-4); });
+  requestAnimationFrame(frame);
+}
+/* drag */
+let dragging=false, px=0, py=0, pid=null, moved=0;
+stage.addEventListener("pointerdown",e=>{ dragging=true;pid=e.pointerId;px=e.clientX;py=e.clientY;moved=0;stage.classList.add("dragging");});
+window.addEventListener("pointermove",e=>{ if(!dragging||e.pointerId!==pid)return; const dx=e.clientX-px,dy=e.clientY-py; px=e.clientX;py=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  tYaw+=dx*0.008; if(e.pointerType!=="touch") tPitch=Math.max(0.05,Math.min(1.45,tPitch+dy*0.006)); });
+const endDrag=()=>{dragging=false;pid=null;stage.classList.remove("dragging");};
+window.addEventListener("pointerup",endDrag); window.addEventListener("pointercancel",endDrag);
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(0.6,Math.min(3,zoom*Math.exp(-e.deltaY*0.0012)));},{passive:false});
+stage.addEventListener("click",e=>{ if(e.target.closest(".lbl,.ebtn")||moved>=6)return; if(selEdge) closeEdge(); else if(sel) select(null); });
+
+$("#t-T").onclick=function(){showT=!showT;this.setAttribute("aria-pressed",showT);refreshVisibility();};
+$("#t-L").onclick=function(){showL=!showL;this.setAttribute("aria-pressed",showL);refreshVisibility();};
+$("#t-C").onclick=function(){showC=!showC;this.setAttribute("aria-pressed",showC);refreshVisibility();};
+$("#t-A").onclick=function(){showAdv=!showAdv;this.setAttribute("aria-pressed",showAdv);if(selEdge&&selEdge.adv&&!showAdv)closeEdge(); refreshVisibility(); renderInfobar(); if(sel)renderDetail();};
+const nearTurn=v=>Math.round((tYaw-v)/(2*PI))*2*PI+v;
+$("#v-front").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=defPitch();};
+$("#v-side").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=1.42;};
+$("#v-spin").onclick=function(){spin=!spin;this.setAttribute("aria-pressed",spin);};
+$("#v-reset").onclick=()=>select(null);
+$("#axisnote").innerHTML="<b>Два мира</b> Мир дискретных распределений (столбики) и мир непрерывных (кривые) разделены. <b>Мосты</b> — воздушные арки между мирами: дискретное становится непрерывным в пределе (биномиальное → нормальное) либо две стороны одного процесса (Пуассон → экспоненциальное). <b>Управление</b> тяните, чтобы вращать; колесо — масштаб; нажмите на метку, чтобы выбрать распределение; <b>нажмите на точку на линии (или на метку условия), чтобы увидеть пояснение связи</b>. На телефоне свайпом вращайте, кнопкой «Сверху» смотрите общее расположение.";
+
+/* ---------- dictionary index & detail ---------- */
+const TB="tables.html";
+const TABLE={stdnormal:["z","Таблица Z (стандартное нормальное)","Вставьте значение z, и таблица покажет площадь слева."],
+  normal:["z","Чтение таблицы Z (после стандартизации)","Преобразуйте Z = (X − μ)/σ, затем читайте таблицу Z."],
+  t:["t","таблица t","Пороговое значение ищется по степеням свободы и площади хвоста. Есть и односторонние, и двусторонние границы."],
+  chisq:["c","Таблица χ² (распределение хи-квадрат)","Пороговое значение ищется по степеням свободы и площади правого хвоста."],
+  f:["f","таблица F","Пороговое значение ищется по таблице для каждого α, по степеням свободы числителя и знаменателя."]};
+const tableLink=id=>({z:"table_z.html",t:"table_t.html",c:"table_chi2.html",f:"table_f.html"})[TABLE[id][0]]||TB;
+let famFilter=null;
+function renderFamChips(){
+  $("#famchips").innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="chip" data-fam="${k}" aria-pressed="${famFilter===k}"><span class="dot" style="background:var(${f.v})"></span>${f.ko}</button>`).join("");
+  $("#famchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{famFilter=famFilter===b.dataset.fam?null:b.dataset.fam;renderFamChips();renderIndex();});
+}
+function renderIndex(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.filter(d=>(!famFilter||d.fam===famFilter)&&(!q||[d.ko,d.en,d.sym,d.short,d.story,d.uses.join(" "),d.py].join(" ").toLowerCase().includes(q)));
+  $("#index").innerHTML=list.length?list.map(d=>`<button class="ix" data-id="${d.id}" style="--fc:var(${FAM[d.fam].v})" aria-current="${d.id===sel}"><span class="n">${esc(d.ko)}</span><span class="e">${esc(d.en)}</span>${TABLE[d.id]?'<span class="tbadge">분포표</span>':""}<div class="s">${esc(d.short)}</div></button>`).join(""):`<p class="none">Такого распределения нет. Попробуйте другое слово.</p>`;
+  $("#index").querySelectorAll(".ix").forEach(b=>b.onclick=()=>select(b.dataset.id,true));
+}
+$("#q").addEventListener("input",renderIndex);
+
+function relBtn(e,dir){
+  const other=dir==="out"?e.b:e.a; const d=byId[other];
+  return `<button class="rel ${e.k}" data-go="${other}"><span class="k">${dir==="out"?"→ ":"← "}${esc(d.ko)}</span><span class="c">${esc(e.lab)}</span>${e.adv?'<span class="adv">고급</span>':""}</button>`;
+}
+function linkList(keys){
+  if(!keys.length) return `<p class="none">Пояснение пока не связано. Это кандидат для будущего материала.</p>`;
+  return `<ul class="mylinks">${keys.map(k=>`<li><a href="${C[k][0]}">${esc(C[k][1])}<span>${esc(C[k][2])}</span></a></li>`).join("")}</ul>`;
+}
+function renderDetail(){
+  const box=$("#detail");
+  if(!sel){ box.innerHTML=`<p class="none" style="margin:0">Выберите распределение из списка или на 3D-карте, и здесь откроется карточка словаря.</p>`; if(ribbon) ribbon.clear(); return; }
+  const d=byId[sel]; const okE=e=>!e.adv||showAdv; const out=EDGES.filter(e=>e.a===d.id&&okE(e)), inn=EDGES.filter(e=>e.b===d.id&&okE(e));
+  const hidA=EDGES.filter(e=>e.adv&&!showAdv&&(e.a===d.id||e.b===d.id)).length+CLOSE.filter(c=>c.adv&&!showAdv&&c.id===d.id).length;
+  const cls=CLOSE.filter(c=>c.id===d.id&&(!c.adv||showAdv));
+  box.style.setProperty("--fc",`var(${FAM[d.fam].v})`);
+  box.innerHTML=`\n  <div class="dhead"><h2>Распределение ${esc(d.ko)}</h2><span class="sym">${esc(d.sym)}</span><span class="fam">${FAM[d.fam].ko}</span><span class="sym" style="font-family:var(--body)">${esc(d.en)}</span></div>\n  <div class="dgrid">\n    <div>\n      <p class="story">${esc(d.story)}</p>\n      <dl class="facts"><dt>Диапазон значений</dt><dd>${esc(d.sup)}</dd><dt>${d.fam==="count"?"확률질량":"확률밀도"}</dt><dd>${esc(d.f)}</dd><dt>Среднее</dt><dd>${esc(d.mean)}</dd><dt>Дисперсия</dt><dd>${esc(d.vr)}</dd></dl>\n      <div class="subh">Связи, выходящие из этого распределения</div>\n      <div class="rels">${out.length?out.map(e=>relBtn(e,"out")).join(""):'<span class="none">없음</span>'}</div>\n      <div class="subh">Связи, входящие в это распределение</div>\n      <div class="rels">${inn.length?inn.map(e=>relBtn(e,"in")).join(""):'<span class="none">없음</span>'}</div>\n      ${cls.length?`<div class="subh">자기 자신으로 돌아오는 길 (↻ 닫힘)</div><div class="rels">${cls.map(c=>`<span class="rel C" title="${esc(c.easy)}"><span class="k">↻ ${esc(c.op)}</span><span class="c">→ ${esc(c.res)}</span>${c.adv?'<span class="adv">고급</span>':""}</span>`).join("")}</div><p class="none" style="margin:4px 0 0;font-size:13px">${esc(cls[0].easy)}</p>`:""}\n      ${hidA?`<p class="none" style="margin:6px 0 0;font-size:13px">고급 관계 ${hidA}개가 더 있습니다. 지도 위 「고급 관계 보기」를 켜면 보입니다.</p>`:""}\n      ${TABLE[d.id]?`<div class="subh">2편 분포표 바로 가기</div><a class="tablego" href="${tableLink(d.id)}"><b>${esc(TABLE[d.id][1])} →</b><span>${esc(TABLE[d.id][2])}</span></a>`:""}\n      <div class="subh">Где используется</div>\n      <ul class="uses">${d.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>\n    </div>\n    <div>\n      <div class="subh">3D-рельеф формы · меняйте параметры</div>\n      <div id="ribbonbox"><div id="ribbon"></div><div class="rcap" id="rcap"></div></div>\n    </div>\n  </div>\n  <div class="dgrid" style="margin-top:6px">\n    <div>\n      <div class="subh">Вызов в Python (scipy.stats)</div>\n      <div class="codebox"><button class="copy" data-copy="py-${d.id}">Копировать</button><pre id="py-${d.id}">from scipy import stats\nimport numpy as np\n\n${esc(d.py)}</pre></div>\n    </div>\n    <div>\n      <div class="subh">Пример промпта для генеративного ИИ</div>\n      <div class="codebox prompt"><button class="copy" data-copy="pr-${d.id}">Копировать</button><pre id="pr-${d.id}">${esc(d.pr)}</pre></div>\n      <div class="subh">Связанные материалы</div>\n      ${linkList(d.links)}\n    </div>\n  </div>`;
+  box.querySelectorAll(".rel").forEach(b=>b.onclick=()=>select(b.dataset.go,false));
+  wireCopy(box);
+  ribbon.mount($("#ribbon"),d);
+}
+function renderInfobar(){
+  const ib=$("#infobar");
+  if(selEdge){ib.innerHTML=`<span class="none">Вы смотрите пояснение связи. Нажмите на пустое место карты или «Закрыть», чтобы вернуться.</span>`;return;}
+  if(!sel){ib.innerHTML=`<span class="none">Нажмите на метку распределения, чтобы увидеть связи, или на точку на линии, чтобы увидеть условие связи.</span>`;return;}
+  const d=byId[sel]; const n=EDGES.filter(e=>(!e.adv||showAdv)&&(e.a===sel||e.b===sel)).length;
+  ib.innerHTML=`<span class="dot" style="background:var(${FAM[d.fam].v})"></span><span><span class="nm">${esc(d.ko)}</span> · ${esc(d.short)} · связей ${n}</span><span class="sp"></span>${TABLE[sel]?`<a class="chip tablechip" href="${tableLink(sel)}">${esc(TABLE[sel][1])} →</a>`:`<span class="none" style="font-size:13px">분포표 없음</span>`}<button class="chip" id="godetail">Открыть карточку ↓</button>`;
+  $("#godetail").onclick=()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function select(id,scroll,keepSpin){
+  if(selEdge){ selEdge=null; const bx=$("#edgebox"); if(bx){bx.hidden=true;bx.innerHTML="";} }
+  sel=id||null;
+  if(sel){ const d=byId[sel]; if(!keepSpin){spin=false; $("#v-spin").setAttribute("aria-pressed","false");}
+    // turn so the node faces the viewer
+    try{history.replaceState(null,"","#"+sel);}catch(e){}
+  } else { try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
+  refreshVisibility(); renderIndex(); renderInfobar(); renderDetail();
+  if(scroll&&sel) $("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- ribbon (3D shape terrain) ---------- */
+const ribbon=(function(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,0.1,100), grp=new THREE.Group(); sc.add(grp);
+  let host=null, cur=null, ry=-0.6, rx=0.42, tRy=ry, labels=[], drag=false, lx=0, ly=0, rid=null;
+  r.domElement.addEventListener("pointerdown",e=>{drag=true;rid=e.pointerId;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==rid)return;tRy+=(e.clientX-lx)*0.01;if(e.pointerType!=="touch")rx=Math.max(-0.2,Math.min(1.3,rx+(e.clientY-ly)*0.008));lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointerup",()=>drag=false); window.addEventListener("pointercancel",()=>drag=false);
+  function clear(){ while(grp.children.length){const o=grp.children.pop();o.geometry&&o.geometry.dispose();o.material&&o.material.dispose();} labels.forEach(l=>l.el.remove()); labels=[]; }
+  function build(){
+    clear(); if(!cur||!host) return;
+    const sw=cur.sw, nv=sw.vals.length, [x0,x1]=sw.xr;
+    const X=x=>(x-x0)/(x1-x0)*12-6, Z=i=>4-(i/(Math.max(1,nv-1)))*8;
+    const series=sw.vals.map(v=>{
+      if(sw.disc){const pts=[];for(let k=Math.ceil(x0);k<=Math.floor(x1);k++)pts.push([k,sw.fn(k,v)]);return pts;}
+      const pts=[];for(let j=0;j<=160;j++){const x=x0+(x1-x0)*j/160;pts.push([x,sw.fn(x,v)]);}return pts;
+    });
+    let cap=0; series.forEach(s=>s.forEach(([x,y])=>{ if(isFinite(y)&&x>=x0+0.06*(x1-x0)) cap=Math.max(cap,y); }));
+    if(sw.disc) series.forEach(s=>s.forEach(([,y])=>{if(isFinite(y))cap=Math.max(cap,y);}));
+    cap*= sw.disc?1:1.25; if(!(cap>0)) cap=1;
+    const Y=y=>Math.min(isFinite(y)?y:cap,cap)/cap*4.4;
+    const c0=new THREE.Color(cssv("--f-test")), c1=new THREE.Color(famColor(cur.fam)), mut=new THREE.Color(cssv("--muted"));
+    // floor
+    const fl=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(6,0,4.6),new THREE.Vector3(6,0,-4.6),new THREE.Vector3(-6,0,-4.6),new THREE.Vector3(-6,0,4.6)]);
+    grp.add(new THREE.Line(fl,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.5})));
+    const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(-6,4.8,4.6)]);
+    grp.add(new THREE.Line(ax,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.6})));
+    series.forEach((s,i)=>{
+      const col=c0.clone().lerp(c1,nv>1?i/(nv-1):1); const z=Z(i);
+      if(sw.disc){
+        const seg=[]; s.forEach(([x,y])=>{seg.push(new THREE.Vector3(X(x),0,z),new THREE.Vector3(X(x),Y(y),z));});
+        grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineBasicMaterial({color:col})));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z))),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.35})));
+      }else{
+        const top=s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:col})));
+        // translucent curtain
+        const pos=[]; for(let j=0;j<top.length-1;j++){const a=top[j],b=top[j+1];pos.push(a.x,0,z,b.x,0,z,b.x,b.y,z, a.x,0,z,b.x,b.y,z,a.x,a.y,z);}
+        const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+        grp.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false})));
+      }
+      const el=document.createElement("div"); el.className="layerlbl"; el.style.color="var(--ink)";
+      el.textContent=String(sw.vals[i]); host.appendChild(el); labels.push({el,v:new THREE.Vector3(6.4,0,z)});
+    });
+    const fmt=v=>Math.abs(v)>=100||Number.isInteger(v)?String(v):(+v.toFixed(2)).toString();
+    [[x0,-6],[x1,6]].forEach(([v,x])=>{const el=document.createElement("div");el.className="layerlbl";el.textContent="x = "+fmt(v);host.appendChild(el);labels.push({el,v:new THREE.Vector3(x,-0.5,4.6),c:true});});
+    const yl=document.createElement("div"); yl.className="layerlbl"; yl.textContent=cur.fam==="count"?"вероятность":"плотность"; host.appendChild(yl); labels.push({el:yl,v:new THREE.Vector3(-6,5.2,4.6),c:true});
+    $("#rcap").innerHTML=`Слева направо <b>${esc(sw.lab)}</b> = ${sw.vals.join(", ")}. Чем темнее цвет, тем дальше значение. Двигайте вправо-влево для поворота.`;
+  }
+  const v=new THREE.Vector3();
+  function loop(){
+    if(host&&cur&&host.isConnected){
+      ry+=(tRy-ry)*0.15; grp.rotation.set(rx,ry,0); cam.position.set(0,1.2,19); cam.lookAt(0,1.2,0); grp.updateMatrixWorld();
+      r.render(sc,cam);
+      labels.forEach(l=>{v.copy(l.v).applyMatrix4(grp.matrixWorld).project(cam);const x=(v.x*.5+.5)*host.clientWidth,y=(-v.y*.5+.5)*host.clientHeight;l.el.style.transform=`translate(${Math.round(x+(l.c?-l.el.offsetWidth/2:4))}px,${Math.round(y-l.el.offsetHeight/2)}px)`;});
+    }
+    requestAnimationFrame(loop);
+  }
+  function size(){ if(!host)return; const w=host.clientWidth,h=host.clientHeight; r.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<420?48:38; cam.updateProjectionMatrix(); }
+  function mount(el,d){ host=el; cur=d; host.appendChild(r.domElement); size(); build(); }
+  requestAnimationFrame(loop);
+  return {mount,clear,size,rebuild:build};
+})();
+
+/* ---------- relation table ---------- */
+function renderTable(){
+  const rows=EDGES.map(e=>`<tr><td><button class="link" data-go="${e.a}">${esc(byId[e.a].ko)}</button> → <button class="link" data-go="${e.b}">${esc(byId[e.b].ko)}</button></td><td><span class="kind ${e.k}">${e.k==="T"?"변환":"극한"}</span>${e.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(e.lab)}</td><td>${esc(e.why)}</td><td class="easy">${esc((EASY[e.a+">"+e.b]||[""])[0])}</td></tr>`).join("");
+  $("#reltable").innerHTML=`<thead><tr><th>Откуда → Куда</th><th>Вид</th><th>Условие · формула</th><th>Зачем нужно</th><th>Проще говоря</th></tr></thead><tbody>${rows}</tbody>`;
+  $("#reltable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#closetable").innerHTML=`<thead><tr><th>Распределение</th><th>Операция</th><th>Результат</th><th>Проще говоря</th><th>В числах</th></tr></thead><tbody>${CLOSE.map(c=>`<tr><td><button class="link" data-go="${c.id}">${esc(byId[c.id].ko)}</button></td><td><span class="kind C">↻ ${esc(c.op)}</span>${c.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(c.res)}</td><td class="easy">${esc(c.easy)}</td><td>${esc(c.ex)}</td></tr>`).join("")}</tbody>`;
+  $("#closetable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#paramtable").innerHTML=`<thead><tr><th>Распределение</th><th>Обозначение в учебнике</th><th>Вызов scipy</th><th>Внимание</th></tr></thead><tbody>${PT.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody>`;
+}
+/* ---------- my content map ---------- */
+function renderContentMap(){
+  const map={}; D.forEach(d=>d.links.forEach(k=>{(map[k]=map[k]||[]).push(d.id);}));
+  map.prompt=map.prompt||[];
+  const order=Object.keys(C).filter(k=>map[k]);
+  $("#contentmap").innerHTML=order.map(k=>`<div class="cm"><a href="${C[k][0]}">${esc(C[k][1])}</a><div style="font-size:12px;color:var(--muted)">${esc(C[k][2])}</div><div class="tags">${map[k].length?map[k].map(id=>`<button data-go="${id}">${esc(byId[id].ko)}</button>`).join(""):'<span class="none" style="font-size:12.5px">프롬프트 작성법 전반</span>'}</div></div>`).join("");
+  $("#contentmap").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{select(b.dataset.go,false);$("#map").scrollIntoView({behavior:"smooth"});});
+}
+/* ---------- copy ---------- */
+function wireCopy(root){
+  root.querySelectorAll(".copy").forEach(b=>{ if(b._w)return; b._w=1; b.onclick=async()=>{
+    const pre=document.getElementById(b.dataset.copy); const txt=pre.innerText;
+    try{ await navigator.clipboard.writeText(txt); b.textContent="Скопировано"; }
+    catch(e){ const rg=document.createRange(); rg.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); b.textContent="Выбрано · нажмите и удерживайте, чтобы скопировать"; }
+    setTimeout(()=>b.textContent="Копировать",1800);
+  };});
+}
+
+/* ---------- init ---------- */
+renderFamChips(); renderTable(); renderContentMap(); wireCopy(document);
+applyTheme(); resize();
+const h=(location.hash||"").slice(1);
+select(byId[h]?h:"normal",false,!byId[h]);
+window.addEventListener("resize",()=>{resize();ribbon.size();});
+if(window.ResizeObserver){ new ResizeObserver(()=>{resize();}).observe(stage); }
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(byId[k]&&k!==sel) select(k,false);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+requestAnimationFrame(frame);
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.ru.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>

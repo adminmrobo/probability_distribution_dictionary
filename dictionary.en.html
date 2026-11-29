@@ -1,0 +1,1255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><!-- i18n:switcher --><style data-i18n-sw>.i18n-pick{display:inline-flex;align-items:center;gap:4px;margin:0 8px;font:inherit;font-size:13px;white-space:nowrap}.i18n-pick select{font:inherit;font-size:13px;padding:3px 6px;border-radius:8px;border:1px solid var(--rule,rgba(128,128,128,.5));background:var(--panel,Canvas);color:var(--text,CanvasText)}.i18n-pick.float{position:fixed;top:calc(8px + env(safe-area-inset-top,0px));right:max(8px,env(safe-area-inset-right,0px));z-index:9998}#i18nBanner{position:fixed;right:max(14px,env(safe-area-inset-right,0px));bottom:max(14px,env(safe-area-inset-bottom,0px));z-index:9999;font:14px/1.3 var(--font,system-ui,sans-serif)}#i18nBanner>button{border-radius:999px;padding:9px 14px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);color:var(--text,#eceaf3);box-shadow:0 4px 14px rgba(0,0,0,.35);cursor:pointer;font:inherit}#i18nBanner ul{position:absolute;right:0;bottom:calc(100% + 8px);margin:0;padding:6px;list-style:none;min-width:150px;border-radius:12px;border:1px solid var(--rule,#363a52);background:var(--panel,#1c1e2d);box-shadow:0 8px 24px rgba(0,0,0,.4)}#i18nBanner ul[hidden]{display:none}#i18nBanner a{display:block;padding:7px 10px;border-radius:8px;color:var(--text,#eceaf3);text-decoration:none}#i18nBanner a:hover,#i18nBanner a:focus-visible{background:var(--panel2,#25283a)}#i18nBanner a[aria-current]{color:var(--amber,#f1b646);font-weight:700}@media print{#i18nBanner,.i18n-pick{display:none!important}}</style><script data-i18n-skip>(function(){var C={"langs": [["ko", "한국어"], ["en", "English"], ["zh", "中文"], ["ja", "日本語"], ["uz", "Oʻzbekcha"], ["ru", "Русский"], ["vi", "Tiếng Việt"]], "urls": {"ko": "dictionary.html", "en": "dictionary.en.html", "zh": "dictionary.zh.html", "ja": "dictionary.ja.html", "uz": "dictionary.uz.html", "ru": "dictionary.ru.html", "vi": "dictionary.vi.html"}, "cur": "en", "auto": true, "key": "probability_distribution_lang", "hosts": [["#langSw", "append"], ["nav.top .brand", "after"], ["nav .in", "append"], ["nav", "append"]], "banner": true, "select": true},cur=C.cur,ok={},de=document.documentElement;C.langs.forEach(function(l){ok[l[0]]=1});
+function U(l){return C.urls[l]}
+function save(l){try{localStorage.setItem(C.key,l)}catch(e){}}
+function saved(){try{return localStorage.getItem(C.key)}catch(e){return null}}
+function go(l){location.replace(U(l)+'?lang='+l+location.hash)}
+var shown=function(){de.style.visibility=''};
+function tryGo(l){if(location.protocol==='file:'){go(l);return}
+ de.style.visibility='hidden';var t=setTimeout(shown,2500);
+ try{fetch(U(l),{method:'HEAD',cache:'no-store'}).then(function(r){if(r.ok)go(l);else{clearTimeout(t);shown()}},function(){clearTimeout(t);shown()})}catch(e){clearTimeout(t);shown()}}
+var q=null;try{q=new URLSearchParams(location.search).get('lang')}catch(e){}
+if(q&&ok[q]){save(q);if(q!==cur){tryGo(q);}}
+else if(cur==='ko'&&C.auto){var s=saved(),to=null;
+ if(s&&ok[s]){if(s!=='ko')to=s;}
+ else if(location.protocol!=='file:'){var same=false;try{same=!!document.referrer&&new URL(document.referrer).origin===location.origin}catch(e){}
+  if(!same){var nav=(navigator.languages||[navigator.language||'']).map(function(x){return String(x).slice(0,2).toLowerCase()});
+   for(var i=0;i<nav.length;i++){if(nav[i]==='ko')break;if(ok[nav[i]]){to=nav[i];break;}}}}
+ if(to)tryGo(to);}
+function pick(l){save(l);location.href=U(l)+'?lang='+l+location.hash;}
+function name(l){for(var i=0;i<C.langs.length;i++)if(C.langs[i][0]===l)return C.langs[i][1];return l}
+function mount(){if(document.getElementById('i18nSel'))return;
+ if(C.select){var w=document.createElement('span');w.className='i18n-pick';w.innerHTML='<span aria-hidden="true">🌐</span>';
+  var s=document.createElement('select');s.id='i18nSel';s.setAttribute('aria-label','Language');
+  C.langs.forEach(function(l){var o=document.createElement('option');o.value=l[0];o.textContent=l[1];if(l[0]===cur)o.selected=true;s.appendChild(o);});
+  s.addEventListener('change',function(){pick(s.value)});w.appendChild(s);var put=false;
+  for(var i=0;i<C.hosts.length&&!put;i++){var h=document.querySelector(C.hosts[i][0]);if(!h)continue;var m=C.hosts[i][1];
+   if(m==='after')h.insertAdjacentElement('afterend',w);else if(m==='before')h.insertAdjacentElement('beforebegin',w);else h.appendChild(w);put=true;}
+  if(!put){w.classList.add('float');document.body.appendChild(w);}}
+ if(C.banner&&!document.getElementById('i18nBanner')){var b=document.createElement('div');b.id='i18nBanner';
+  var bt=document.createElement('button');bt.type='button';bt.setAttribute('aria-haspopup','true');bt.setAttribute('aria-expanded','false');bt.textContent='🌐 '+name(cur);
+  var ul=document.createElement('ul');ul.hidden=true;ul.setAttribute('role','menu');
+  C.langs.forEach(function(l){var li=document.createElement('li'),a=document.createElement('a');a.href=U(l[0])+'?lang='+l[0];a.textContent=l[1];a.lang=l[0];a.setAttribute('role','menuitem');
+   if(l[0]===cur)a.setAttribute('aria-current','true');a.addEventListener('click',function(e){e.preventDefault();pick(l[0])});li.appendChild(a);ul.appendChild(li);});
+  function close(){ul.hidden=true;bt.setAttribute('aria-expanded','false')}
+  bt.addEventListener('click',function(e){e.stopPropagation();ul.hidden=!ul.hidden;bt.setAttribute('aria-expanded',String(!ul.hidden))});
+  document.addEventListener('click',function(e){if(!b.contains(e.target))close()});
+  document.addEventListener('keydown',function(e){if(e.key==='Escape'){close();bt.focus&&!ul.hidden&&bt.focus()}});
+  b.appendChild(ul);b.appendChild(bt);document.body.appendChild(b);}}
+if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',mount);else mount();})();</script><!-- /i18n:switcher -->
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:image" content="https://adminmrobo.github.io/probability_distribution_dictionary/thumbs/part1.webp">
+<title>Probability distribution dictionary</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+KR:wght@400;600;700&family=JetBrains+Mono:wght@400;600&family=Noto+Serif+KR:wght@700;900&display=swap" rel="stylesheet">
+<style>
+/* 지도 먼저, 사전은 아래: 3D 관계 지도 → 선택 분포 카드 → 관계표 → 파이썬 → 프롬프트 → 내 콘텐츠 */
+:root{
+  --paper:#ffffff; --surface:#ffffff; --ink:#18212c; --muted:#5a6575; --line:#d8dde5;
+  --accent:#1f7a80;
+  --transform:#b8402c; --limit:#2c8a55; --closure:#a23a86;
+  --f-count:#d4693a; --f-normal:#1f7a80; --f-wait:#b98613; --f-unit:#7357b8; --f-test:#2d63b8; --f-tail:#6b7280;
+  --code-bg:#eef2f5;
+  --display:"Noto Serif KR", "Nanum Myeongjo", Georgia, serif;
+  --body:"IBM Plex Sans KR", "Apple SD Gothic Neo", "Malgun Gothic", sans-serif;
+  --mono:"JetBrains Mono", ui-monospace, Menlo, Consolas, monospace;
+  color-scheme: light;
+}
+:root[data-theme="dark"]{
+  --paper:#10151c; --surface:#171f29; --ink:#e5e9ef; --muted:#9ba6b4; --line:#2a3441;
+  --accent:#4fb3b9; --transform:#ef7a63; --limit:#5cc48a; --closure:#e58cc9;
+  --f-count:#f0915f; --f-normal:#4fb3b9; --f-wait:#e2b445; --f-unit:#a58ef0; --f-test:#6e9cf0; --f-tail:#a3abb8;
+  --code-bg:#1d2733; color-scheme: dark;
+}
+*{box-sizing:border-box}
+html,body{margin:0}
+body{background:var(--paper);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.65;-webkit-text-size-adjust:100%}
+a{color:var(--accent)}
+:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.wrap{max-width:1120px;margin:0 auto;padding:0 18px}
+header.top{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.06em;color:var(--muted);font-weight:600}
+h1{font-family:var(--display);font-weight:900;font-size:clamp(28px,5vw,44px);line-height:1.2;margin:6px 0 10px;text-wrap:balance}
+h2{font-family:var(--display);font-weight:700;font-size:clamp(21px,3vw,27px);margin:0 0 12px;text-wrap:balance}
+h3{font-size:17px;margin:0 0 8px}
+.byline{color:var(--muted);font-size:14px}
+.lead{max-width:68ch;margin:10px 0 0}
+.summary{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:12px;margin:18px 0 6px}
+.sumcard{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:12px 14px;font-size:14.5px}
+.sumcard b{display:block;font-size:13px;color:var(--muted);font-weight:600;margin-bottom:2px}
+.sumcard .big{font-size:24px;font-weight:700;font-variant-numeric:tabular-nums;color:var(--ink)}
+section{padding:26px 0}
+section+section{border-top:1px solid var(--line)}
+
+/* 3D stage */
+.stagebox{background:var(--surface);border:1px solid var(--line);border-radius:12px;overflow:hidden}
+.toolbar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;padding:10px 12px;border-bottom:1px solid var(--line)}
+.toolbar .sp{flex:1}
+button.chip,.chip{font:inherit;font-size:13.5px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:5px 11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.3}
+button.chip[aria-pressed="true"]{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+button.chip:hover{border-color:var(--accent)}
+.dot{width:10px;height:10px;border-radius:50%;display:inline-block;flex:none}
+.swatch-line{width:22px;height:0;border-top:2.5px solid var(--transform);display:inline-block}
+.swatch-line.dash{border-top:2.5px dashed var(--limit)}
+.swatch-ring{width:12px;height:12px;border:2.5px solid var(--closure);border-radius:50%;display:inline-block}
+.lbl .cl{color:var(--closure);font-weight:700;margin-left:3px}
+.adv{font-size:11px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:4px;padding:0 5px;margin-left:5px;white-space:nowrap}
+#t-A[aria-pressed="true"]{outline:2px solid var(--accent)}
+#stage{position:relative;height:min(68vh,620px);min-height:420px;touch-action:pan-y;cursor:grab;user-select:none;-webkit-user-select:none}
+#stage canvas{display:block;width:100%;height:100%}
+#stage.dragging{cursor:grabbing}
+.lbl{position:absolute;left:0;top:0;transform-origin:0 0;white-space:nowrap;font:600 12.5px/1.2 var(--body);color:var(--ink);background:color-mix(in srgb,var(--surface) 85%,transparent);border:1px solid var(--line);border-radius:6px;padding:3px 7px;cursor:pointer;will-change:transform}
+.lbl small{font-weight:400;color:var(--muted);margin-left:4px}
+.lbl.sel{background:var(--ink);color:var(--surface);border-color:var(--ink)}
+.lbl.sel small{color:var(--surface);opacity:.75}
+.lbl.dim{opacity:.3}
+.worldlbl{position:absolute;left:0;top:0;pointer-events:none;display:flex;flex-direction:column;gap:1px;white-space:nowrap}
+.worldlbl b{font:700 15px/1.25 var(--display);color:var(--ink)}
+.worldlbl span{font:12px/1.3 var(--body);color:var(--muted)}
+.elbl{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;pointer-events:none;white-space:nowrap;display:none}
+.elbl.T{color:var(--transform)} .elbl.L{color:var(--limit)}
+.ebtn{position:absolute;left:0;top:0;font:600 11.5px/1.25 var(--body);padding:2px 6px;border-radius:5px;background:var(--surface);border:1px solid currentColor;cursor:pointer;white-space:nowrap;display:none}
+.ebtn.T{color:var(--transform)} .ebtn.L{color:var(--limit)}
+.ebtn.dot{width:16px;height:16px;padding:0;border-radius:50%;font-size:0;background:currentColor;border:2px solid var(--surface);opacity:.85}
+.ebtn.dot:hover{opacity:1;transform-origin:center}
+.ebtn.on{background:currentColor}
+.ebtn.on.T,.ebtn.on.L{color:var(--surface)}
+.ebtn.on.T{background:var(--transform);border-color:var(--transform)} .ebtn.on.L{background:var(--limit);border-color:var(--limit)}
+.edgebox{border-top:1px solid var(--line);padding:14px 14px 12px;background:var(--paper)}
+.ebhead{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
+.ebhead b{font-size:17px}
+.ebhead .sp{flex:1}
+.edgebox .kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.edgebox .kind.T{color:var(--transform);border:1px solid var(--transform)}
+.edgebox .kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.edgebox .kind.B{color:var(--accent);border:1px solid var(--accent)}
+.ebflow{display:grid;grid-template-columns:1fr auto 1fr;gap:10px;align-items:center}
+.ebflow figure{margin:0;background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:6px}
+.ebflow canvas{display:block;width:100%;height:90px}
+.ebflow figcaption{font-size:13px;font-weight:700;text-align:center}
+.ebflow figcaption small{font-weight:400;color:var(--muted);font-family:var(--mono);font-size:11.5px}
+.ebarrow{display:flex;flex-direction:column;align-items:center;max-width:180px;text-align:center;font-size:12.5px;font-weight:600}
+.ebarrow i{font-style:normal;font-size:28px;line-height:1}
+.ebarrow.T{color:var(--transform)} .ebarrow.L{color:var(--limit)}
+.ebdl{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:12px 0 8px;font-size:14.5px}
+.ebdl dt{color:var(--muted);font-weight:700}
+.ebdl dd{margin:0}
+.ebdl dd.mono{font-family:var(--mono);font-size:13.5px}
+.ebnote{font-size:13.5px;color:var(--muted);margin-bottom:8px}
+.ebbtns{display:flex;gap:6px;flex-wrap:wrap}
+@media (max-width:520px){.ebflow{grid-template-columns:1fr}.ebarrow{flex-direction:row;gap:8px;max-width:none}.ebarrow i{transform:rotate(90deg)}.ebdl{grid-template-columns:1fr}.ebdl dt{margin-top:4px}}
+.tbadge{display:inline-block;margin-left:6px;font-size:11px;font-weight:700;color:var(--accent);border:1px solid var(--accent);border-radius:999px;padding:0 6px;vertical-align:1px}
+.ix[aria-current="true"] .tbadge{color:var(--surface);border-color:var(--surface)}
+a.tablego{display:block;text-decoration:none;color:var(--ink);background:var(--paper);border:1px solid var(--accent);border-left:4px solid var(--accent);border-radius:8px;padding:9px 12px;margin:0 0 14px}
+a.tablego b{color:var(--accent);display:block}
+a.tablego span{font-size:13.5px;color:var(--muted)}
+a.tablechip{text-decoration:none;border-color:var(--accent);color:var(--accent);font-weight:600}
+.infobar{flex-wrap:wrap}
+.layerlbl{position:absolute;left:0;top:0;font:600 11px/1.2 var(--body);color:var(--muted);pointer-events:none;letter-spacing:.03em;white-space:nowrap}
+.infobar{display:flex;gap:10px;align-items:center;padding:10px 12px;border-top:1px solid var(--line);font-size:14.5px;min-height:52px}
+.infobar .nm{font-weight:700}
+.infobar .sp{flex:1}
+.axisnote{font-size:13.5px;color:var(--muted);padding:10px 12px;border-top:1px solid var(--line)}
+.axisnote b{color:var(--ink)}
+
+/* dictionary index */
+.searchrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:12px}
+#q{font:inherit;padding:8px 12px;border:1px solid var(--line);border-radius:8px;background:var(--surface);color:var(--ink);min-width:220px;flex:1;max-width:360px}
+.index{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:8px}
+.ix{text-align:left;font:inherit;background:var(--surface);border:1px solid var(--line);border-left:4px solid var(--fc);border-radius:8px;padding:9px 11px;cursor:pointer;color:var(--ink)}
+.ix:hover{border-color:var(--fc)}
+.ix .n{font-weight:700;font-size:15px}
+.ix .e{font-size:12.5px;color:var(--muted);margin-left:4px;font-weight:400}
+.ix .s{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+.ix[aria-current="true"]{background:var(--ink);color:var(--surface)}
+.ix[aria-current="true"] .s,.ix[aria-current="true"] .e{color:var(--surface);opacity:.8}
+
+/* detail */
+#detail{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:20px;margin-top:16px;scroll-margin-top:12px}
+.dhead{display:flex;flex-wrap:wrap;gap:8px 14px;align-items:baseline;border-bottom:1px solid var(--line);padding-bottom:12px;margin-bottom:14px}
+.dhead h2{margin:0}
+.dhead .sym{font-family:var(--mono);font-size:15px;color:var(--muted)}
+.fam{font-size:12.5px;font-weight:600;border-radius:999px;padding:2px 9px;color:#fff;background:var(--fc)}
+.dgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+@media (max-width:820px){.dgrid{grid-template-columns:minmax(0,1fr)}}
+.story{font-size:16.5px;max-width:65ch;margin:0 0 12px}
+dl.facts{display:grid;grid-template-columns:auto 1fr;gap:6px 14px;margin:0 0 14px;font-size:14.5px}
+dl.facts dt{color:var(--muted);font-weight:600}
+dl.facts dd{margin:0;font-family:var(--mono);font-size:13.5px;overflow-wrap:anywhere}
+.rels{display:flex;flex-wrap:wrap;gap:6px;margin:4px 0 14px}
+.rel{font:inherit;font-size:13px;border-radius:7px;padding:4px 9px;cursor:pointer;background:var(--paper);border:1px solid var(--line);color:var(--ink);text-align:left}
+.rel .k{font-weight:700}
+.rel.T{border-left:3px solid var(--transform)} .rel.L{border-left:3px dashed var(--limit)} .rel.C{border-left:3px double var(--closure);cursor:default}
+.rel .c{color:var(--muted);margin-left:4px}
+ul.uses{margin:0 0 14px;padding-left:20px}
+ul.uses li{margin:2px 0}
+.subh{font-size:13px;font-weight:700;color:var(--muted);letter-spacing:.04em;margin:16px 0 6px}
+.subh:first-child{margin-top:0}
+#ribbonbox{background:var(--paper);border:1px solid var(--line);border-radius:10px;overflow:hidden}
+#ribbon{position:relative;height:300px;touch-action:pan-y;cursor:grab}
+#ribbon canvas{display:block;width:100%;height:100%}
+.rcap{font-size:13px;color:var(--muted);padding:8px 10px;border-top:1px solid var(--line)}
+.rcap b{color:var(--ink)}
+pre{margin:0;background:var(--code-bg);border:1px solid var(--line);border-radius:8px;padding:12px 14px;overflow-x:auto;font:13px/1.55 var(--mono);color:var(--ink);tab-size:4}
+.codebox{position:relative}
+.codebox pre{padding-top:34px}
+.copy{position:absolute;top:6px;right:6px;font:600 12px var(--body);border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:6px;padding:3px 8px;cursor:pointer}
+.prompt pre{white-space:pre-wrap;font-family:var(--body);font-size:14px;line-height:1.6}
+.mylinks{display:flex;flex-direction:column;gap:6px;margin:0;padding:0;list-style:none}
+.mylinks a{display:block;padding:7px 10px;border:1px solid var(--line);border-radius:7px;text-decoration:none;color:var(--ink);background:var(--paper);font-size:14px}
+.mylinks a span{display:block;font-size:12px;color:var(--muted)}
+.none{font-size:14px;color:var(--muted)}
+
+/* tables */
+.tablewrap{overflow-x:auto;border:1px solid var(--line);border-radius:10px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+td.easy{min-width:260px;color:var(--muted);font-size:13.5px}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:12.5px;color:var(--muted);font-weight:700;background:var(--paper);position:sticky;top:0}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--mono);font-size:12.5px}
+.kind{font-size:12px;font-weight:700;border-radius:5px;padding:1px 7px;white-space:nowrap}
+.kind.T{color:var(--transform);border:1px solid var(--transform)}
+.kind.L{color:var(--limit);border:1px dashed var(--limit)}
+.kind.C{color:var(--closure);border:1px double var(--closure)}
+td button.link{font:inherit;background:none;border:0;padding:0;color:var(--accent);cursor:pointer;text-decoration:underline;text-underline-offset:2px}
+
+.prose{max-width:70ch}
+.prose p{margin:0 0 10px}
+.notes{counter-reset:n;list-style:none;padding:0;margin:0;display:grid;gap:8px}
+.notes li{background:var(--surface);border:1px solid var(--line);border-radius:8px;padding:10px 12px 10px 44px;position:relative;font-size:14.5px}
+.notes li::before{counter-increment:n;content:counter(n);position:absolute;left:12px;top:10px;width:22px;height:22px;border-radius:50%;background:var(--transform);color:#fff;font:700 12px/22px var(--body);text-align:center}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:10px;margin:12px 0 16px}
+.step{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:14px}
+.step b{display:block;color:var(--accent);font-size:13px}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media (max-width:820px){.two{grid-template-columns:1fr}}
+.contentmap{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:10px}
+.cm{background:var(--surface);border:1px solid var(--line);border-radius:9px;padding:11px 13px;font-size:14px}
+.cm a{font-weight:700;text-decoration:none}
+.cm .tags{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
+.cm .tags button{font:inherit;font-size:12px;border:1px solid var(--line);background:var(--paper);color:var(--ink);border-radius:999px;padding:1px 8px;cursor:pointer}
+footer{padding:26px 0 40px;color:var(--muted);font-size:13.5px;border-top:1px solid var(--line)}
+@media (max-width:520px){
+  .sumcard{font-size:13px;padding:9px 11px}
+  .sumcard .big{font-size:20px}
+  .sumcard.wide{grid-column:1/-1}
+  .wrap{padding:0 16px}
+  #detail{padding:14px}
+  #stage{min-height:400px;height:62vh}
+  .lbl{font-size:11px;padding:2px 5px}
+  .lbl small{display:none}
+  .worldlbl b{font-size:13px}
+  .worldlbl span{display:none}
+  .elbl{font-size:10px}
+}
+@media (prefers-reduced-motion: reduce){*{scroll-behavior:auto!important}}
+</style>
+<!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix --><!-- lab-kg:head -->
+<meta name="citation_title" content="Probability distribution dictionary">
+<meta name="dc.title" content="Probability distribution dictionary">
+<meta name="dc.date" content="2026-11-24">
+<meta name="dc.language" content="ko">
+<meta name="dc.type" content="InteractiveResource">
+<meta name="citation_author" content="Ahn Sangsun">
+<meta name="dcterms.isPartOf" content="Probability Distribution Dictionary and Distribution Table Lab">
+<!-- /lab-kg:head -->
+<link rel="alternate" hreflang="ko" href="dictionary.html"><link rel="alternate" hreflang="en" href="dictionary.en.html"><link rel="alternate" hreflang="zh-CN" href="dictionary.zh.html"><link rel="alternate" hreflang="ja" href="dictionary.ja.html"><link rel="alternate" hreflang="uz" href="dictionary.uz.html"><link rel="alternate" hreflang="ru" href="dictionary.ru.html"><link rel="alternate" hreflang="vi" href="dictionary.vi.html"><link rel="alternate" hreflang="x-default" href="dictionary.html"><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:wght@400;500;700&display=swap"><style data-i18n-font>body,button,input,select,textarea{font-family:"IBM Plex Sans","IBM Plex Sans KR",system-ui,sans-serif}</style>
+<style id="i18n-wrap">p,li,td,th,dd,dt,h1,h2,h3,h4,h5,h6,figcaption,label,button,summary,a,span,b,strong,em,i{overflow-wrap:anywhere}img,svg,canvas,video,iframe{max-width:100%}@media (max-width:760px){table{display:block;max-width:100%;overflow-x:auto}pre{white-space:pre-wrap;overflow-wrap:anywhere}nav,[role=tablist],.tabs,.chips,.btns,.toolbar{flex-wrap:wrap}body *{min-width:0}span,b,strong,em,label,.chip,.logo,.brand{white-space:normal}b,i,strong,p,li{white-space:normal!important}nav{max-width:100vw;overflow-x:auto}}</style></head>
+<body>
+<div class="wrap">
+<header class="top">
+  <div class="eyebrow">Statistics notes · Relation map of 21 probability distributions · <a href="index.html">Index</a> · <a href="tables.html">Lab for reading distribution tables →</a></div>
+  <h1>Probability distribution dictionary</h1>
+  <div class="byline">Written by Ahn Sangsun (CEO, M-Robo Inc.)</div>
+  <p class="lead">Common distributions are not isolated. One is a special case of another, obtained by transforming variables, or a limit approached as the sample grows. Press a distribution label on the 3D map to light up its connections; the dictionary cards below give formulas, uses, Python calls, and generative-AI prompts.</p>
+  <div class="summary" id="summary"></div>
+</header>
+
+<section id="map" aria-labelledby="h-map">
+  <h2 id="h-map">3D relation map</h2>
+  <div class="stagebox">
+    <div class="toolbar" role="group" aria-label="Map view settings">
+      <button class="chip" id="t-T" aria-pressed="true"><span class="swatch-line"></span>Transformation / special case</button>
+      <button class="chip" id="t-L" aria-pressed="true"><span class="swatch-line dash"></span>Limit approximation</button>
+      <button class="chip" id="t-C" aria-pressed="true"><span class="swatch-ring"></span>Closed (↻)</button>
+      <button class="chip" id="t-A" aria-pressed="false" title="Relations with strict conditions or that only make sense once you know the formulas">Show advanced relations</button>
+      <span class="sp"></span>
+      <button class="chip" id="v-front">Angled</button>
+      <button class="chip" id="v-side">Top view</button>
+      <button class="chip" id="v-spin" aria-pressed="true">Auto-rotate</button>
+      <button class="chip" id="v-reset">Clear selection</button>
+    </div>
+    <div id="stage" aria-label="3D graph of probability distribution relations. Divided into the discrete and continuous worlds; press a distribution label to select it."></div>
+    <div id="edgebox" class="edgebox" hidden aria-live="polite"></div>
+    <div class="infobar" id="infobar" aria-live="polite"></div>
+    <div class="axisnote" id="axisnote"></div>
+  </div>
+</section>
+
+<section id="dict" aria-labelledby="h-dict">
+  <h2 id="h-dict">Distribution dictionary</h2>
+  <div class="searchrow">
+    <label for="q" class="eyebrow">Search</label>
+    <input id="q" type="search" placeholder="Search by name or use (e.g., waiting, test, nbinom)" autocomplete="off">
+    <div id="famchips" style="display:flex;flex-wrap:wrap;gap:6px"></div>
+  </div>
+  <div class="index" id="index"></div>
+  <article id="detail" aria-live="polite"></article>
+</section>
+
+<section id="table" aria-labelledby="h-table">
+  <h2 id="h-table">Relation summary</h2>
+  <p class="prose">We unpacked the arrows on the map one line at a time. Lines marked "advanced" appear only when "Show advanced relations" is turned on on the map. Solid lines are exact transformations or special cases; dotted lines are approximations that hold as a condition goes to a limit. Press a distribution name to jump to its dictionary card.</p>
+  <div class="tablewrap"><table id="reltable"></table></div>
+  <h3 class="subh" style="margin-top:22px">Closed: operations that return to the same distribution</h3>
+  <p class="prose">Cases where adding, multiplying, or taking the minimum of independent variables from the same distribution yields the same distribution again. On the map they are marked with a ring (↻). All assume independent random variables.</p>
+  <div class="tablewrap"><table id="closetable"></table></div>
+</section>
+
+<section id="notes" aria-labelledby="h-notes">
+  <h2 id="h-notes">Points to fix when reading the original diagram</h2>
+  <p class="prose">The infographic this dictionary is based on (matharium) shows the relations at a glance, but several arrow directions and conditions are off. Rewrite as below when moving it into course material. Each item can be checked directly with the Python verification code below.</p>
+  <ol class="notes">
+    <li><b>Exponential → Laplace</b>: In the diagram, |X₁ − X₂| is again exponential (memorylessness). Laplace is the difference X₁ − X₂ without the absolute value.</li>
+    <li><b>Cauchy arrow direction</b>: The ratio Z₁/Z₂ of two standard normals is Cauchy. The diagram draws it from Cauchy to standard normal, so the direction is reversed.</li>
+    <li><b>Cauchy density formula</b>: The correct form is f(x) = 1 / (πγ[1 + ((x − x₀)/γ)²]).</li>
+    <li><b>Chi-square ↔ gamma "ν = 2r"</b>: Holds only when the rate λ = ½. χ²(ν) = Gamma(r = ν/2, λ = ½).</li>
+    <li><b>Student's t missing</b>: The distribution used most in testing. t = Z / √(χ²_ν/ν), t(1) = Cauchy, t² ~ F(1, ν), and Z as ν → ∞. Added to this dictionary.</li>
+    <li><b>Exponential → Weibull "k = γ"</b>: Precisely, if E ~ Exp(1), then λ·E^(1/k) ~ Weibull(k, λ); when k = 1 it is just the exponential.</li>
+    <li><b>Negative binomial → Poisson</b>: n → ∞ alone is not enough. To hold r(1 − p) = λ fixed, p → 1 must happen together.</li>
+    <li><b>Geometric vs negative binomial counting convention</b>: The diagram's geometric counts "trials" (1, 2, …), and the negative binomial counts "failures" (0, 1, …). The r = 1 negative binomial is the geometric minus 1. scipy uses the same convention.</li>
+    <li><b>Hypergeometric notation</b>: The diagram's (M, N, K) and scipy's hypergeom(M, n, N) have different meanings. See the Python table below.</li>
+  </ol>
+</section>
+
+<section id="python" aria-labelledby="h-py">
+  <h2 id="h-py">Calling from Python</h2>
+  <div class="prose">
+    <p>All distributions in scipy.stats follow the same pattern. Pass the parameters to create a <b>frozen distribution object</b>, then call methods. Discrete distributions use pmf; continuous use pdf.</p>
+  </div>
+  <div class="codebox"><button class="copy" data-copy="py-common">Copy</button><pre id="py-common">from scipy import stats
+import numpy as np
+
+X = stats.norm(loc=0, scale=1)   # create distribution object (loc=location, scale=scale)
+
+X.pdf(1.0)        # density (for discrete use X.pmf(k))
+X.cdf(1.96)       # cumulative probability P(X ≤ x)
+X.sf(1.96)        # tail probability P(X > x) = 1 − cdf, one-sided p-value
+X.ppf(0.975)      # quantile (inverse of cdf) → 1.959…
+X.mean(), X.var(), X.interval(0.95)
+X.rvs(size=1000, random_state=42)   # draw random numbers
+
+# fitting to data (continuous)
+data = stats.gamma(a=2, scale=3).rvs(500, random_state=1)
+a, loc, scale = stats.gamma.fit(data, floc=0)   # fixing loc is usually safe</pre></div>
+
+  <h3 style="margin-top:20px">Textbook notation → scipy parameters</h3>
+  <p class="prose">This is where generative AI most often goes wrong. In particular, exponential and gamma take scale = 1/λ, not the rate λ.</p>
+  <div class="tablewrap"><table id="paramtable"></table></div>
+
+  <h3 style="margin-top:20px">Relation verification experiment</h3>
+  <p class="prose">Check the map's arrows directly with random numbers. If the p-value of the Kolmogorov–Smirnov (KS) test is greater than 0.01, there is no basis to say the sample differs from the target distribution. For heavy-tailed cases like Cauchy, the p-value swings a lot from run to run.</p>
+  <div class="codebox"><button class="copy" data-copy="py-verify">Copy</button><pre id="py-verify">import numpy as np
+from scipy import stats
+rng = np.random.default_rng(42)
+N = 200_000
+
+# 1) ratio of two standard normals → Cauchy
+z1, z2 = rng.standard_normal((2, N))
+print("Z1/Z2 ~ Cauchy      ", stats.kstest(z1 / z2, "cauchy").pvalue)
+
+# 2) sum of 4 squared standard normals → χ²(4)
+q = (rng.standard_normal((N, 4)) ** 2).sum(axis=1)
+print("ΣZ² ~ χ²(4)         ", stats.kstest(q, "chi2", args=(4,)).pvalue)
+
+# 3) Z / √(χ²/ν) → t(ν),  t² → F(1, ν)
+c = rng.chisquare(9, N)
+t = rng.standard_normal(N) / np.sqrt(c / 9)
+print("t(9)                ", stats.kstest(t, "t", args=(9,)).pvalue)
+print("t² ~ F(1, 9)        ", stats.kstest(t**2, "f", args=(1, 9)).pvalue)
+
+# 4) difference of two exponentials → Laplace; absolute difference → exponential again
+e1, e2 = rng.exponential(1.0, (2, N))
+print("E1−E2 ~ Laplace     ", stats.kstest(e1 - e2, "laplace").pvalue)
+print("|E1−E2| ~ Exp       ", stats.kstest(np.abs(e1 - e2), "expon").pvalue)
+
+# 5) −ln U → exponential (inverse-transform sampling)
+u = rng.uniform(size=N)
+print("−ln U ~ Exp(1)      ", stats.kstest(-np.log(u), "expon").pvalue)
+
+# 6) gamma ratio → beta
+x, y = rng.gamma(2, 1, N), rng.gamma(5, 1, N)
+print("X/(X+Y) ~ Beta(2,5) ", stats.kstest(x / (x + y), "beta", args=(2, 5)).pvalue)
+
+# 7) binomial(1000, 0.004) ≈ Poisson(4): maximum pmf difference
+k = np.arange(15)
+gap = np.abs(stats.binom.pmf(k, 1000, 0.004) - stats.poisson.pmf(k, 4)).max()
+print("max |Bin − Poi|     ", gap)   # about 0.0004</pre></div>
+  <p class="prose" style="margin-top:8px;font-size:14px;color:var(--muted)">Run and checked with scipy 1.18.1. Only the Cauchy item came out low at p ≈ 0.03, and it varies a lot with other seeds.</p>
+</section>
+
+<section id="prompt" aria-labelledby="h-prompt">
+  <h2 id="h-prompt">How to write generative-AI prompts</h2>
+  <div class="prose">
+    <p>If you only ask "what distribution is this data?", AI reaches for the normal first. It is better to pick the distribution by <b>the story that generated the data</b> than by its shape. Write that story into the prompt first.</p>
+  </div>
+  <div class="steps">
+    <div class="step"><b>1 · Role and audience</b>Who will read the result (lecture material, report, code only)</div>
+    <div class="step"><b>2 · The generating story of the data</b>Counted or measured, units, range (non-negative? 0–1?), independent or not</div>
+    <div class="step"><b>3 · Candidates and reasons</b>Have it explain 2–3 candidates with their relations on the map</div>
+    <div class="step"><b>4 · Verification requests</b>Mean/variance comparison, QQ plot, AIC, scipy parameterization table first</div>
+    <div class="step"><b>5 · Output format</b>Separate code and interpretation, and set the length</div>
+  </div>
+  <div class="two">
+    <div>
+      <h3>Basic template</h3>
+      <div class="codebox prompt"><button class="copy" data-copy="pr-base">Copy</button><pre id="pr-base">You are a statistical analyst. The result will be read by [non-specialist managers / students].
+
+[Story of the data]
+- What: [daily call-center tickets / time until repair completion …]
+- Counted or measured: [integer counts / continuous time (minutes)]
+- Range: [non-negative, no upper bound]
+- Independence: [assume days are independent / there is a weekday effect]
+
+[Requests]
+1. Two to three candidate distributions, and why each fits the story above
+2. One line each on relations between candidates (special cases, limits)
+3. A scipy.stats parameter table first (especially whether scale = 1/λ)
+4. Fitting code, QQ plot, AIC comparison
+5. Conclusion in 3 lines, plus one alternative if the assumptions break
+
+Do not invent values you don't know; leave them as questions.</pre></div>
+    </div>
+    <div>
+      <h3>Lines that prevent common mistakes in advance</h3>
+      <ul class="uses">
+        <li>"Make a table showing whether exponential and gamma are using rate or scale."</li>
+        <li>"State whether the geometric distribution counts from 1 or from 0."</li>
+        <li>"Substitute the numbers of our problem into the meaning of hypergeom(M, n, N)'s arguments."</li>
+        <li>"Write lognorm with s = σ and scale = e^μ."</li>
+        <li>"If the mean and variance differ greatly, consider negative binomial instead of Poisson."</li>
+        <li>"If using the normal approximation, also state the conditions under which the approximation is fine (np ≥ 10, etc.)."</li>
+      </ul>
+      <p class="prose" style="font-size:14px">Each distribution card has a prompt example tailored to it. Prompt design in general continues in <a href="https://adminmrobo.github.io/generative-ai-prompt-strategy/">Generative AI prompt strategy notes</a>.</p>
+    </div>
+  </div>
+  <h3 style="margin-top:18px">Example for lecture preparation</h3>
+  <div class="codebox prompt"><button class="copy" data-copy="pr-lecture">Copy</button><pre id="pr-lecture">Make a 10-minute activity for an introductory statistics class.
+Topic: how the binomial distribution approaches Poisson and normal.
+- A table for n = 10, 50, 500 with p = 0.01 and p = 0.3
+- Four quiz items where students identify which approximation is better in each case (include answers and explanations)
+- Verification Python code (only scipy.stats binom, poisson, norm, within 20 lines)
+- Show the approximation conditions (np, n(1−p)) as numbers; do not ask students to memorize them</pre></div>
+</section>
+
+<section id="mine" aria-labelledby="h-mine">
+  <h2 id="h-mine">Related content I've written</h2>
+  <p class="prose">Collected below are which distributions each explanation page connects to. Press a distribution name and it is selected on the map.</p>
+  <div class="contentmap" id="contentmap"></div>
+</section>
+
+<!-- lab-kg:body -->
+<section class="kgx kgx-sec" id="kg"><div class="kgx-wrap">
+<h2>Knowledge index — look things up on this page</h2>
+<p class="kgx-sub">Gathers the concepts, methods, biological correspondences, claims, and open questions that appear on this page in one place. Search, click an item to see its neighbors, and use “Go to explanation” to return to the body text.</p>
+<div id="kg-mount"></div>
+</div></section>
+<section class="kgx kgx-sec" id="export"><div class="kgx-wrap">
+<h2>Ontology & bibliography package — take this page's knowledge with you</h2>
+<p class="kgx-sub">Download the knowledge index with sources as a file. Used for Zotero (BibTeX·RIS), Protégé (Turtle), Neo4j·Gephi (CSV), and merging multiple pages (kg.json).</p>
+<div id="export-mount"></div>
+</div></section>
+<script type="application/json" id="kg-raw">{"version": "1.0", "page": "dictionary", "nodes": [{"id": "lab:concept/vector-2d", "type": "Concept", "label": {"ko": "화살표(벡터)", "en": "Vector"}, "page": "dictionary", "anchor": "#h-notes", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats", "geom", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "자리가 아닌 이동. 같은 자리끼리 더한다.", "en": "Movement, not position. Add matching components."}}, {"id": "lab:concept/pmf", "type": "Concept", "label": {"ko": "확률질량함수", "en": "PMF"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/distributions", "type": "Concept", "label": {"ko": "확률분포(정규·포아송·지수·균등·이항)", "en": "Probability distributions"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["math", "stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "데이터 모양의 이름표. 확률 = 넓이", "en": "A label for the shape of the data. Probability = area"}}, {"id": "lab:concept/independence", "type": "Concept", "label": {"ko": "독립", "en": "Independence"}, "page": "dictionary", "anchor": "#reltable", "level": 1, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/cdf", "type": "Concept", "label": {"ko": "누적분포함수", "en": "CDF"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:concept/p-value", "type": "Concept", "label": {"ko": "p값", "en": "p-value"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "explained", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.", "en": "The probability of a result this extreme or more, assuming no difference. It is not the probability that the hypothesis is true."}}, {"id": "lab:concept/norm", "type": "Concept", "label": {"ko": "길이(노름)", "en": "Norm"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "피타고라스로 잰 화살표 길이", "en": "The length of an arrow measured by the Pythagorean theorem"}}, {"id": "lab:concept/pdf", "type": "Concept", "label": {"ko": "확률밀도함수", "en": "PDF"}, "page": "dictionary", "anchor": "#h-py", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats"], "match": [], "auto": "autokg-2026-11-24"}, {"id": "lab:method/qq-plot", "type": "Method", "label": {"ko": "QQ 플롯", "en": "Quantile-Quantile plot"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["data", "stats", "ai"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.", "en": "Does my data follow the normal (or reference) distribution? If the points lie on the diagonal, the data resembles the reference distribution."}}, {"id": "lab:concept/variance", "type": "Concept", "label": {"ko": "분산", "en": "variance"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "math", "econ"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.", "en": "How widely values spread around the mean. The share of variance captured by principal components gauges how much information is kept."}}, {"id": "lab:concept/mean", "type": "Concept", "label": {"ko": "평균", "en": "mean"}, "page": "dictionary", "anchor": "#h-prompt", "level": 2, "status": "known", "confidence": "medium", "coverage": "mentioned", "domain": ["stats", "fin"], "match": [], "auto": "autokg-2026-11-24", "definition": {"ko": "모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.", "en": "Sum of all values divided by their count. Indicates the center of the data."}}, {"id": "lab:topic/vectors-geometry", "type": "Topic", "label": {"ko": "벡터와 내적의 기하", "en": "Vectors and the geometry of inner products"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["geom"], "match": []}, {"id": "lab:topic/discrete-distributions", "type": "Topic", "label": {"ko": "이산분포", "en": "Discrete distributions"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/distribution-family-map", "type": "Topic", "label": {"ko": "분포 사이의 관계", "en": "Relationships among distributions"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/independence", "type": "Topic", "label": {"ko": "독립", "en": "Independence"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/continuous-distributions", "type": "Topic", "label": {"ko": "연속분포", "en": "Continuous distributions"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/p-value", "type": "Topic", "label": {"ko": "p값", "en": "p-value"}, "page": "dictionary", "anchor": "#kg", "level": 2, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/normed-spaces", "type": "Topic", "label": {"ko": "노름공간과 거리", "en": "Normed spaces and metrics"}, "page": "dictionary", "anchor": "#kg", "level": 3, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["math"], "match": []}, {"id": "lab:topic/probability-statistics", "type": "Topic", "label": {"ko": "확률·통계", "en": "Probability and statistics"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["ai"], "match": []}, {"id": "lab:topic/dispersion", "type": "Topic", "label": {"ko": "퍼짐", "en": "Measures of dispersion"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}, {"id": "lab:topic/central-tendency", "type": "Topic", "label": {"ko": "대표값", "en": "Measures of central tendency"}, "page": "dictionary", "anchor": "#kg", "level": 1, "status": "known", "confidence": "high", "coverage": "mentioned", "domain": ["stats"], "match": []}], "edges": [{"s": "lab:concept/vector-2d", "p": "lab:broader", "o": "lab:topic/vectors-geometry", "anchor": "#h-notes", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:broader", "o": "lab:topic/discrete-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/distributions", "p": "lab:broader", "o": "lab:topic/distribution-family-map", "anchor": "#kg", "confidence": "medium"}, {"s": "lab:concept/independence", "p": "lab:broader", "o": "lab:topic/independence", "anchor": "#reltable", "confidence": "medium"}, {"s": "lab:concept/cdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/p-value", "p": "lab:broader", "o": "lab:topic/p-value", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/norm", "p": "lab:broader", "o": "lab:topic/normed-spaces", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:concept/pdf", "p": "lab:broader", "o": "lab:topic/continuous-distributions", "anchor": "#h-py", "confidence": "medium"}, {"s": "lab:method/qq-plot", "p": "lab:broader", "o": "lab:topic/probability-statistics", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/variance", "p": "lab:broader", "o": "lab:topic/dispersion", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/mean", "p": "lab:broader", "o": "lab:topic/central-tendency", "anchor": "#h-prompt", "confidence": "medium"}, {"s": "lab:concept/pmf", "p": "lab:prerequisiteOf", "o": "lab:concept/pdf", "anchor": "#h-py", "confidence": "medium", "note": "다른 해설 페이지에서 확인된 관계"}]}</script>
+<script type="application/ld+json" id="kg-ld">{"@context":{"@vocab":"urn:lab:","lab":"urn:lab:","skos":"http://www.w3.org/2004/02/skos/core#","schema":"https://schema.org/","dct":"http://purl.org/dc/terms/","prov":"http://www.w3.org/ns/prov#","rdfs":"http://www.w3.org/2000/01/rdf-schema#"},"@graph":[{"@id":"urn:lab:page/01","@type":["schema:LearningResource","schema:WebPage"],"schema:name":"확률분포 딕셔너리","schema:dateCreated":"2026-11-24","schema:version":"1.1","dct:isPartOf":"확률분포 딕셔너리와 분포표 연구실","schema:about":[{"@id":"lab:concept/vector-2d"},{"@id":"lab:concept/pmf"},{"@id":"lab:concept/distributions"},{"@id":"lab:concept/independence"},{"@id":"lab:concept/cdf"}],"schema:educationalLevel":"입문~중급","dct:source":[]},{"@id":"lab:concept/vector-2d","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"화살표(벡터)","@language":"ko"},{"@value":"Vector","@language":"en"}],"skos:definition":[{"@value":"자리가 아닌 이동. 같은 자리끼리 더한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-notes","lab:broader":[{"@id":"lab:topic/vectors-geometry"}],"skos:broader":[{"@id":"lab:topic/vectors-geometry"}]},{"@id":"lab:concept/pmf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률질량함수","@language":"ko"},{"@value":"PMF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/discrete-distributions"}],"skos:broader":[{"@id":"lab:topic/discrete-distributions"}],"lab:prerequisiteOf":[{"@id":"lab:concept/pdf"}]},{"@id":"lab:concept/distributions","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률분포(정규·포아송·지수·균등·이항)","@language":"ko"},{"@value":"Probability distributions","@language":"en"}],"skos:definition":[{"@value":"데이터 모양의 이름표. 확률 = 넓이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#kg","lab:broader":[{"@id":"lab:topic/distribution-family-map"}],"skos:broader":[{"@id":"lab:topic/distribution-family-map"}]},{"@id":"lab:concept/independence","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#reltable","lab:broader":[{"@id":"lab:topic/independence"}],"skos:broader":[{"@id":"lab:topic/independence"}]},{"@id":"lab:concept/cdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"누적분포함수","@language":"ko"},{"@value":"CDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:concept/p-value","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"skos:definition":[{"@value":"차이가 없다고 가정할 때 이만큼 또는 더 극단적인 결과가 나올 확률. 가설이 참일 확률이 아님.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"explained","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/p-value"}],"skos:broader":[{"@id":"lab:topic/p-value"}]},{"@id":"lab:concept/norm","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"길이(노름)","@language":"ko"},{"@value":"Norm","@language":"en"}],"skos:definition":[{"@value":"피타고라스로 잰 화살표 길이","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/normed-spaces"}],"skos:broader":[{"@id":"lab:topic/normed-spaces"}]},{"@id":"lab:concept/pdf","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"확률밀도함수","@language":"ko"},{"@value":"PDF","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-py","lab:broader":[{"@id":"lab:topic/continuous-distributions"}],"skos:broader":[{"@id":"lab:topic/continuous-distributions"}]},{"@id":"lab:method/qq-plot","@type":["lab:Method","skos:Concept"],"skos:prefLabel":[{"@value":"QQ 플롯","@language":"ko"},{"@value":"Quantile-Quantile plot","@language":"en"}],"skos:definition":[{"@value":"내 데이터가 정규분포(또는 기준 분포)를 따르나? 점이 대각선 위에 있으면 기준 분포와 닮았습니다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/probability-statistics"}],"skos:broader":[{"@id":"lab:topic/probability-statistics"}]},{"@id":"lab:concept/variance","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"분산","@language":"ko"},{"@value":"variance","@language":"en"}],"skos:definition":[{"@value":"값이 평균에서 흩어진 정도. 주성분이 담은 분산의 몫으로 정보량을 가늠한다.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/dispersion"}],"skos:broader":[{"@id":"lab:topic/dispersion"}]},{"@id":"lab:concept/mean","@type":["lab:Concept","skos:Concept"],"skos:prefLabel":[{"@value":"평균","@language":"ko"},{"@value":"mean","@language":"en"}],"skos:definition":[{"@value":"모든 값을 더해 개수로 나눈 값. 데이터의 가운데를 나타냄.","@language":"ko"}],"lab:level":2,"lab:status":"known","lab:confidence":"medium","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#h-prompt","lab:broader":[{"@id":"lab:topic/central-tendency"}],"skos:broader":[{"@id":"lab:topic/central-tendency"}]},{"@id":"lab:topic/vectors-geometry","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"벡터와 내적의 기하","@language":"ko"},{"@value":"Vectors and the geometry of inner products","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/discrete-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"이산분포","@language":"ko"},{"@value":"Discrete distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/distribution-family-map","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"분포 사이의 관계","@language":"ko"},{"@value":"Relationships among distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/independence","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"독립","@language":"ko"},{"@value":"Independence","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/continuous-distributions","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"연속분포","@language":"ko"},{"@value":"Continuous distributions","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/p-value","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"p값","@language":"ko"},{"@value":"p-value","@language":"en"}],"lab:level":2,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/normed-spaces","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"노름공간과 거리","@language":"ko"},{"@value":"Normed spaces and metrics","@language":"en"}],"lab:level":3,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/probability-statistics","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"확률·통계","@language":"ko"},{"@value":"Probability and statistics","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/dispersion","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"퍼짐","@language":"ko"},{"@value":"Measures of dispersion","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"},{"@id":"lab:topic/central-tendency","@type":["lab:Topic","skos:Concept"],"skos:prefLabel":[{"@value":"대표값","@language":"ko"},{"@value":"Measures of central tendency","@language":"en"}],"lab:level":1,"lab:status":"known","lab:confidence":"high","lab:coverage":"mentioned","lab:page":"dictionary","lab:anchor":"#kg"}]}</script>
+<script type="application/json" id="refs-csl">[]</script>
+<script type="application/json" id="page-meta">{"title": "Probability distribution dictionary", "number": "01", "series": "Probability Distribution Dictionary and Distribution Table Lab", "date": "2026-11-24", "version": "1.1", "creator": [{"name": "안상선", "role": "author"}], "contributor": [{"name": "AI 보조 제작", "role": "assistant"}], "about": ["lab:concept/vector-2d", "lab:concept/pmf", "lab:concept/distributions", "lab:concept/independence", "lab:concept/cdf"], "basedOn": [], "educationalLevel": "입문~중급", "license": "", "url": "https://adminmrobo.github.io/probability_distribution_dictionary/dictionary.html", "registry": "KG_00_registry 0.3", "seeAlso": "", "suggestedCitation": "Ahn Sangsun (2026). Probability distribution dictionary. Probability distribution dictionary and distribution table lab, v1.1.", "title_ko": "확률분포 딕셔너리", "series_ko": "확률분포 딕셔너리와 분포표 연구실", "suggestedCitation_ko": "안상선 (2026). 확률분포 딕셔너리. 확률분포 딕셔너리와 분포표 연구실, v1.1.", "language": ["en"], "translationOf": "dictionary.html"}</script>
+<!-- /lab-kg:body -->
+<footer>
+  <div>Source diagram: the infographic "How Probability Distributions Are Connected" (matharium). The relations were reorganized from it, and the Student's t distribution and several other relations were added.</div>
+  <div style="margin-top:6px"><a href="tables.html">Next: Lab for reading distribution tables (Ch.1 Z · Ch.2 t · Ch.3 chi-square · Ch.4 F · Appendix degrees of freedom · Pitfalls of interpretation)</a></div>
+  <div style="margin-top:6px">Written by Ahn Sangsun (CEO, M-Robo Inc.) · <a href="https://adminmrobo.github.io/who_am_i/who_am_i.html">About the author</a></div>
+</footer>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+(function(){
+"use strict";
+/* ---------- math ---------- */
+const LG=[0.99999999999980993,676.5203681218851,-1259.1392167224028,771.32342877765313,-176.61502916214059,12.507343278686905,-0.13857109526572012,9.9843695780195716e-6,1.5056327351493116e-7];
+function lgam(x){ if(x<0.5) return Math.log(Math.PI/Math.abs(Math.sin(Math.PI*x)))-lgam(1-x); x-=1; let a=LG[0]; const t=x+7.5; for(let i=1;i<9;i++) a+=LG[i]/(x+i); return 0.5*Math.log(2*Math.PI)+(x+0.5)*Math.log(t)-t+Math.log(a); }
+const lbeta=(a,b)=>lgam(a)+lgam(b)-lgam(a+b);
+const lch=(n,k)=>(k<0||k>n)?-Infinity:lgam(n+1)-lgam(k+1)-lgam(n-k+1);
+const E=Math.exp, LN=Math.log, SQ=Math.sqrt, PI=Math.PI;
+const nrm=(x,m,s)=>E(-((x-m)**2)/(2*s*s))/(s*SQ(2*PI));
+const tpdf=(x,v)=>E(lgam((v+1)/2)-lgam(v/2))/SQ(v*PI)*Math.pow(1+x*x/v,-(v+1)/2);
+const gpdf=(x,r,l)=>x<=0?0:E(r*LN(l)+(r-1)*LN(x)-l*x-lgam(r));
+function irwinMean(m,n){ const s=m*n; let tot=0; for(let k=0;k<=n;k++){ const d=s-k; tot+=((k%2)?-1:1)*E(lch(n,k))*Math.pow(d,n-1)*Math.sign(d);} return n*tot/(2*E(lgam(n))); }
+
+/* ---------- content links ---------- */
+const G="https://adminmrobo.github.io/";
+const C={
+  ch03:[G+"statistics_note_ch03_discrete-probability-distribution/1-1_discrete_distributions.html","Statistics notes Ch.3 · Discrete probability distributions","statistics_note_ch03"],
+  ch03b:[G+"statistics_note_ch03_discrete-probability-distribution/1-2_pmf_pdf.html","Statistics notes Ch.3 · Probability mass and density functions","statistics_note_ch03"],
+  normal:[G+"statistics_note_ch04_statistical-estimation/2-2_normal_distribution.html","Statistics notes Ch.4 · Normal distribution","statistics_note_ch04"],
+  tcf:[G+"statistics_note_ch04_statistical-estimation/2-3_t_chi_f.html","Statistics notes Ch.4 · t, chi-square, F","statistics_note_ch04"],
+  samp:[G+"statistics_note_ch04_statistical-estimation/2-4_sampling_distribution.html","Statistics notes Ch.4 · Sampling distributions","statistics_note_ch04"],
+  dof:[G+"statistics_note_ch04_statistical-estimation/2-5_degrees_of_freedom.html","Statistics notes Ch.4 · Degrees of freedom","statistics_note_ch04"],
+  beer:[G+"statistics_note_ch04_statistical-estimation/2-7_beer_yeast_t.html","Statistics notes Ch.4 · Brewer's yeast and t","statistics_note_ch04"],
+  hyp:[G+"statistics_note_ch05_hypothesis-testing/3-1_hypothesis_testing.html","Statistics notes Ch.5 · Hypothesis testing","statistics_note_ch05"],
+  two:[G+"statistics_note_ch05_hypothesis-testing/3-4_two_sample_tests.html","Statistics notes Ch.5 · Two-sample tests","statistics_note_ch05"],
+  anova:[G+"statistics_note_ch05_hypothesis-testing/3-5_anova.html","Statistics notes Ch.5 · ANOVA","statistics_note_ch05"],
+  bprob:[G+"bayesian-statistics-for-data-scientists/02_probability.html","Bayesian statistics · Probability","bayesian-statistics"],
+  bthink:[G+"bayesian-statistics-for-data-scientists/03_bayesian_thinking.html","Bayesian statistics · Bayesian thinking","bayesian-statistics"],
+  ab:[G+"bayesian-statistics-for-data-scientists/04_ab_test.html","Bayesian statistics · A/B testing","bayesian-statistics"],
+  mc:[G+"bayesian-statistics-for-data-scientists/08_monte_carlo.html","Bayesian statistics · Monte Carlo","bayesian-statistics"],
+  risk:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-3_risk-measures.html","Doctoral thesis commentary Ch.1 · Measuring risk","my_article_00"],
+  garch:[G+"my_article_00_Korean_stockmarket_volatility_study/ch1/1-5_arch-garch.html","Doctoral thesis commentary Ch.1 · ARCH and GARCH","my_article_00"],
+  btc:[G+"my_article_01_bitcoin_price_analytics/crypto_info_efficiency.html","Informational efficiency of crypto assets","my_article_01"],
+  poll:[G+"my_article_08_poll_reweighting_lab/X1_poll_reweighting.html","Bias correction for opinion polls","my_article_08"],
+  claim:[G+"insurtech__case_classification_model_01/1_claim_question.html","Insurtech classification case · Whether a claim is filed","insurtech_classification"],
+  charge:[G+"insurtech__case_regreesion_model_01/1_charges_question.html","Insurtech regression case · Premiums","insurtech_regression"],
+  anomaly:[G+"Anomaly_detection_tatics/","Anomaly detection tactics","Anomaly_detection"],
+  markov:[G+"markov_player/markov_player.html","A player's next move (Markov)","markov_player"],
+  ridge:[G+"Regression_ridge_lasso/RG_ridge_lasso.html","Ridge and lasso","Regression_ridge_lasso"],
+  ts:[G+"timeseries-trilogy/1_3_arima14.html","Time series trilogy · ARIMA","timeseries-trilogy"],
+  prompt:[G+"generative-ai-prompt-strategy/","Generative AI usage strategy","generative-ai-prompt-strategy"]
+};
+
+/* ---------- families ---------- */
+const FAM={
+  count:{ko:"Discrete counts",v:"--f-count"},
+  normal:{ko:"Normal family",v:"--f-normal"},
+  wait:{ko:"Positive values · waiting times",v:"--f-wait"},
+  unit:{ko:"Interval 0 to 1",v:"--f-unit"},
+  test:{ko:"Test statistics",v:"--f-test"},
+  tail:{ko:"Heavy tails",v:"--f-tail"}
+};
+
+/* ---------- distributions ---------- */
+const D=[
+{id:"bernoulli",ko:"Bernoulli",en:"Bernoulli",sym:"Bernoulli(p)",fam:"count",pos:[-8.3,4,3],
+ short:"A single yes/no",story:"Flip a coin once: success is 1, failure is 0. The building block of all discrete count distributions.",
+ sup:"{0, 1}",f:"P(X=1)=p, P(X=0)=1−p",mean:"p",vr:"p(1−p)",
+ uses:["0/1 outcomes such as clicks, purchases, claims","Target variable of logistic regression","One user's result in an A/B test","Dropout: a mask that turns neurons off with probability p"],
+ py:`X = stats.bernoulli(p=0.3)
+X.pmf([0, 1])                 # [0.7, 0.3]
+X.rvs(size=10, random_state=0)`,
+ pr:`I'll give you data with an insurance claim filed (0/1). Treat it as Bernoulli and create\n1) the overall claim probability p with a 95% confidence interval\n2) a table comparing p across age groups\n3) scipy.stats code\n4) a 3-line summary for non-specialists\nIf p is below 0.05, also note caveats for imbalanced data.`,
+ links:["ch03","claim"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6,0.7,0.8,0.9],xr:[0,1],disc:true,fn:(k,p)=>k===1?p:(k===0?1-p:0)}},
+
+{id:"binomial",ko:"Binomial",en:"Binomial",sym:"Bin(n, p)",fam:"count",pos:[2,3.5,3],
+ short:"Number of successes in n trials",story:"Repeat Bernoulli trials n times independently and count the successes. Both the Poisson and normal approximations start here.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·pᵏ(1−p)ⁿ⁻ᵏ",mean:"np",vr:"np(1−p)",
+ uses:["Defective items in a lot","Number of poll respondents in favor","Conversion rate test (proportion test)"],
+ py:`X = stats.binom(n=10, p=0.3)\nX.pmf(3), X.cdf(3)\nstats.binomtest(k=37, n=100, p=0.3)        # exact binomial test\n# Limit: large n and small p approximate Poisson\nstats.binom(1000, 0.004).pmf(4), stats.poisson(4).pmf(4)`,
+ pr:`A poll of 1,000 people found 412 in favor. Using the binomial distribution, please give me:\n1) the 95% confidence interval for the proportion in favor, both with the exact method (Clopper-Pearson) and with the normal approximation\n2) an explanation, in terms of n and p, of when the two methods diverge\n3) scipy code\nAlso add one paragraph on what correction is needed if the sample's gender and age proportions differ from the population.`,
+ links:["ch03","poll","ab"],
+ sw:{lab:"n (p=0.3)",vals:[5,10,15,20,30,40,50],xr:[0,30],disc:true,fn:(k,n)=>k>n?0:E(lch(n,k)+k*LN(0.3)+(n-k)*LN(0.7))}},
+
+{id:"geometric",ko:"Geometric",en:"Geometric",sym:"Geom(p)",fam:"count",pos:[-7.8,7.2,3],
+ short:"Number of trials until the first success",story:"How many tosses until the first success. Having already failed says nothing about the future: this is the memoryless distribution.",
+ sup:"{1, 2, …}",f:"P(X=k)=(1−p)ᵏ⁻¹p",mean:"1/p",vr:"(1−p)/p²",
+ uses:["Number of visits until the first purchase","Number of network retransmissions","Number of game rounds until a player quits"],
+ py:`X = stats.geom(p=0.3)          # scipy also counts from 1 (number of trials)\nX.pmf(1)                         # 0.3\nX.mean()                         # 1/p = 3.33`,
+ pr:`I have data on how many visits app users made before their first payment. Using the geometric distribution,\n1) estimate p and "the probability of paying within 5 visits"\n2) how to check whether the memoryless assumption holds (table of payment rate by visit number)\n3) if it doesn't hold, alternatives such as negative binomial or discrete Weibull\nExplain with scipy code. First state whether counting starts at 1 or 0.`,
+ links:["ch03","markov"],
+ sw:{lab:"p",vals:[0.1,0.2,0.3,0.4,0.5,0.6],xr:[1,15],disc:true,fn:(k,p)=>k<1?0:Math.pow(1-p,k-1)*p}},
+
+{id:"negbin",ko:"Negative binomial",en:"Negative binomial",sym:"NB(r, p)",fam:"count",pos:[-2.5,7,3],
+ short:"Number of failures until the r-th success",story:"A sum of r geometric variables. In practice it is used more often than Poisson for count data whose variance exceeds the mean (overdispersion).",
+ sup:"{0, 1, 2, …} (number of failures)",f:"P(X=k)=C(k+r−1,k)·pʳ(1−p)ᵏ",mean:"r(1−p)/p",vr:"r(1−p)/p²",
+ uses:["Overdispersed counts: insurance claims, defects, accidents","Gene expression counts (RNA-seq)","Number of purchases per customer"],
+ py:`X = stats.nbinom(n=5, p=0.5)    # n = r, counts failures\nX.pmf(0)                          # 0.5**5 = 0.03125\n# converting from mean μ and variance v: p = μ/v, r = μ²/(v−μ)\nmu, v = 4.0, 9.0\nstats.nbinom(n=mu**2/(v-mu), p=mu/v).mean()   # 4.0`,
+ pr:`Monthly customer complaint counts have mean 4 and variance 9.\n1) explain, using mean and variance, why Poisson does not fit\n2) compute the negative binomial parameters (r, p) under the scipy.stats.nbinom convention\n3) AIC comparison code for Poisson vs negative binomial\n4) the result in 3 lines for the operations manager\nAlso verify in a table that scipy's nbinom counts failures.`,
+ links:["ch03"],
+ sw:{lab:"r (p=0.5)",vals:[1,2,3,5,7,10],xr:[0,25],disc:true,fn:(k,r)=>E(lch(k+r-1,k)+r*LN(0.5)+k*LN(0.5))}},
+
+{id:"betabinom",ko:"Beta-binomial",en:"Beta-binomial",sym:"BetaBin(n, α, β)",fam:"count",pos:[2.5,7,3],
+ short:"A binomial whose probability fluctuates",story:"The number of successes when the success probability p differs between people or stores and those differences follow a beta distribution. It is more dispersed than the binomial.",
+ sup:"{0, 1, …, n}",f:"P(X=k)=C(n,k)·B(k+α, n−k+β)/B(α, β)",mean:"nα/(α+β)",vr:"nαβ(α+β+n)/[(α+β)²(α+β+1)]",
+ uses:["Conversion-rate differences across stores or ads","Predictive distribution in Bayesian A/B testing","Overdispersed proportions such as batting averages by player"],
+ py:`X = stats.betabinom(n=10, a=2, b=3)\nX.pmf(4), X.mean()\nstats.betabinom(10, 1, 1).pmf([0, 5, 10])   # α=β=1 → uniform over 0–10`,
+ pr:`I have visitor counts and buyer counts for 30 stores.\n1) compare binomial vs beta-binomial to see whether the purchase-rate differences across stores are chance\n2) estimate α and β (both by the method of moments and maximum likelihood)\n3) a prediction interval for buyers when a new store has 200 visitors\nShow it with scipy.stats.betabinom code.`,
+ links:["ab","bthink"],
+ sw:{lab:"α = β (n=10)",vals:[0.5,1,2,4,8,20],xr:[0,10],disc:true,fn:(k,a)=>E(lch(10,k)+lbeta(k+a,10-k+a)-lbeta(a,a))}},
+
+{id:"discunif",ko:"Discrete uniform",en:"Discrete uniform",sym:"DU{1, …, n}",fam:"count",pos:[7.5,7,3],
+ short:"Equal probability, like a die",story:"n values each have probability 1/n. The basis of random draws and random assignment.",
+ sup:"{1, …, n}",f:"P(X=k)=1/n",mean:"(n+1)/2",vr:"(n²−1)/12",
+ uses:["Random draws and random assignment","Index sampling in the bootstrap","Null hypothesis of a fairness test"],
+ py:`X = stats.randint(1, 7)       # 1~6 (end value 7 excluded)\nX.pmf(3), X.mean()             # 1/6, 3.5\nnp.random.default_rng(0).integers(1, 7, size=10)`,
+ pr:`I have a table of 600 die rolls. Using a discrete uniform as the null hypothesis, please:\n1) Run a chi-square goodness-of-fit test (scipy.stats.chisquare)\n2) Build a residual table showing which face came up more often than expected\n3) Simulate power: if one face has probability 1/5, can 600 rolls detect it?\nPlease give the code.`,
+ links:["ch03b"],
+ sw:{lab:"n",vals:[2,3,4,6,8,10],xr:[1,10],disc:true,fn:(k,n)=>(k>=1&&k<=n)?1/n:0}},
+
+{id:"poisson",ko:"Poisson",en:"Poisson",sym:"Poisson(λ)",fam:"count",pos:[-3.8,2.6,3],
+ short:"Number of rare events per unit time",story:"The count of rare events scattered over a wide time or space. Mean and variance are both λ. The gaps between events follow an exponential distribution.",
+ sup:"{0, 1, 2, …}",f:"P(X=k)=e^(−λ)·λᵏ/k!",mean:"λ",vr:"λ",
+ uses:["Hourly call, order, or claim counts","Web traffic, server error counts","Baseline for anomaly detection (sudden spikes in counts)"],
+ py:`X = stats.poisson(mu=4)\nX.pmf(2), X.sf(9)             # P(X>9): probability of 10+ in a day\ncounts = X.rvs(365, random_state=0)\ncounts.mean(), counts.var()   # these should be close if Poisson`,
+ pr:`I have a CSV of 365 days of claim counts (date, claims). Using Poisson:\n1) Compare mean and variance to judge overdispersion\n2) Fit a Poisson regression with day-of-week effects (statsmodels GLM)\n3) If overdispersed, compare a negative binomial alternative by AIC\n4) How many days a year will have 15 or more claims?\nPlease separate the code from the interpretation.`,
+ links:["ch03","anomaly"],
+ sw:{lab:"λ",vals:[1,2,4,7,10,15],xr:[0,30],disc:true,fn:(k,l)=>E(k*LN(l)-l-lgam(k+1))}},
+
+{id:"hypergeom",ko:"Hypergeometric",en:"Hypergeometric",sym:"HG(N, K, n)",fam:"count",pos:[7.5,4,3],
+ short:"Sampling without replacement",story:"The number of successes when drawing n items without replacement from a box of N items containing K successes. As the box gets large, it approaches the binomial.",
+ sup:"max(0, n−N+K) ~ min(n, K)",f:"P(X=k)=C(K,k)·C(N−K,n−k)/C(N,n)",mean:"nK/N",vr:"n(K/N)(1−K/N)(N−n)/(N−1)",
+ uses:["Lot acceptance sampling","Fisher's exact test","Gene set enrichment analysis"],
+ py:`# scipy order: M = total N, n = number of successes K, N = draws n  <- watch the names\nX = stats.hypergeom(M=50, n=20, N=10)\nX.pmf(4), X.mean()             # mean 10*20/50 = 4\nstats.fisher_exact([[8, 2], [1, 5]])`,
+ pr:`From a lot of 500 parts, I draw 20 without replacement and inspect them. The lot passes if there are 2 or fewer defectives.\n1) Acceptance probability at lot defect rates of 1%, 3%, 5%, and 10% (OC curve)\n2) A table of how far this differs from the binomial approximation\n3) scipy.stats.hypergeom code: show the line with M, n, N filled in with our numbers.`,
+ links:["ch03","poll"],
+ sw:{lab:"Number of draws n (N=50, K=20)",vals:[2,5,10,15,20,30],xr:[0,20],disc:true,fn:(k,n)=>{const N=50,K=20;if(k<Math.max(0,n-(N-K))||k>Math.min(n,K))return 0;return E(lch(K,k)+lch(N-K,n-k)-lch(N,n));}}},
+
+{id:"normal",ko:"Normal",en:"Normal",sym:"N(μ, σ²)",fam:"normal",pos:[-2,0,0],
+ short:"Sum of small factors, bell shape",story:"When many small factors add together, the result approaches a bell shape regardless of the original distribution (central limit theorem). That is why most limiting arrows converge here.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(σ√(2π))·e^(−(x−μ)²/(2σ²))",mean:"μ",vr:"σ²",
+ uses:["Measurement error, regression residuals","Confidence interval for a mean","z-score anomaly detection","Ridge regression prior (L2)","Gaussian processes, weight initialization (He and Xavier normal)"],
+ py:`X = stats.norm(loc=170, scale=6)   # scale is the standard deviation sigma (not variance)\nX.cdf(180) - X.cdf(160)            # proportion between 160 and 180\nX.ppf([0.025, 0.975])\nstats.shapiro(data)                  # normality test\nstats.probplot(data, dist="norm")    # QQ plot coordinates`,
+ pr:`I have 2,000 sensor readings and want to check the normality assumption.\n1) code for a histogram with a normal curve and a QQ plot\n2) interpreting the Shapiro and Anderson test results (include the point that with a large sample even small differences come out significant)\n3) if the tails are heavy, compare with a fit to the t distribution\n4) the expected versus actual count of values beyond 3σ when treating them as outliers\nAlso add a comment in the code noting that scale is the standard deviation.`,
+ links:["normal","samp","anomaly","ridge","ts"],
+ sw:{lab:"σ",vals:[0.5,0.75,1,1.5,2,3],xr:[-6,6],disc:false,fn:(x,s)=>nrm(x,0,s)}},
+
+{id:"stdnormal",ko:"Standard normal",en:"Standard normal",sym:"Z ~ N(0, 1)",fam:"test",pos:[-6,-3.5,-3],
+ short:"Standardized normal, the building block of tests",story:"Subtract the mean from a normal variable and divide by its standard deviation to get the standard normal. Chi-square, t, F, and Cauchy are all built from Z.",
+ sup:"(−∞, ∞)",f:"φ(z)=e^(−z²/2)/√(2π)",mean:"0",vr:"1",
+ uses:["z-tests, proportion tests","Comparing standardized scores","Quantiles 1.645, 1.96, 2.576","Noise in diffusion models and VAEs, reparameterization X = μ + σZ"],
+ py:`Z = stats.norm()                # loc=0, scale=1\nZ.ppf(0.975)                     # 1.959964\n2 * Z.sf(2.3)                    # two-sided p-value\nstats.zscore(data)               # standardize the data`,
+ pr:`Two classes have test scores with different means and standard deviations.\n1) Convert each student's score to a z-score and compare across classes\n2) Compute the raw score that marks the top 5% in each class\n3) One-sided and two-sided p-values when z = 2.3\nPlease give scipy.stats.norm code and an explanation a non-specialist can follow.`,
+ links:["normal","hyp"],
+ sw:{lab:"t(ν) approaches Z",vals:[1,2,4,8,16,64],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"lognormal",ko:"Lognormal",en:"Lognormal",sym:"LogN(μ, σ²)",fam:"wait",pos:[-8,0,0],
+ short:"Quantities that grow by multiplication",story:"A quantity that grows by multiplying several ratios becomes normal after taking logs. It has a long right tail and is always positive.",
+ sup:"(0, ∞)",f:"f(y)=1/(yσ√(2π))·e^(−(ln y−μ)²/(2σ²))",mean:"e^(μ+σ²/2)",vr:"(e^(σ²)−1)·e^(2μ+σ²)",
+ uses:["Stock prices (geometric Brownian motion)","Income, insurance payouts, real estate prices","Web response times"],
+ py:`mu, sigma = 0.0, 0.6\nY = stats.lognorm(s=sigma, scale=np.exp(mu))   # s = sigma, scale = e^mu\nY.mean(), Y.median()                          # mean > median\ns, loc, scale = stats.lognorm.fit(data, floc=0)\nnp.log(scale)                                  # estimate of mu`,
+ pr:`I have insurance payout data (positive, long right tail).\n1) Fit lognormal, gamma, and Weibull candidates and compare by AIC and QQ plot\n2) The 99th percentile payout for each candidate\n3) First, a table showing how scipy lognorm's s and scale map to mu and sigma\nAlso explain the difference between the mean and the median.`,
+ links:["risk","btc","charge"],
+ sw:{lab:"σ (μ=0)",vals:[0.25,0.4,0.6,0.8,1,1.3],xr:[0.001,5],disc:false,fn:(y,s)=>y<=0?0:E(-((LN(y))**2)/(2*s*s))/(y*s*SQ(2*PI))}},
+
+{id:"beta",ko:"Beta",en:"Beta",sym:"Beta(α, β)",fam:"unit",pos:[3.5,0,0],
+ short:"Probability of a probability",story:"A distribution over values between 0 and 1. Think of it as belief after α−1 successes and β−1 failures. Beta updates directly when you observe binomial data.",
+ sup:"(0, 1)",f:"f(x)=x^(α−1)(1−x)^(β−1)/B(α, β)",mean:"α/(α+β)",vr:"αβ/[(α+β)²(α+β+1)]",
+ uses:["Bayesian A/B test prior and posterior distributions","Thompson sampling (bandits)","Proportion and share data, duration estimation (PERT)"],
+ py:`prior = stats.beta(a=1, b=1)                 # uniform prior\npost = stats.beta(a=1 + 37, b=1 + 63)          # 37 conversions out of 100\npost.mean(), post.interval(0.95)\n# probability that B beats A\nrng = np.random.default_rng(0)\n(stats.beta(1+45, 1+55).rvs(10**5, random_state=rng) >\n post.rvs(10**5, random_state=rng)).mean()`,
+ pr:`A: 37 of 1,000 converted. B: 45 of 1,000 converted. Using a Bayesian approach, please:\n1) give the posterior distributions for both options with a uniform prior Beta(1,1)\n2) the probability that B beats A and the expected loss\n3) say whether the conclusion changes if the prior is switched to Beta(2,50)\nShow this with scipy code and graphs, and also show the frequentist proportion test results side by side.`,
+ links:["bthink","ab"],
+ sw:{lab:"α (β=3)",vals:[0.5,1,2,3,5,8],xr:[0.001,0.999],disc:false,fn:(x,a)=>E((a-1)*LN(x)+2*LN(1-x)-lbeta(a,3))}},
+
+{id:"uniform",ko:"Uniform",en:"Uniform",sym:"U(0, 1)",fam:"unit",pos:[8,0,0],
+ short:"The starting point for all random numbers",story:"Equally likely anywhere between 0 and 1. Feeding U into the inverse CDF yields a sample from any distribution (inverse transform sampling), the starting point of every simulation.",
+ sup:"(0, 1)",f:"f(x)=1",mean:"1/2",vr:"1/12",
+ uses:["Monte Carlo simulation","Inverse transform sampling (−ln U → exponential)","Distribution of p-values under the null hypothesis","Weight initialization (Xavier uniform), random hyperparameter search"],
+ py:`U = stats.uniform(loc=0, scale=1)     # interval [loc, loc+scale]\nu = U.rvs(5, random_state=0)\n-np.log(u) / 2.0                        # exponential (λ=2) samples\nstats.norm.ppf(u)                       # standard normal samples`,
+ pr:`Please make a classroom example that estimates pi with Monte Carlo.\n1) the estimate and its error for n = 100, 10,000, and 1,000,000 uniform random numbers\n2) a graph showing the error shrinking as 1/√n\n3) code for inverse transform sampling that generates exponential and normal random numbers from the same uniform random numbers\nKeep it within 30 lines.`,
+ links:["mc"],
+ sw:{lab:"Mean of n uniform samples (central limit theorem)",vals:[1,2,3,4,6,8],xr:[0,1],disc:false,fn:(x,n)=>Math.max(0,irwinMean(x,n))}},
+
+{id:"chisq",ko:"Chi-square",en:"Chi-squared",sym:"χ²(ν)",fam:"test",pos:[-1,-3.5,-3],
+ short:"Sum of squared standard normals",story:"The sum of squares of ν standard normal values. Since the sample variance follows this distribution, it is used for variance estimation and goodness-of-fit tests.",
+ sup:"(0, ∞)",f:"f(x)=x^(ν/2−1)e^(−x/2)/(2^(ν/2)Γ(ν/2))",mean:"ν",vr:"2ν",
+ uses:["Confidence interval for variance","Goodness-of-fit and independence tests","Reference distribution for likelihood ratio tests","Feature selection (chi2 score in SelectKBest)"],
+ py:`X = stats.chi2(df=4)\nX.ppf(0.95)                      # critical value 9.488\nstats.chisquare(observed, expected)\nchi2, p, dof, exp = stats.chi2_contingency(table)\n# one case of the gamma: χ²(ν) = Gamma(a=ν/2, scale=2)\nstats.gamma(a=2, scale=2).ppf(0.95)   # 9.488`,
+ pr:`I have a cross-tabulation of gender (2) by preferred plan (3).\n1) The chi-square test of independence and why the degrees of freedom are computed as they are\n2) Alternatives if any cell has expected count below 5 (Fisher's exact test, collapsing categories)\n3) Effect size: Cramér's V\nPlease provide scipy code. Also show in five lines of simulation that chi-square is a sum of squared standard normals.`,
+ links:["tcf","dof"],
+ sw:{lab:"ν",vals:[1,2,3,4,6,9,12],xr:[0.01,25],disc:false,fn:(x,v)=>gpdf(x,v/2,0.5)}},
+
+{id:"t",ko:"Student's t",en:"Student t",sym:"t(ν)",fam:"test",pos:[-4,-6.5,-3],
+ short:"Z when sigma is unknown",story:"Estimating the population standard deviation with the sample gives a t that has heavier tails than Z. With ν=1 it is Cauchy, and as ν grows it approaches Z. This was not in the original figure, so it was added.",
+ sup:"(−∞, ∞)",f:"f(x)=Γ((ν+1)/2)/(√(νπ)Γ(ν/2))·(1+x²/ν)^(−(ν+1)/2)",mean:"0 (ν>1)",vr:"ν/(ν−2) (ν>2)",
+ uses:["Small-sample means, two-group comparisons","Regression coefficient tests","Heavy-tailed returns (GARCH-t)"],
+ py:`T = stats.t(df=9)\nT.ppf(0.975)                      # 2.262 (Z gives 1.96)\nstats.ttest_1samp(x, popmean=5)\nstats.ttest_ind(a, b, equal_var=False)   # Welch's test\ndf, loc, scale = stats.t.fit(returns)     # fit return tails`,
+ pr:`I have satisfaction scores for new products A and B (12 people each).\n1) Whether to use Welch's or Student's t-test, with a check for equal variances\n2) A 95% confidence interval and effect size (Cohen's d)\n3) With only 12 people, if normality is doubtful, verify with a permutation test\nPlease give scipy code. Also explain why 2.20 is used instead of 1.96.`,
+ links:["tcf","beer","two","garch"],
+ sw:{lab:"ν",vals:[1,2,3,5,10,30],xr:[-5,5],disc:false,fn:(x,v)=>tpdf(x,v)}},
+
+{id:"f",ko:"F",en:"F (Fisher–Snedecor)",sym:"F(ν₁, ν₂)",fam:"test",pos:[-0.5,-7.5,-3],
+ short:"Ratio of two variances",story:"The ratio of two chi-square values, each divided by its degrees of freedom. It is the basis for ANOVA and the overall significance test in regression, which compare between-group variation against within-group variation.",
+ sup:"(0, ∞)",f:"X=(χ²₁/ν₁)/(χ²₂/ν₂)",mean:"ν₂/(ν₂−2) (ν₂>2)",vr:"2ν₂²(ν₁+ν₂−2)/[ν₁(ν₂−2)²(ν₂−4)] (ν₂>4)",
+ uses:["One-way and two-way ANOVA","Overall significance of a regression model","Test for equal variances in two groups","Comparing nested models, feature selection (f_classif)"],
+ py:`F = stats.f(dfn=5, dfd=10)\nF.sf(3.2)                          # p-value\nstats.f_oneway(g1, g2, g3)          # one-way ANOVA\nstats.t(10).ppf(0.975)**2, stats.f(1, 10).ppf(0.95)   # same value: t² = F(1,ν)`,
+ pr:`I have daily click-through rates for 3 ad copies over 30 days.\n1) A one-way ANOVA table (sums of squares, degrees of freedom, F, p) in hand-calculation order\n2) If significant, a post hoc test (Tukey HSD)\n3) An alternative, Welch's ANOVA, when variances are unequal\nPlease provide scipy and statsmodels code. Also explain with a single figure why F is a ratio of two chi-squares.`,
+ links:["tcf","anova"],
+ sw:{lab:"ν₁ (ν₂=10)",vals:[1,2,5,10,20,50],xr:[0.01,5],disc:false,fn:(x,d1)=>{const d2=10;return E(0.5*(d1*LN(d1*x)+d2*LN(d2)-(d1+d2)*LN(d1*x+d2))-LN(x)-lbeta(d1/2,d2/2));}}},
+
+{id:"gamma",ko:"Gamma",en:"Gamma",sym:"Gamma(r, λ)",fam:"wait",pos:[3.5,-3.5,0],
+ short:"Waiting time until the r-th event",story:"The sum of r exponential waiting times. r need not be an integer, and the distribution flexibly fits positive, right-skewed quantities. Chi-square and exponential are both special cases of the gamma.",
+ sup:"(0, ∞)",f:"f(x)=λʳ·x^(r−1)·e^(−λx)/Γ(r)",mean:"r/λ",vr:"r/λ²",
+ uses:["Insurance claim sizes, rainfall amounts","Conjugate prior for the Poisson rate λ","Total duration of a multi-stage process","Prior for precision (1/σ²) in Bayesian models"],
+ py:`r, lam = 3, 1.0\nX = stats.gamma(a=r, scale=1/lam)   # scale = 1/λ <- the most common mistake\nX.mean()                             # r/λ = 3\na, loc, scale = stats.gamma.fit(data, floc=0)\na, 1/scale                           # estimates of (r, λ)`,
+ pr:`I have 800 repair-request completion times (in hours).\n1) Compare gamma, lognormal, and Weibull fits by AIC\n2) A table mapping gamma's r and λ to scipy's a and scale (confirm scale = 1/λ)\n3) The probability of finishing within 48 hours and the 90th percentile\nSeparate the code from the interpretation.`,
+ links:["charge","bprob"],
+ sw:{lab:"r (λ=1)",vals:[1,1.5,2,3,5,8],xr:[0.01,15],disc:false,fn:(x,r)=>gpdf(x,r,1)}},
+
+{id:"exponential",ko:"Exponential",en:"Exponential",sym:"Exp(λ)",fam:"wait",pos:[8,-3.5,0],
+ short:"Waiting time until the next event",story:"The time waiting for the next event in a Poisson process. Time already waited does not affect the remaining wait (memorylessness).",
+ sup:"[0, ∞)",f:"f(x)=λe^(−λx)",mean:"1/λ",vr:"1/λ²",
+ uses:["Customer arrival intervals, queues","Lifetime of parts with a constant failure rate","Baseline model in survival analysis"],
+ py:`lam = 2.0\nX = stats.expon(scale=1/lam)      # not rate; scale = 1/λ\nX.mean(), X.sf(1.0)               # 0.5, e^(−2)\nloc, scale = stats.expon.fit(gaps, floc=0)\n1/scale                           # λ estimate = 1 / sample mean`,
+ pr:`I have logs of customer arrival times at a store.\n1) Compute the gaps between arrivals, fit an exponential, and make a QQ plot\n2) Check whether λ differs by time of day (possible non-homogeneous Poisson process)\n3) The average waiting time with 2 cashiers (M/M/2 formula)\nPlease include code and a comment noting that scipy's expon takes scale = 1/λ.`,
+ links:["markov"],
+ sw:{lab:"λ",vals:[0.5,0.75,1,1.5,2,3],xr:[0,5],disc:false,fn:(x,l)=>x<0?0:l*E(-l*x)}},
+
+{id:"cauchy",ko:"Cauchy",en:"Cauchy",sym:"Cauchy(x₀, γ)",fam:"tail",pos:[-8,-7,0],
+ short:"A distribution with no mean",story:"The ratio of two standard normals. Its tails are so heavy that it has no mean and no variance. It is a counterexample to the law of large numbers, since sample averages never converge.",
+ sup:"(−∞, ∞)",f:"f(x)=1/(πγ[1+((x−x₀)/γ)²])",mean:"None",vr:"None",
+ uses:["Resonance spectra (Lorentzian line shape)","Stress tests for robust estimation","Extreme tail model as t(1)","Heavy-tailed noise, half-Cauchy prior for scale parameters"],
+ py:`X = stats.cauchy(loc=0, scale=1)\nx = X.rvs(10**5, random_state=0)\nnp.cumsum(x)[[99, 9999, 99999]] / [100, 10000, 100000]  # the mean never settles\nnp.median(x)                                          # the median is stable`,
+ pr:`I want to show a class a distribution with no mean.\n1) A graph of the running mean of 100,000 Cauchy samples next to the running mean of normal samples\n2) Intuition for why the median is stable\n3) Which statistics to use instead of mean and standard deviation when real financial returns have heavy tails\nPlease use about 15 lines of code.`,
+ links:["risk"],
+ sw:{lab:"γ",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,g)=>1/(PI*g*(1+(x/g)**2))}},
+
+{id:"weibull",ko:"Weibull",en:"Weibull",sym:"Weibull(k, λ)",fam:"wait",pos:[4,-7.5,0],
+ short:"Lifetimes with changing failure rates",story:"모양 k로 고장률의 흐름을 나타냅니다. k<1이면 초기 불량처럼 고장률이 줄고, k=1이면 지수, k>1이면 노화처럼 늘어납니다.",
+ sup:"[0, ∞)",f:"f(x)=(k/λ)(x/λ)^(k−1)·e^(−(x/λ)ᵏ)",mean:"λΓ(1+1/k)",vr:"λ²[Γ(1+2/k)−Γ(1+1/k)²]",
+ uses:["Equipment and component lifetimes, predictive maintenance","Wind speed distribution (wind power)","Material strength"],
+ py:`X = stats.weibull_min(c=1.5, scale=1.0)   # c = k, scale = λ\nX.mean(), X.sf(2.0)                         # probability of surviving beyond 2 hours\nc, loc, scale = stats.weibull_min.fit(life, floc=0)\nc > 1                                       # True means wear-out failures`,
+ pr:`I have operating-time data for 60 pump units. Some have not failed yet (censored).\n1) A Weibull fit that accounts for censoring (lifelines WeibullFitter)\n2) Use the estimate of k to classify early-life, random, or wear-out failure\n3) Propose a maintenance interval based on the time when the failure probability reaches 10% (B10 life)\nSeparate the code from the explanation for the field team.`,
+ links:[],
+ sw:{lab:"k (λ=1)",vals:[0.5,1,1.5,2,3,5],xr:[0.01,3],disc:false,fn:(x,k)=>x<=0?0:k*Math.pow(x,k-1)*E(-Math.pow(x,k))}},
+
+{id:"laplace",ko:"Laplace",en:"Laplace (double exponential)",sym:"Laplace(μ, b)",fam:"tail",pos:[8.5,-7.5,0],
+ short:"Sharp peak with long tails on both sides",story:"The difference of two exponential waiting times. It is sharply peaked at the center, and its tails are heavier than the normal. Using it as a prior turns the regression into lasso (L1).",
+ sup:"(−∞, ∞)",f:"f(x)=e^(−|x−μ|/b)/(2b)",mean:"μ",vr:"2b²",
+ uses:["Prior for lasso regression","Noise for differential privacy","Median regression (least absolute deviations)"],
+ py:`X = stats.laplace(loc=0, scale=1)     # scale = b\nX.var()                                 # 2b² = 2\n# differential privacy: noise with sensitivity 1 and ε=0.5\nnoise = stats.laplace(scale=1/0.5).rvs(1000, random_state=0)`,
+ pr:`Please write slide content that explains ridge and lasso from a Bayesian view.\n1) In three equations, why a normal prior gives ridge (L2) and a Laplace prior gives lasso (L1)\n2) Code that plots both prior densities on the same graph\n3) Explain with a sharp corner why lasso sets coefficients exactly to zero\nAim for a non-specialist audience.`,
+ links:["ridge"],
+ sw:{lab:"b",vals:[0.5,0.75,1,1.5,2],xr:[-6,6],disc:false,fn:(x,b)=>E(-Math.abs(x)/b)/(2*b)}}
+];
+const byId={}; D.forEach(d=>byId[d.id]=d);
+
+/* easy explanations for each relation: [쉽게 말하면, 숫자로 보면] */
+const EASY={
+"bernoulli>binomial":["Tossing a coin once is a Bernoulli trial. Tossing the same coin n times and counting the heads gives the binomial distribution.","If you toss a coin with heads probability 0.3 ten times, the number of heads follows Binomial(10, 0.3), with mean 10 × 0.3 = 3."],
+"bernoulli>geometric":["Keep tossing the same coin until you first see heads. The number of tosses needed is geometric.","With heads probability 0.3, the first head arrives after an average of 1 ÷ 0.3 ≈ 3.3 tosses."],
+"geometric>negbin":["Chaining the wait for the first success r times gives the wait for the r-th success. When r = 1 it is the geometric distribution.","With success probability 0.5, the average number of failures before the 3rd success is 3 × 0.5 ÷ 0.5 = 3."],
+"negbin>poisson":["If you collect a very large number of successes while failures become very rare, only the mean number of failures λ remains. That shape is the Poisson.","With r = 1000 and p = 0.996, the mean failure count is λ = 1000 × 0.004 = 4, which is nearly the same as Poisson(4)."],
+"beta>betabinom":["Suppose each store's purchase rate p varies slightly and follows a Beta distribution. Counting how many of n customers buy under that setup gives the beta-binomial.","Because the purchase rate fluctuates from store to store, results spread out more widely than a plain binomial with the same average."],
+"betabinom>binomial":["When α + β becomes very large, the purchase rate p is pinned to a single value and no longer fluctuates. The result then matches the ordinary binomial.","With α = 300 and β = 700, p is almost fixed at 0.3, which makes it hard to tell from Binomial(n, 0.3)."],
+"betabinom>discunif":["With α = β = 1, the success probability p is equally likely anywhere between 0 and 1. As a result, the number of successes 0, 1, …, n all have the same probability.","With n = 10, each count of successes from 0 to 10 has probability 1/11 ≈ 0.091."],
+"hypergeom>binomial":["When the urn is very large, the remaining proportion barely changes after removing a few balls. It behaves as if balls were returned, which gives the binomial.","If you draw 10 balls from 10,000 balls of which 30% are red, the probability is almost the same to the third decimal place whether or not you put the balls back."],
+"binomial>poisson":["When the number of trials is very large but successes are very rare, the shape depends only on the mean count λ = np. That is the Poisson.","For n = 1000 and p = 0.004, the binomial and Poisson(4) differ in probability by less than 0.0004."],
+"binomial>normal":["As the number of trials grows, the bar chart outline becomes a bell shape. It can be approximated by a normal with mean np and variance np(1 − p).","For 100 coin tosses, the number of heads is roughly Normal(50, 25), so about 95% fall within 50 ± 10. The approximation works well when both np and n(1 − p) are at least 10."],
+"poisson>normal":["When the mean count λ is large, the Poisson also becomes bell-shaped, with mean and variance both equal to λ.","With an average of 100 claims per day, the count is roughly Normal(100, 100), so 80 to 120 claims per day is the typical range."],
+"poisson>exponential":["The Poisson counts how many events occur in an hour, while the exponential measures how long until the next one. They are the same event stream viewed from two angles.","If an average of 4 customers arrive per hour, the gap between customers is exponential with mean 60 ÷ 4 = 15 minutes."],
+"normal>lognormal":["If you take e raised to a normal variable X, the result is always positive with a long right tail. That is the lognormal.","Prices built up by compounding daily returns (which are normal) are approximately lognormal."],
+"lognormal>normal":["Taking the log of a lognormal variable gives back a normal. That is why incomes and prices are analyzed on the log scale with normal tools.","On a log scale, incomes of 1 million, 10 million, and 100 million become values spaced at equal intervals."],
+"normal>stdnormal":["Subtract the mean and divide by the standard deviation, leaving only how many standard deviations a value is from the mean. The units disappear, so one Z table handles the calculation.","With height 180 cm, mean 170 cm, and standard deviation 5 cm, Z = (180 − 170) ÷ 5 = 2."],
+"stdnormal>chisq":["Take ν standard normal values, square each, and add them up to get a chi-square. Since the values are squared, the result is never negative and stretches to the right.","With 4 degrees of freedom, you add 4 squares, and the mean is 4. The sample variance follows this distribution."],
+"stdnormal>t":["A t value places Z in the numerator and an estimated standard deviation in the denominator. Z is one of the ingredients of t.","Because the denominator fluctuates, t has heavier tails than Z. With 10 degrees of freedom, the two-sided 5% cutoff is 2.228 (Z gives 1.96)."],
+"chisq>t":["If the population standard deviation is unknown, it is estimated from the sample. That estimate varies according to a chi-square, so the denominator fluctuates and t replaces Z.","t = Z ÷ √(χ²/ν). As the degrees of freedom grow, the denominator approaches 1."],
+"chisq>f":["Divide each of two chi-square values by its degrees of freedom and take the ratio to get an F. It is used to compare the spread of two groups.","In ANOVA on three classes' scores, F is the ratio of between-class spread to within-class spread."],
+"t>f":["Squaring a t value gives F(1, ν). That is why the two-group t-test and the F-test reach the same conclusion.","With 10 degrees of freedom, squaring the t cutoff of 2.228 gives 4.96, which equals the 5% cutoff of F(1, 10)."],
+"t>stdnormal":["As the degrees of freedom increase, the standard deviation estimate becomes more precise, and t becomes equal to Z.","Two-sided 5% cutoffs: 2.228 for 10 degrees of freedom, 2.042 for 30, and 1.960 for infinity."],
+"t>cauchy":["The t distribution with 1 degree of freedom is exactly the Cauchy. Among the t distributions it has the heaviest tails.","The tails are so heavy that the mean is undefined."],
+"stdnormal>cauchy":["Dividing two standard normals produces enormous values whenever the denominator is near zero. The resulting distribution is the Cauchy.","It is a classic example where the mean never settles to a single value, no matter how many samples are collected."],
+"chisq>normal":["With many degrees of freedom, the chi-square also becomes bell-shaped. It can be approximated by a normal with mean ν and variance 2ν.","With 100 degrees of freedom, the chi-square is roughly Normal(100, 200), so about 95% fall within 100 ± 28."],
+"gamma>chisq":["The chi-square is a kind of gamma distribution. Setting the gamma shape r = ν/2 and rate λ = 1/2 gives a chi-square with ν degrees of freedom.","Chi-square(4) = Gamma(r = 2, λ = 0.5)."],
+"gamma>exponential":["The gamma is the waiting time until the r-th event. When r = 1 it is the waiting time until the first event, which is the exponential.","With r = 1 and λ = 4 (4 per hour), the wait is exponential with mean 15 minutes."],
+"exponential>gamma":["Adding r exponential waiting times in a row gives the time until the r-th event. That is the gamma.","If customers arrive on average every 15 minutes, the third customer arrives on average after 45 minutes."],
+"gamma>normal":["Adding up many waiting times (large r) produces a bell shape. This is the central limit theorem.","With r = 100 and λ = 1, the distribution is roughly Normal(100, 100)."],
+"gamma>beta":["For two gamma variables X and Y, X ÷ (X + Y) is the share of X in the total. It is a ratio between 0 and 1, so it follows a beta distribution.","If X ~ Gamma(2) and Y ~ Gamma(5), then X/(X + Y) is Beta(2, 5), with mean 2/7 ≈ 0.29."],
+"exponential>weibull":["The exponential has a constant failure rate. Stretching the time axis (taking a power of k) makes the failure rate change over time, giving the Weibull. When k = 1 it is just the exponential.","If k > 1, the item fails more often the longer it is used (wear-out). If k < 1, many failures occur early."],
+"exponential>laplace":["The difference X₁ − X₂ of two exponential waiting times is a Laplace distribution: sharply peaked near 0 and symmetric on both sides.","Taking the absolute value |X₁ − X₂| gives an exponential again. The notation in the original figure was wrong on this point."],
+"uniform>exponential":["Transforming a uniform random number U between 0 and 1 into −ln U ÷ λ gives an exponential random number. This is the basic inverse-transform method for generating random numbers from many distributions.","With U = 0.5 and λ = 2, −ln 0.5 ÷ 2 ≈ 0.35."],
+"beta>uniform":["When α = β = 1, the beta curve is flat and equals the uniform on 0 to 1. It is used as a prior meaning 'I know nothing yet'.","When the conversion rate is completely unknown, start from Beta(1, 1) and update it with data."],
+"beta>normal":["As α and β grow (as data accumulates), the beta becomes a narrow bell shape that can be approximated by a normal.","If 300 out of 1,000 people bought, Beta(301, 701) is a narrow bell curve centered near 0.30."],
+"discunif>uniform":["Picking one of 1 to n and dividing by n: as n grows, the grid becomes finer and the result approaches the continuous uniform on 0 to 1.","With n = 1000, values in steps of 0.001 fill the range from 0 to 1 almost evenly."],
+"chisq>exponential":["A chi-square with 2 degrees of freedom has exactly the same shape as the exponential (λ = ½). The testing distributions and the waiting-time distributions meet here directly.","χ²(2) has mean 2, and the exponential with λ = ½ also has mean 1 ÷ ½ = 2."],
+"exponential>chisq":["Multiplying an exponential waiting time X by 2λ gives a chi-square with 2 degrees of freedom. This is the basis for building confidence intervals for lifetime data from chi-square tables.","For an exponential X with λ = 0.5, multiplying by 2λ = 1 gives χ²(2) directly."],
+"exponential>uniform":["Transforming an exponential X into e^(−λX) gives a uniform on 0 to 1. This is the reverse of −ln U ÷ λ (inverse-transform sampling), and it is called the probability integral transform.","With λ = 2 and X = 0.35, e^(−0.7) ≈ 0.50, right at the median."],
+"laplace>exponential":["Dropping the sign of a Laplace centered at 0 (|X|) gives an exponential. It is as if one tail were folded over onto the other.","The |X| of Laplace(0, b = 2) is exponential with λ = ½, mean 2."],
+"f>chisq":["As the denominator degrees of freedom ν₂ grows very large, the denominator approaches 1, so ν₁F becomes chi-square(ν₁). With large samples the F-test and the chi-square (Wald) test give the same answer.","The upper 5% value of F(3, 10000) is about 2.61, and 2.61 × 3 = 7.82, very close to 7.81 for χ²(3)."],
+"stdnormal>normal":["Multiplying a standard normal Z by σ and adding μ gives any normal. This is exactly the reparameterization trick in VAEs, where noise Z is sampled and μ, σ are learned.","With Z = 1.0, μ = 170, σ = 6, we get X = 176."],
+"weibull>exponential":["Expanding a Weibull lifetime as (X/λ)^k returns it to an exponential (1) with constant failure rate. Weibull probability paper (graph paper) uses this transform.","With k = 2, λ = 10 and X = 10, (10/10)² = 1, which equals the mean of the exponential(1)."],
+};
+
+/* ---------- edges ---------- */
+const EDGES=[
+["bernoulli","binomial","T","Sum of n","Grouping individual trials into counts"],
+["bernoulli","geometric","T","Repeat until first success","Number of trials until success"],
+["geometric","negbin","T","Wait until the r-th success","Sum of r (r = 1 gives geometric)"],
+["negbin","poisson","L","r→∞, p→1, r(1−p)=λ","When overdispersion disappears, Poisson"],
+["beta","betabinom","T","Binomial over Beta (mixture) when probability varies by group","When the probability differs by group"],
+["betabinom","binomial","L","α+β→∞, α/(α+β)=p","When the difference in probability vanishes, binomial"],
+["betabinom","discunif","T","α = β = 1 (uniform on 0 to n)","Every count is equally possible"],
+["hypergeom","binomial","L","N→∞, K/N=p","Large population: without replacement ≈ with replacement"],
+["binomial","poisson","L","n→∞, np=λ","Approximation for rare events"],
+["binomial","normal","L","n→∞, μ=np, σ²=np(1−p)","Normal approximation for proportion tests"],
+["poisson","normal","L","λ→∞, μ=σ²=λ","Normal for large counts"],
+["poisson","exponential","T","Gaps between events","Counts and waiting times are two faces of one process"],
+["normal","lognormal","T","Y = eˣ","Multiplicative growth"],
+["lognormal","normal","T","X = ln Y","After log transform, analyze as normal"],
+["normal","stdnormal","T","Z = (X−μ)/σ","Remove units, compute with one table"],
+["stdnormal","chisq","T","Z₁²+…+Z_ν²","Distribution of the sample variance"],
+["stdnormal","t","T","Numerator of Z / √(χ²_ν/ν)","When estimating σ"],
+["chisq","t","T","√(χ²_ν/ν) as denominator","When estimating σ"],
+["chisq","f","T","(χ²₁/ν₁)/(χ²₂/ν₂)","Comparing two variances"],
+["t","f","T","T² ~ F(1, ν)","t-test = F-test for two groups"],
+["t","stdnormal","L","ν→∞","Same as z for large samples"],
+["t","cauchy","T","ν = 1","The t with the heaviest tails"],
+["stdnormal","cauchy","T","Z₁ / Z₂","Dividing normals removes the mean"],
+["chisq","normal","L","ν→∞","Normal approximation for large degrees of freedom"],
+["gamma","chisq","T","r=ν/2, λ=½","Chi-square is a case of gamma"],
+["gamma","exponential","T","r = 1","Wait for just one event"],
+["exponential","gamma","T","Sum of r","Wait until the r-th event"],
+["gamma","normal","L","r→∞","Sum of many is normal"],
+["gamma","beta","T","X/(X+Y), X~Γ(α), Y~Γ(β)","Distribution of a proportion among the whole"],
+["exponential","weibull","T","λ·E^(1/k) (k = 1 gives exponential)","Lifetimes with changing failure rates"],
+["exponential","laplace","T","X₁ − X₂","Symmetric noise on both sides"],
+["uniform","exponential","T","−ln U / λ","Inverse-transform sampling"],
+["beta","uniform","T","α = β = 1","Uninformative prior"],
+["beta","normal","L","α, β→∞","Normal approximation for much data"],
+["discunif","uniform","L","n→∞, X/n","Continuous as the grid gets finer"],
+/* 고급 관계: 「고급 관계 보기」를 켰을 때만 지도에 나타남 */
+["chisq","exponential","T","ν = 2 → exponential (λ = ½)","Where test distributions meet waiting-time distributions",1],
+["exponential","chisq","T","2λX ~ χ²(2)","Confidence intervals for lifetime data via chi-square tables",1],
+["exponential","uniform","T","e^(−λX) ~ U(0, 1)","Probability integral transform (reverse of inverse-transform sampling)",1],
+["laplace","exponential","T","|X| (μ = 0) → exponential (1/b)","Folding Laplace's two tails together",1],
+["f","chisq","L","ν₁F → χ²(ν₁), ν₂→∞","Large samples: F-test ≈ chi-square test",1],
+["stdnormal","normal","T","X = μ + σZ","Reparameterization (VAE), generating normal random numbers",1],
+["weibull","exponential","T","(X/λ)^k ~ Exp(1)","Weibull probability paper, checking lifetime data",1]
+].map(([a,b,k,lab,why,adv],i)=>({i,a,b,k,lab,why,adv:!!adv}));
+
+/* ---------- closures: 같은 분포로 되돌아오는 연산 (모두 독립 가정) ---------- */
+const CLOSE=[
+{id:"normal",op:"ΣX",res:"N(Σμ, Σσ²)",easy:"Adding normals is still normal. Add the means and add the variances.",ex:"N(10, 4) + N(20, 9) = N(30, 13)"},
+{id:"poisson",op:"ΣX",res:"Poisson(Σλ)",easy:"Combining the hourly customer counts of two shops is still Poisson.",ex:"Poisson(3) + Poisson(5) = Poisson(8)"},
+{id:"chisq",op:"ΣX",res:"χ²(Σν)",easy:"Adding chi-squares adds their degrees of freedom. This is why test statistics can be summed across categories.",ex:"χ²(2) + χ²(3) = χ²(5)"},
+{id:"lognormal",op:"ΠX",res:"LogN(Σμ, Σσ²)",easy:"Multiplying lognormals is still lognormal. Even when multiplicative growth stacks up, the shape stays the same.",ex:"If yearly returns are lognormal, the 10-year cumulative return is also lognormal."},
+{id:"exponential",op:"min X",res:"Exp(Σλ)",easy:"The time until the first of several parts fails is also exponential. Failure rates add (series system, competing risks).",ex:"Parts with failure rates 0.1 and 0.2 → first failure is Exp(0.3), mean 3.3"},
+{id:"geometric",op:"min X",res:"Geom(1 − Π(1 − pᵢ))",easy:"When several people try at the same time, the moment someone first succeeds is also geometric.",ex:"p = 0.2, 0.3 → 1 − 0.8 × 0.7 = 0.44"},
+{id:"cauchy",op:"X̄ (sample mean)",res:"Cauchy(x₀, γ) unchanged",easy:"No matter how many Cauchy samples you average, you still get the same Cauchy. A representative case where the law of large numbers fails.",ex:"Averaging n = 1,000,000 values has the same spread as n = 1"},
+{id:"gamma",op:"ΣX (when λ is the same)",res:"Gamma(Σr, λ)",easy:"Gammas with the same rate λ add their shape r. If λ differs, the result is not gamma.",ex:"Gamma(2, 1) + Gamma(3, 1) = Gamma(5, 1)",adv:1},
+{id:"cauchy",op:"1/X (x₀ = 0)",res:"Cauchy(0, 1/γ)",easy:"The reciprocal of a Cauchy centered at 0 is also Cauchy. Values near 0 become large, and large values move near 0.",ex:"The reciprocal of Cauchy(0, 2) is Cauchy(0, 0.5).",adv:1}
+];
+
+/* ---------- param table ---------- */
+const PT=[
+["Bernoulli","p","stats.bernoulli(p)",""],
+["Binomial","n, p","stats.binom(n, p)",""],
+["Geometric","p (number of trials, from 1)","stats.geom(p)","Counts from 1"],
+["Negative binomial","r, p (number of failures)","stats.nbinom(n=r, p=p)","Counts the number of failures"],
+["Beta-binomial","n, α, β","stats.betabinom(n, a, b)","scipy 1.4 or later"],
+["Discrete uniform","1 … n","stats.randint(1, n+1)","Endpoints excluded"],
+["Poisson","λ","stats.poisson(mu=λ)",""],
+["Hypergeometric","Total N, successes K, draws n","stats.hypergeom(M=N, n=K, N=n)","The meaning of the letters changes"],
+["Normal","μ, σ²","stats.norm(loc=μ, scale=σ)","scale is σ (not variance)"],
+["Lognormal","μ, σ","stats.lognorm(s=σ, scale=e^μ)","s and scale"],
+["Beta","α, β","stats.beta(a, b)",""],
+["Uniform","a, b","stats.uniform(loc=a, scale=b−a)","Width, not endpoints"],
+["Chi-square","ν","stats.chi2(df=ν)",""],
+["t","ν","stats.t(df=ν)",""],
+["F","ν₁, ν₂","stats.f(dfn=ν₁, dfd=ν₂)",""],
+["Gamma","r, λ (rate)","stats.gamma(a=r, scale=1/λ)","scale = 1/λ"],
+["Exponential","λ (rate)","stats.expon(scale=1/λ)","scale = 1/λ"],
+["Cauchy","x₀, γ","stats.cauchy(loc=x₀, scale=γ)",""],
+["Weibull","k, λ","stats.weibull_min(c=k, scale=λ)","Watch out, easily confused with weibull_max"],
+["Laplace","μ, b","stats.laplace(loc=μ, scale=b)",""]
+];
+
+/* ---------- helpers ---------- */
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const cssv=n=>getComputedStyle(document.documentElement).getPropertyValue(n).trim();
+const famColor=f=>cssv(FAM[f].v);
+const deg={}; D.forEach(d=>deg[d.id]=0); EDGES.filter(e=>!e.adv).forEach(e=>{deg[e.a]++;deg[e.b]++;});
+
+/* summary */
+(function(){
+  const BE=EDGES.filter(e=>!e.adv), nT=BE.filter(e=>e.k==="T").length, nL=BE.length-nT, nA=EDGES.length-BE.length, nC=CLOSE.filter(c=>!c.adv).length, nCA=CLOSE.length-nC;
+  const hubs=Object.entries(deg).sort((a,b)=>b[1]-a[1]).slice(0,3).map(([id,n])=>byId[id].ko+" "+n);
+  $("#summary").innerHTML=
+   `<div class="sumcard"><b>Distributions</b><span class="big">${D.length}</span> discrete ${D.filter(d=>d.fam==="count").length} · continuous ${D.filter(d=>d.fam!=="count").length}</div>\n    <div class="sumcard"><b>Relations</b><span class="big">${BE.length}</span> transforms and special cases ${nT} · limit approximations ${nL} · advanced +${nA}</div>\n    <div class="sumcard"><b>Closure (↻)</b><span class="big">${nC}</span> sums, products, minima, means · advanced +${nCA}</div>\n    <div class="sumcard wide"><b>Most connected distributions (link count)</b>${hubs.join(" · ")}</div>\n    <div class="sumcard wide"><b>How to read</b>The map is split into the world of discrete distributions and the world of continuous distributions. Most bridges between the two worlds are limits that converge to the normal.</div>`;
+})();
+
+/* ---------- 3D relation map: two worlds, 3D charts ---------- */
+const stage=$("#stage");
+let sel=null, showT=true, showL=true, showC=true, showAdv=false, spin=!matchMedia("(prefers-reduced-motion: reduce)").matches;
+$("#v-spin").setAttribute("aria-pressed",String(spin));
+const renderer=new THREE.WebGLRenderer({antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+stage.appendChild(renderer.domElement);
+const scene=new THREE.Scene();
+const camera=new THREE.PerspectiveCamera(42,1,0.1,400);
+const world=new THREE.Group(); scene.add(world);
+scene.add(new THREE.AmbientLight(0xffffff,0.62));
+const dl=new THREE.DirectionalLight(0xffffff,0.75); dl.position.set(6,14,10); scene.add(dl);
+const dl2=new THREE.DirectionalLight(0xffffff,0.25); dl2.position.set(-8,6,-6); scene.add(dl2);
+const portrait=()=>stage.clientWidth<stage.clientHeight*1.05;
+const defYaw=()=>portrait()?-Math.PI/2:-0.08, defPitch=()=>portrait()?0.9:0.62;
+let yaw=defYaw(), pitch=defPitch(), tYaw=yaw, tPitch=pitch, zoom=1;
+
+/* positions on the floor (x, z) */
+const POS={bernoulli:[-15.5,3],geometric:[-15.5,-3],negbin:[-11.5,-7],hypergeom:[-11.5,7],betabinom:[-11.5,-1],binomial:[-7.5,3],poisson:[-7.5,-3],discunif:[-7.5,-8],
+  normal:[1.5,0],lognormal:[0.5,5],stdnormal:[5.5,3],chisq:[9.5,2],t:[7.5,7],f:[11.5,6],cauchy:[3.5,8.5],gamma:[9.5,-3],exponential:[12.5,-7],weibull:[15.5,-3.5],laplace:[15.5,-10],beta:[4.5,-5],uniform:[7.5,-9.5]};
+D.forEach(d=>{ const p=POS[d.id]; d.pos=[p[0],0,p[1]]; d.disc=d.fam==="count"; });
+
+/* two worlds */
+const WORLDS=[{key:"disc",title:"The world of discrete distributions",sub:"Values can be counted one by one · bars (probability mass)",x0:-18,x1:-5,z0:-10.5,z1:9.5,col:"--f-count"},
+              {key:"cont",title:"The world of continuous distributions",sub:"Any value in an interval can be measured · curves (probability density)",x0:-2,x1:18,z0:-12.5,z1:11,col:"--f-normal"}];
+WORLDS.forEach(w=>{
+  const g=new THREE.BoxGeometry(w.x1-w.x0,0.3,w.z1-w.z0);
+  w.mesh=new THREE.Mesh(g,new THREE.MeshLambertMaterial({transparent:true,opacity:0.22,depthWrite:false}));
+  w.mesh.position.set((w.x0+w.x1)/2,-0.32,(w.z0+w.z1)/2); world.add(w.mesh);
+  w.edge=new THREE.LineSegments(new THREE.EdgesGeometry(g),new THREE.LineBasicMaterial({transparent:true,opacity:0.7}));
+  w.edge.position.copy(w.mesh.position); world.add(w.edge);
+  const el=document.createElement("div"); el.className="worldlbl"; el.innerHTML=`<b>${w.title}</b><span>${w.sub}</span>`; stage.appendChild(el);
+  w.el=el; w.v=new THREE.Vector3(w.x0+0.3,0,w.z0);
+});
+
+/* 3D chart for each distribution */
+const CW=2.8, CHT=2.3, DEP=0.55;
+const CARD_V={beta:2,uniform:1};
+function chartSeries(d){
+  const sw=d.sw, [x0,x1]=sw.xr;
+  const vals=sw.vals; const v=(d.id in CARD_V)?CARD_V[d.id]:vals[Math.floor(vals.length/2)];
+  const fn=d.id==="stdnormal"?((x)=>Math.exp(-x*x/2)/Math.sqrt(2*Math.PI)):sw.fn;
+  const pts=[];
+  if(sw.disc){ for(let k=Math.ceil(x0);k<=Math.floor(x1);k++) pts.push([k,fn(k,v)]); }
+  else { for(let j=0;j<=90;j++){const x=x0+(x1-x0)*j/90; pts.push([x,fn(x,v)]);} }
+  let cap=0; pts.forEach(([x,y])=>{ if(isFinite(y)&&(sw.disc||x>=x0+0.06*(x1-x0))) cap=Math.max(cap,y); });
+  if(!sw.disc) cap*=1.12; if(!(cap>0)) cap=1;
+  return {pts,cap,x0,x1,disc:sw.disc};
+}
+const nodeObj={};
+D.forEach(d=>{
+  const root=new THREE.Group(); root.position.set(...d.pos); world.add(root);
+  const bb=new THREE.Group(); root.add(bb);           // billboard (turns to face the viewer)
+  const mats=[];
+  const ped=new THREE.Mesh(new THREE.BoxGeometry(CW+0.4,0.16,DEP+0.5),new THREE.MeshLambertMaterial({transparent:true}));
+  ped.position.y=-0.08; bb.add(ped); mats.push(ped.material);
+  const chart=new THREE.Group(); bb.add(chart);
+  const s=chartSeries(d); const H=y=>Math.max(0,Math.min(isFinite(y)?y:s.cap,s.cap))/s.cap*CHT;
+  const cmat=new THREE.MeshLambertMaterial({transparent:true,opacity:0.95}); mats.push(cmat);
+  if(s.disc){
+    const span=s.x1-s.x0+1, bw=CW/span*0.72;
+    s.pts.forEach(([k,y])=>{ const h=H(y); if(h<0.02)return; const m=new THREE.Mesh(new THREE.BoxGeometry(bw,h,DEP),cmat); m.position.set(-CW/2+((k-s.x0)+0.5)/span*CW,h/2,0); chart.add(m); });
+  } else {
+    const X=x=>-CW/2+(x-s.x0)/(s.x1-s.x0)*CW;
+    const shape=new THREE.Shape(); shape.moveTo(X(s.pts[0][0]),0); s.pts.forEach(([x,y])=>shape.lineTo(X(x),H(y))); shape.lineTo(X(s.pts[s.pts.length-1][0]),0); shape.lineTo(X(s.pts[0][0]),0);
+    const g=new THREE.ExtrudeGeometry(shape,{depth:DEP,bevelEnabled:false,steps:1}); g.translate(0,0,-DEP/2);
+    chart.add(new THREE.Mesh(g,cmat));
+    const top=new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.pts.map(([x,y])=>new THREE.Vector3(X(x),H(y)+0.01,DEP/2+0.01))),new THREE.LineBasicMaterial({transparent:true}));
+    chart.add(top); mats.push(top.material);
+  }
+  const el=document.createElement("button");
+  el.className="lbl"; el.type="button"; el.innerHTML=esc(d.ko)+(CLOSE.some(c=>c.id===d.id&&!c.adv)?'<span class="cl" title="Has a closed relationship">↻</span>':"")+"<small>"+esc(d.sym)+"</small>";
+  el.setAttribute("aria-label",d.ko+" Choose a distribution");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; select(d.id,false);});
+  stage.appendChild(el);
+  nodeObj[d.id]={root,bb,chart,ped,cmat,mats,el,d};
+});
+
+/* edges: inside a world → straight path on the floor; between worlds → arched bridge */
+const edgeObj=[];
+EDGES.forEach(e=>{
+  const da=byId[e.a], db=byId[e.b];
+  const A=new THREE.Vector3(da.pos[0],0.06,da.pos[2]), B=new THREE.Vector3(db.pos[0],0.06,db.pos[2]);
+  const dir=B.clone().sub(A).normalize(); const bridge=da.disc!==db.disc;
+  const s=A.clone().add(dir.clone().multiplyScalar(1.7)), t=B.clone().sub(dir.clone().multiplyScalar(1.7));
+  let pts, conePos, coneDir, mid;
+  if(bridge){
+    const c=s.clone().lerp(t,0.5); c.y=5.5+0.08*s.distanceTo(t);
+    const curve=new THREE.QuadraticBezierCurve3(s,c,t); pts=curve.getPoints(60);
+    conePos=curve.getPoint(0.62); coneDir=curve.getTangent(0.62).normalize(); mid=curve.getPoint(0.5);
+  } else { pts=[s,t]; conePos=s.clone().lerp(t,0.62); coneDir=dir; mid=s.clone().lerp(t,0.5); }
+  const geo=new THREE.BufferGeometry().setFromPoints(pts);
+  const mat=e.k==="T"?new THREE.LineBasicMaterial({transparent:true,opacity:0.9})
+                     :new THREE.LineDashedMaterial({transparent:true,opacity:0.95,dashSize:0.4,gapSize:0.26});
+  const line=new THREE.Line(geo,mat); if(e.k==="L") line.computeLineDistances(); world.add(line);
+  const cone=new THREE.Mesh(new THREE.ConeGeometry(0.2,0.6,12),new THREE.MeshBasicMaterial({transparent:true,opacity:0.95}));
+  cone.position.copy(conePos); cone.quaternion.setFromUnitVectors(new THREE.Vector3(0,1,0),coneDir); world.add(cone);
+  const el=document.createElement("button"); el.type="button"; el.className="ebtn "+e.k; el.textContent=(bridge?"bridges · ":"")+e.lab;
+  el.setAttribute("aria-label",byId[e.a].ko+" → "+byId[e.b].ko+" View relation explanation");
+  el.addEventListener("click",ev=>{ev.stopPropagation(); if(moved>=6)return; openEdge(e);});
+  stage.appendChild(el);
+  edgeObj.push({e,line,cone,el,mid,bridge});
+});
+
+/* closure rings: 받침대를 두른 고리 */
+const ringObj={};
+[...new Set(CLOSE.map(c=>c.id))].forEach(id=>{
+  const d=byId[id];
+  const m=new THREE.Mesh(new THREE.TorusGeometry(1.75,0.07,8,64),new THREE.MeshBasicMaterial({transparent:true,opacity:0.9}));
+  m.rotation.x=Math.PI/2; m.position.set(d.pos[0],0.04,d.pos[2]); world.add(m);
+  ringObj[id]={mesh:m,basic:CLOSE.some(c=>c.id===id&&!c.adv)};
+});
+function applyTheme(){
+  const cT=new THREE.Color(cssv("--transform")), cL=new THREE.Color(cssv("--limit")), ink=new THREE.Color(cssv("--ink")), surf=new THREE.Color(cssv("--surface"));
+  WORLDS.forEach(w=>{const c=new THREE.Color(cssv(w.col)); w.mesh.material.color=c; w.edge.material.color=c.clone();});
+  D.forEach(d=>{const n=nodeObj[d.id]; const c=new THREE.Color(famColor(d.fam)); n.cmat.color=c; n.ped.material.color=surf.clone().lerp(c,0.25);
+    n.mats.forEach(m=>{ if(m.isLineBasicMaterial) m.color=ink.clone(); });});
+  edgeObj.forEach(o=>{const c=o.e.k==="T"?cT:cL;o.line.material.color=c.clone();o.cone.material.color=c.clone();});
+  const cC=new THREE.Color(cssv("--closure")); Object.values(ringObj).forEach(r=>r.mesh.material.color=cC.clone());
+  if(ribbon) ribbon.rebuild();
+}
+let selEdge=null;
+function refreshVisibility(){
+  const nb=new Set();
+  if(selEdge){ nb.add(selEdge.a); nb.add(selEdge.b); }
+  else if(sel){nb.add(sel); EDGES.forEach(e=>{if(e.adv&&!showAdv)return; if(e.a===sel)nb.add(e.b); if(e.b===sel)nb.add(e.a);});}
+  const any=!!(sel||selEdge);
+  edgeObj.forEach(o=>{
+    const vis=(o.e.k==="T"?showT:showL)&&(!o.e.adv||showAdv);
+    const on=selEdge?o.e===selEdge:(!sel||o.e.a===sel||o.e.b===sel);
+    o.line.visible=o.cone.visible=vis;
+    o.line.material.opacity=on?0.95:0.08; o.cone.material.opacity=on?0.95:0.08;
+    o.el.style.display=(vis&&on)?"block":"none";
+    o.el.classList.toggle("dot",!any);
+    o.el.classList.toggle("on",o.e===selEdge);
+  });
+  Object.entries(ringObj).forEach(([id,r])=>{ r.mesh.visible=showC&&(r.basic||showAdv); r.mesh.material.opacity=(selEdge?false:(!sel||sel===id))?0.9:0.12; });
+  D.forEach(d=>{const n=nodeObj[d.id];const on=!any||nb.has(d.id);
+    n.mats.forEach(m=>m.opacity=on?(m===n.cmat?0.95:1):0.14);
+    const hl=d.id===sel||(selEdge&&nb.has(d.id));
+    n.cmat.emissive=new THREE.Color(hl?famColor(d.fam):"#000000"); n.cmat.emissiveIntensity=hl?0.35:0;
+    n.el.classList.toggle("dim",!on); n.el.classList.toggle("sel",!!hl);
+    n.root.scale.setScalar(d.id===sel?1.3:(hl?1.15:1));});
+}
+function miniChart(cv,d){
+  const dpr=Math.min(2,window.devicePixelRatio||1), W=cv.clientWidth||150, H=cv.clientHeight||90; cv.width=W*dpr; cv.height=H*dpr;
+  const g=cv.getContext("2d"); g.setTransform(dpr,0,0,dpr,0,0); g.clearRect(0,0,W,H);
+  const s=chartSeries(d), fc=famColor(d.fam); const L=6,R=W-6,T=6,B=H-8;
+  const X=x=>L+(x-s.x0)/(s.x1-s.x0)*(R-L), Y=y=>B-Math.min(isFinite(y)?y:s.cap,s.cap)/s.cap*(B-T);
+  g.strokeStyle=cssv("--line"); g.beginPath(); g.moveTo(L,B+.5); g.lineTo(R,B+.5); g.stroke();
+  if(s.disc){ const span=s.x1-s.x0+1, bw=Math.max(2,(R-L)/span*0.7); s.pts.forEach(([k,y])=>{const px=L+((k-s.x0)+0.5)/span*(R-L); g.fillStyle=fc; g.fillRect(px-bw/2,Y(y),bw,B-Y(y));}); }
+  else { g.beginPath(); g.moveTo(X(s.pts[0][0]),B); s.pts.forEach(([x,y])=>g.lineTo(X(x),Y(y))); g.lineTo(X(s.pts[s.pts.length-1][0]),B); g.closePath(); g.globalAlpha=.3; g.fillStyle=fc; g.fill(); g.globalAlpha=1;
+    g.beginPath(); s.pts.forEach(([x,y],i)=>i?g.lineTo(X(x),Y(y)):g.moveTo(X(x),Y(y))); g.strokeStyle=fc; g.lineWidth=2.5; g.stroke(); }
+}
+function openEdge(e){
+  sel=null; selEdge=e; spin=false; $("#v-spin").setAttribute("aria-pressed","false");
+  refreshVisibility(); renderIndex(); renderInfobar();
+  const A=byId[e.a], B=byId[e.b], ez=EASY[e.a+">"+e.b]||["",""]; const bridge=A.fam==="count"&&B.fam!=="count";
+  const box=$("#edgebox"); box.hidden=false;
+  box.innerHTML=`<div class="ebhead"><span class="kind ${e.k}">${e.k==="T"?"변환·특수 경우":"극한 근사"}</span>${e.adv?'<span class="adv">고급</span>':""}${bridge?'<span class="kind B">두 세계를 잇는 다리</span>':""}<b>${esc(A.ko)} → ${esc(B.ko)}</b><span class="sp"></span><button class="chip" id="ebclose">Close</button></div>\n  <div class="ebflow"><figure><canvas id="ebA"></canvas><figcaption>${esc(A.ko)} <small>${esc(A.sym)}</small></figcaption></figure>\n  <div class="ebarrow ${e.k}"><span>${esc(e.lab)}</span><i>→</i></div>\n  <figure><canvas id="ebB"></canvas><figcaption>${esc(B.ko)} <small>${esc(B.sym)}</small></figcaption></figure></div>\n  <dl class="ebdl"><dt>Condition</dt><dd class="mono">${esc(e.lab)}</dd><dt>In plain words</dt><dd>${esc(ez[0])}</dd><dt>In numbers</dt><dd>${esc(ez[1])}</dd><dt>Where it is used</dt><dd>${esc(e.why)}</dd></dl>\n  <div class="ebnote">${e.k==="T"?"실선(변환·특수 경우): 조건을 지키면 <b>정확히</b> 같은 분포가 됩니다.":"점선(극한 근사): 조건이 끝까지 가야 같아지고, 중간 단계에서는 <b>비슷해지는</b> 것입니다."}</div>\n  <div class="ebbtns"><button class="chip" data-go="${A.id}">${esc(A.ko)} dictionary card</button><button class="chip" data-go="${B.id}">${esc(B.ko)} dictionary card</button></div>`;
+  miniChart($("#ebA"),A); miniChart($("#ebB"),B);
+  if(innerWidth<700) box.scrollIntoView({behavior:"smooth",block:"nearest"});
+  $("#ebclose").onclick=()=>closeEdge();
+  box.querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+}
+function closeEdge(){ selEdge=null; const box=$("#edgebox"); if(box){box.hidden=true; box.innerHTML="";} refreshVisibility(); renderInfobar(); }
+function resize(){
+  const w=stage.clientWidth,h=stage.clientHeight; renderer.setSize(w,h,false);
+  camera.aspect=w/h; camera.updateProjectionMatrix();
+}
+function camDist(){ const a=camera.aspect; const base=a<1.05?Math.max(36,13.8/(0.384*a)):Math.max(30,22.5/(0.384*a)); return base/zoom; }
+const tmp=new THREE.Vector3();
+function place(el,v,dx,dy){
+  tmp.copy(v).applyMatrix4(world.matrixWorld).project(camera);
+  if(tmp.z>1){el.style.visibility="hidden";return;}
+  el.style.visibility="visible";
+  const x=(tmp.x*0.5+0.5)*stage.clientWidth, y=(-tmp.y*0.5+0.5)*stage.clientHeight;
+  el.style.transform=`translate(${Math.round(x+dx(el))}px,${Math.round(y+dy(el))}px)`;
+}
+const baseV=new THREE.Vector3();
+function frame(){
+  if(spin&&!dragging) tYaw+=0.0018;
+  yaw+=(tYaw-yaw)*0.12; pitch+=(tPitch-pitch)*0.12;
+  world.rotation.set(pitch,yaw,0);
+  D.forEach(d=>{ nodeObj[d.id].bb.rotation.y=-yaw; });
+  camera.position.set(0,0,camDist()); camera.lookAt(0,0,0);
+  world.updateMatrixWorld();
+  renderer.render(scene,camera);
+  D.forEach(d=>{const n=nodeObj[d.id]; baseV.set(d.pos[0],-0.2,d.pos[2]); place(n.el,baseV,el=>-el.offsetWidth/2,()=>4);});
+  edgeObj.forEach(o=>{ if(o.el.style.display==="block") place(o.el,o.mid,el=>-el.offsetWidth/2,el=>-el.offsetHeight/2);});
+  WORLDS.forEach(w=>{ w.v.z=portrait()?w.z1:w.z0; place(w.el,w.v,()=>0,el=>-el.offsetHeight-4); });
+  requestAnimationFrame(frame);
+}
+/* drag */
+let dragging=false, px=0, py=0, pid=null, moved=0;
+stage.addEventListener("pointerdown",e=>{ dragging=true;pid=e.pointerId;px=e.clientX;py=e.clientY;moved=0;stage.classList.add("dragging");});
+window.addEventListener("pointermove",e=>{ if(!dragging||e.pointerId!==pid)return; const dx=e.clientX-px,dy=e.clientY-py; px=e.clientX;py=e.clientY; moved+=Math.abs(dx)+Math.abs(dy);
+  tYaw+=dx*0.008; if(e.pointerType!=="touch") tPitch=Math.max(0.05,Math.min(1.45,tPitch+dy*0.006)); });
+const endDrag=()=>{dragging=false;pid=null;stage.classList.remove("dragging");};
+window.addEventListener("pointerup",endDrag); window.addEventListener("pointercancel",endDrag);
+stage.addEventListener("wheel",e=>{e.preventDefault();zoom=Math.max(0.6,Math.min(3,zoom*Math.exp(-e.deltaY*0.0012)));},{passive:false});
+stage.addEventListener("click",e=>{ if(e.target.closest(".lbl,.ebtn")||moved>=6)return; if(selEdge) closeEdge(); else if(sel) select(null); });
+
+$("#t-T").onclick=function(){showT=!showT;this.setAttribute("aria-pressed",showT);refreshVisibility();};
+$("#t-L").onclick=function(){showL=!showL;this.setAttribute("aria-pressed",showL);refreshVisibility();};
+$("#t-C").onclick=function(){showC=!showC;this.setAttribute("aria-pressed",showC);refreshVisibility();};
+$("#t-A").onclick=function(){showAdv=!showAdv;this.setAttribute("aria-pressed",showAdv);if(selEdge&&selEdge.adv&&!showAdv)closeEdge(); refreshVisibility(); renderInfobar(); if(sel)renderDetail();};
+const nearTurn=v=>Math.round((tYaw-v)/(2*PI))*2*PI+v;
+$("#v-front").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=defPitch();};
+$("#v-side").onclick=()=>{tYaw=nearTurn(defYaw());tPitch=1.42;};
+$("#v-spin").onclick=function(){spin=!spin;this.setAttribute("aria-pressed",spin);};
+$("#v-reset").onclick=()=>select(null);
+$("#axisnote").innerHTML="<b>Two worlds</b> The world of discrete distributions (bars) and the world of continuous distributions (curves) are separated. <b>Bridges</b> The arches connecting the two worlds are either a discrete distribution becoming continuous in a limit (binomial → normal) or a relation where one process has two faces (Poisson → exponential). <b>Controls</b> Drag to rotate, scroll to zoom, press a name tag to select a distribution, <b>press a dot on a line (or a condition marker) to see the relation explanation</b>. On phones, swipe left and right to rotate, and use 'View from above' to see the whole layout.";
+
+/* ---------- dictionary index & detail ---------- */
+const TB="tables.html";
+const TABLE={stdnormal:["z","Z table (standard normal table)","Enter a z-value and the table gives the area to its left."],
+  normal:["z","Reading the Z table (after standardizing)","Convert with Z = (X − μ)/σ, then read the Z table."],
+  t:["t","t table","Find the critical value from degrees of freedom and tail area. Both one-sided and two-sided heads are included."],
+  chisq:["c","χ² table (chi-square table)","Find the critical value from degrees of freedom and right-tail area."],
+  f:["f","F table","Find the critical value from the numerator and denominator degrees of freedom in the table for each α."]};
+const tableLink=id=>({z:"table_z.html",t:"table_t.html",c:"table_chi2.html",f:"table_f.html"})[TABLE[id][0]]||TB;
+let famFilter=null;
+function renderFamChips(){
+  $("#famchips").innerHTML=Object.entries(FAM).map(([k,f])=>`<button class="chip" data-fam="${k}" aria-pressed="${famFilter===k}"><span class="dot" style="background:var(${f.v})"></span>${f.ko}</button>`).join("");
+  $("#famchips").querySelectorAll("button").forEach(b=>b.onclick=()=>{famFilter=famFilter===b.dataset.fam?null:b.dataset.fam;renderFamChips();renderIndex();});
+}
+function renderIndex(){
+  const q=$("#q").value.trim().toLowerCase();
+  const list=D.filter(d=>(!famFilter||d.fam===famFilter)&&(!q||[d.ko,d.en,d.sym,d.short,d.story,d.uses.join(" "),d.py].join(" ").toLowerCase().includes(q)));
+  $("#index").innerHTML=list.length?list.map(d=>`<button class="ix" data-id="${d.id}" style="--fc:var(${FAM[d.fam].v})" aria-current="${d.id===sel}"><span class="n">${esc(d.ko)}</span><span class="e">${esc(d.en)}</span>${TABLE[d.id]?'<span class="tbadge">분포표</span>':""}<div class="s">${esc(d.short)}</div></button>`).join(""):`<p class="none">No matching distribution found. Try another word.</p>`;
+  $("#index").querySelectorAll(".ix").forEach(b=>b.onclick=()=>select(b.dataset.id,true));
+}
+$("#q").addEventListener("input",renderIndex);
+
+function relBtn(e,dir){
+  const other=dir==="out"?e.b:e.a; const d=byId[other];
+  return `<button class="rel ${e.k}" data-go="${other}"><span class="k">${dir==="out"?"→ ":"← "}${esc(d.ko)}</span><span class="c">${esc(e.lab)}</span>${e.adv?'<span class="adv">고급</span>':""}</button>`;
+}
+function linkList(keys){
+  if(!keys.length) return `<p class="none">No linked explanation yet. This is a candidate for future content.</p>`;
+  return `<ul class="mylinks">${keys.map(k=>`<li><a href="${C[k][0]}">${esc(C[k][1])}<span>${esc(C[k][2])}</span></a></li>`).join("")}</ul>`;
+}
+function renderDetail(){
+  const box=$("#detail");
+  if(!sel){ box.innerHTML=`<p class="none" style="margin:0">Pick a distribution from the list above or the 3D map to open its dictionary card here.</p>`; if(ribbon) ribbon.clear(); return; }
+  const d=byId[sel]; const okE=e=>!e.adv||showAdv; const out=EDGES.filter(e=>e.a===d.id&&okE(e)), inn=EDGES.filter(e=>e.b===d.id&&okE(e));
+  const hidA=EDGES.filter(e=>e.adv&&!showAdv&&(e.a===d.id||e.b===d.id)).length+CLOSE.filter(c=>c.adv&&!showAdv&&c.id===d.id).length;
+  const cls=CLOSE.filter(c=>c.id===d.id&&(!c.adv||showAdv));
+  box.style.setProperty("--fc",`var(${FAM[d.fam].v})`);
+  box.innerHTML=`\n  <div class="dhead"><h2>${esc(d.ko)} distribution</h2><span class="sym">${esc(d.sym)}</span><span class="fam">${FAM[d.fam].ko}</span><span class="sym" style="font-family:var(--body)">${esc(d.en)}</span></div>\n  <div class="dgrid">\n    <div>\n      <p class="story">${esc(d.story)}</p>\n      <dl class="facts"><dt>Range of values</dt><dd>${esc(d.sup)}</dd><dt>${d.fam==="count"?"확률질량":"확률밀도"}</dt><dd>${esc(d.f)}</dd><dt>Mean</dt><dd>${esc(d.mean)}</dd><dt>Variance</dt><dd>${esc(d.vr)}</dd></dl>\n      <div class="subh">Routes out of this distribution</div>\n      <div class="rels">${out.length?out.map(e=>relBtn(e,"out")).join(""):'<span class="none">없음</span>'}</div>\n      <div class="subh">Routes into this distribution</div>\n      <div class="rels">${inn.length?inn.map(e=>relBtn(e,"in")).join(""):'<span class="none">없음</span>'}</div>\n      ${cls.length?`<div class="subh">자기 자신으로 돌아오는 길 (↻ 닫힘)</div><div class="rels">${cls.map(c=>`<span class="rel C" title="${esc(c.easy)}"><span class="k">↻ ${esc(c.op)}</span><span class="c">→ ${esc(c.res)}</span>${c.adv?'<span class="adv">고급</span>':""}</span>`).join("")}</div><p class="none" style="margin:4px 0 0;font-size:13px">${esc(cls[0].easy)}</p>`:""}\n      ${hidA?`<p class="none" style="margin:6px 0 0;font-size:13px">고급 관계 ${hidA}개가 더 있습니다. 지도 위 「고급 관계 보기」를 켜면 보입니다.</p>`:""}\n      ${TABLE[d.id]?`<div class="subh">2편 분포표 바로 가기</div><a class="tablego" href="${tableLink(d.id)}"><b>${esc(TABLE[d.id][1])} →</b><span>${esc(TABLE[d.id][2])}</span></a>`:""}\n      <div class="subh">Where it is used</div>\n      <ul class="uses">${d.uses.map(u=>`<li>${esc(u)}</li>`).join("")}</ul>\n    </div>\n    <div>\n      <div class="subh">3D shape landscape · change the parameters</div>\n      <div id="ribbonbox"><div id="ribbon"></div><div class="rcap" id="rcap"></div></div>\n    </div>\n  </div>\n  <div class="dgrid" style="margin-top:6px">\n    <div>\n      <div class="subh">Python call (scipy.stats)</div>\n      <div class="codebox"><button class="copy" data-copy="py-${d.id}">Copy</button><pre id="py-${d.id}">from scipy import stats\nimport numpy as np\n\n${esc(d.py)}</pre></div>\n    </div>\n    <div>\n      <div class="subh">Example generative AI prompt</div>\n      <div class="codebox prompt"><button class="copy" data-copy="pr-${d.id}">Copy</button><pre id="pr-${d.id}">${esc(d.pr)}</pre></div>\n      <div class="subh">Related content of mine</div>\n      ${linkList(d.links)}\n    </div>\n  </div>`;
+  box.querySelectorAll(".rel").forEach(b=>b.onclick=()=>select(b.dataset.go,false));
+  wireCopy(box);
+  ribbon.mount($("#ribbon"),d);
+}
+function renderInfobar(){
+  const ib=$("#infobar");
+  if(selEdge){ib.innerHTML=`<span class="none">Viewing a relation explanation. Tap an empty spot on the map or press 'Close' to return.</span>`;return;}
+  if(!sel){ib.innerHTML=`<span class="none">Click a distribution label to see its connected relations, or click a dot on a line to see the conditions for that relation.</span>`;return;}
+  const d=byId[sel]; const n=EDGES.filter(e=>(!e.adv||showAdv)&&(e.a===sel||e.b===sel)).length;
+  ib.innerHTML=`<span class="dot" style="background:var(${FAM[d.fam].v})"></span><span><span class="nm">${esc(d.ko)}</span> · ${esc(d.short)} · ${n} relations</span><span class="sp"></span>${TABLE[sel]?`<a class="chip tablechip" href="${tableLink(sel)}">${esc(TABLE[sel][1])} →</a>`:`<span class="none" style="font-size:13px">분포표 없음</span>`}<button class="chip" id="godetail">View dictionary card ↓</button>`;
+  $("#godetail").onclick=()=>$("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+function select(id,scroll,keepSpin){
+  if(selEdge){ selEdge=null; const bx=$("#edgebox"); if(bx){bx.hidden=true;bx.innerHTML="";} }
+  sel=id||null;
+  if(sel){ const d=byId[sel]; if(!keepSpin){spin=false; $("#v-spin").setAttribute("aria-pressed","false");}
+    // turn so the node faces the viewer
+    try{history.replaceState(null,"","#"+sel);}catch(e){}
+  } else { try{history.replaceState(null,"",location.pathname+location.search);}catch(e){} }
+  refreshVisibility(); renderIndex(); renderInfobar(); renderDetail();
+  if(scroll&&sel) $("#detail").scrollIntoView({behavior:"smooth",block:"start"});
+}
+
+/* ---------- ribbon (3D shape terrain) ---------- */
+const ribbon=(function(){
+  const r=new THREE.WebGLRenderer({antialias:true,alpha:true}); r.setPixelRatio(Math.min(2,window.devicePixelRatio||1));
+  const sc=new THREE.Scene(), cam=new THREE.PerspectiveCamera(38,1,0.1,100), grp=new THREE.Group(); sc.add(grp);
+  let host=null, cur=null, ry=-0.6, rx=0.42, tRy=ry, labels=[], drag=false, lx=0, ly=0, rid=null;
+  r.domElement.addEventListener("pointerdown",e=>{drag=true;rid=e.pointerId;lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointermove",e=>{if(!drag||e.pointerId!==rid)return;tRy+=(e.clientX-lx)*0.01;if(e.pointerType!=="touch")rx=Math.max(-0.2,Math.min(1.3,rx+(e.clientY-ly)*0.008));lx=e.clientX;ly=e.clientY;});
+  window.addEventListener("pointerup",()=>drag=false); window.addEventListener("pointercancel",()=>drag=false);
+  function clear(){ while(grp.children.length){const o=grp.children.pop();o.geometry&&o.geometry.dispose();o.material&&o.material.dispose();} labels.forEach(l=>l.el.remove()); labels=[]; }
+  function build(){
+    clear(); if(!cur||!host) return;
+    const sw=cur.sw, nv=sw.vals.length, [x0,x1]=sw.xr;
+    const X=x=>(x-x0)/(x1-x0)*12-6, Z=i=>4-(i/(Math.max(1,nv-1)))*8;
+    const series=sw.vals.map(v=>{
+      if(sw.disc){const pts=[];for(let k=Math.ceil(x0);k<=Math.floor(x1);k++)pts.push([k,sw.fn(k,v)]);return pts;}
+      const pts=[];for(let j=0;j<=160;j++){const x=x0+(x1-x0)*j/160;pts.push([x,sw.fn(x,v)]);}return pts;
+    });
+    let cap=0; series.forEach(s=>s.forEach(([x,y])=>{ if(isFinite(y)&&x>=x0+0.06*(x1-x0)) cap=Math.max(cap,y); }));
+    if(sw.disc) series.forEach(s=>s.forEach(([,y])=>{if(isFinite(y))cap=Math.max(cap,y);}));
+    cap*= sw.disc?1:1.25; if(!(cap>0)) cap=1;
+    const Y=y=>Math.min(isFinite(y)?y:cap,cap)/cap*4.4;
+    const c0=new THREE.Color(cssv("--f-test")), c1=new THREE.Color(famColor(cur.fam)), mut=new THREE.Color(cssv("--muted"));
+    // floor
+    const fl=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(6,0,4.6),new THREE.Vector3(6,0,-4.6),new THREE.Vector3(-6,0,-4.6),new THREE.Vector3(-6,0,4.6)]);
+    grp.add(new THREE.Line(fl,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.5})));
+    const ax=new THREE.BufferGeometry().setFromPoints([new THREE.Vector3(-6,0,4.6),new THREE.Vector3(-6,4.8,4.6)]);
+    grp.add(new THREE.Line(ax,new THREE.LineBasicMaterial({color:mut,transparent:true,opacity:0.6})));
+    series.forEach((s,i)=>{
+      const col=c0.clone().lerp(c1,nv>1?i/(nv-1):1); const z=Z(i);
+      if(sw.disc){
+        const seg=[]; s.forEach(([x,y])=>{seg.push(new THREE.Vector3(X(x),0,z),new THREE.Vector3(X(x),Y(y),z));});
+        grp.add(new THREE.LineSegments(new THREE.BufferGeometry().setFromPoints(seg),new THREE.LineBasicMaterial({color:col})));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z))),new THREE.LineBasicMaterial({color:col,transparent:true,opacity:0.35})));
+      }else{
+        const top=s.map(([x,y])=>new THREE.Vector3(X(x),Y(y),z));
+        grp.add(new THREE.Line(new THREE.BufferGeometry().setFromPoints(top),new THREE.LineBasicMaterial({color:col})));
+        // translucent curtain
+        const pos=[]; for(let j=0;j<top.length-1;j++){const a=top[j],b=top[j+1];pos.push(a.x,0,z,b.x,0,z,b.x,b.y,z, a.x,0,z,b.x,b.y,z,a.x,a.y,z);}
+        const g=new THREE.BufferGeometry(); g.setAttribute("position",new THREE.Float32BufferAttribute(pos,3));
+        grp.add(new THREE.Mesh(g,new THREE.MeshBasicMaterial({color:col,transparent:true,opacity:0.13,side:THREE.DoubleSide,depthWrite:false})));
+      }
+      const el=document.createElement("div"); el.className="layerlbl"; el.style.color="var(--ink)";
+      el.textContent=String(sw.vals[i]); host.appendChild(el); labels.push({el,v:new THREE.Vector3(6.4,0,z)});
+    });
+    const fmt=v=>Math.abs(v)>=100||Number.isInteger(v)?String(v):(+v.toFixed(2)).toString();
+    [[x0,-6],[x1,6]].forEach(([v,x])=>{const el=document.createElement("div");el.className="layerlbl";el.textContent="x = "+fmt(v);host.appendChild(el);labels.push({el,v:new THREE.Vector3(x,-0.5,4.6),c:true});});
+    const yl=document.createElement("div"); yl.className="layerlbl"; yl.textContent=cur.fam==="count"?"Probability":"Density"; host.appendChild(yl); labels.push({el:yl,v:new THREE.Vector3(-6,5.2,4.6),c:true});
+    $("#rcap").innerHTML=`From the front row, <b>${esc(sw.lab)}</b> = ${sw.vals.join(", ")}. The deeper the color, the later the value. Swipe left and right to rotate.`;
+  }
+  const v=new THREE.Vector3();
+  function loop(){
+    if(host&&cur&&host.isConnected){
+      ry+=(tRy-ry)*0.15; grp.rotation.set(rx,ry,0); cam.position.set(0,1.2,19); cam.lookAt(0,1.2,0); grp.updateMatrixWorld();
+      r.render(sc,cam);
+      labels.forEach(l=>{v.copy(l.v).applyMatrix4(grp.matrixWorld).project(cam);const x=(v.x*.5+.5)*host.clientWidth,y=(-v.y*.5+.5)*host.clientHeight;l.el.style.transform=`translate(${Math.round(x+(l.c?-l.el.offsetWidth/2:4))}px,${Math.round(y-l.el.offsetHeight/2)}px)`;});
+    }
+    requestAnimationFrame(loop);
+  }
+  function size(){ if(!host)return; const w=host.clientWidth,h=host.clientHeight; r.setSize(w,h,false); cam.aspect=w/h; cam.fov=w<420?48:38; cam.updateProjectionMatrix(); }
+  function mount(el,d){ host=el; cur=d; host.appendChild(r.domElement); size(); build(); }
+  requestAnimationFrame(loop);
+  return {mount,clear,size,rebuild:build};
+})();
+
+/* ---------- relation table ---------- */
+function renderTable(){
+  const rows=EDGES.map(e=>`<tr><td><button class="link" data-go="${e.a}">${esc(byId[e.a].ko)}</button> → <button class="link" data-go="${e.b}">${esc(byId[e.b].ko)}</button></td><td><span class="kind ${e.k}">${e.k==="T"?"변환":"극한"}</span>${e.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(e.lab)}</td><td>${esc(e.why)}</td><td class="easy">${esc((EASY[e.a+">"+e.b]||[""])[0])}</td></tr>`).join("");
+  $("#reltable").innerHTML=`<thead><tr><th>From → to</th><th>Type</th><th>Condition / formula</th><th>Why use it</th><th>In plain words</th></tr></thead><tbody>${rows}</tbody>`;
+  $("#reltable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#closetable").innerHTML=`<thead><tr><th>Distribution</th><th>Operation</th><th>Result</th><th>In plain words</th><th>In numbers</th></tr></thead><tbody>${CLOSE.map(c=>`<tr><td><button class="link" data-go="${c.id}">${esc(byId[c.id].ko)}</button></td><td><span class="kind C">↻ ${esc(c.op)}</span>${c.adv?'<span class="adv">고급</span>':""}</td><td class="mono">${esc(c.res)}</td><td class="easy">${esc(c.easy)}</td><td>${esc(c.ex)}</td></tr>`).join("")}</tbody>`;
+  $("#closetable").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>select(b.dataset.go,true));
+  $("#paramtable").innerHTML=`<thead><tr><th>Distribution</th><th>Textbook notation</th><th>scipy call</th><th>Caution</th></tr></thead><tbody>${PT.map(r=>`<tr><td>${esc(r[0])}</td><td>${esc(r[1])}</td><td class="mono">${esc(r[2])}</td><td>${esc(r[3])}</td></tr>`).join("")}</tbody>`;
+}
+/* ---------- my content map ---------- */
+function renderContentMap(){
+  const map={}; D.forEach(d=>d.links.forEach(k=>{(map[k]=map[k]||[]).push(d.id);}));
+  map.prompt=map.prompt||[];
+  const order=Object.keys(C).filter(k=>map[k]);
+  $("#contentmap").innerHTML=order.map(k=>`<div class="cm"><a href="${C[k][0]}">${esc(C[k][1])}</a><div style="font-size:12px;color:var(--muted)">${esc(C[k][2])}</div><div class="tags">${map[k].length?map[k].map(id=>`<button data-go="${id}">${esc(byId[id].ko)}</button>`).join(""):'<span class="none" style="font-size:12.5px">프롬프트 작성법 전반</span>'}</div></div>`).join("");
+  $("#contentmap").querySelectorAll("[data-go]").forEach(b=>b.onclick=()=>{select(b.dataset.go,false);$("#map").scrollIntoView({behavior:"smooth"});});
+}
+/* ---------- copy ---------- */
+function wireCopy(root){
+  root.querySelectorAll(".copy").forEach(b=>{ if(b._w)return; b._w=1; b.onclick=async()=>{
+    const pre=document.getElementById(b.dataset.copy); const txt=pre.innerText;
+    try{ await navigator.clipboard.writeText(txt); b.textContent="Copied"; }
+    catch(e){ const rg=document.createRange(); rg.selectNodeContents(pre); const s=getSelection(); s.removeAllRanges(); s.addRange(rg); b.textContent="Selected · long-press to copy"; }
+    setTimeout(()=>b.textContent="Copy",1800);
+  };});
+}
+
+/* ---------- init ---------- */
+renderFamChips(); renderTable(); renderContentMap(); wireCopy(document);
+applyTheme(); resize();
+const h=(location.hash||"").slice(1);
+select(byId[h]?h:"normal",false,!byId[h]);
+window.addEventListener("resize",()=>{resize();ribbon.size();});
+if(window.ResizeObserver){ new ResizeObserver(()=>{resize();}).observe(stage); }
+window.addEventListener("hashchange",()=>{const k=location.hash.slice(1); if(byId[k]&&k!==sel) select(k,false);});
+matchMedia("(prefers-color-scheme: dark)").addEventListener("change",applyTheme);
+new MutationObserver(applyTheme).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
+requestAnimationFrame(frame);
+})();
+</script>
+<!-- lab-kg:script -->
+<script src="kg/kgx.en.js"></script>
+<!-- /lab-kg:script -->
+</body>
+</html>
