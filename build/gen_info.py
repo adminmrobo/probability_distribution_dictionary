@@ -1,4 +1,4 @@
-"""장마다 첫머리 인포그래픽(16비트 RPG 픽셀 화풍)을 만든다. 같은 그림을 장 썸네일로도 쓴다.
+"""장마다 첫머리 인포그래픽(16비트 RPG 픽셀 화풍)을 만든다. 같은 그림을 장 썸네일로도 쓴다. 1편(part1)·표지(cover)도 같은 화풍.
 python3 gen_info.py → ../assets/info_<장>.png (960×540) , ../thumbs/ch_<장>.webp
 글꼴: 갈무리(Galmuri, SIL OFL 1.1) build/fonts/"""
 import re, io, json, base64, math, pathlib
@@ -220,7 +220,84 @@ def ill_hub(d, c, box):
         curve(d, f, a, b, X, Y, colr, w=2, fill_to=(a, b), fill_col=light(colr, .75))
         d.rectangle([cx+4, cy+4, cx+24, cy+20], fill=colr); text(d, (cx+14, cy+7), nm, F11B, WHITE, 'ma')
 
+def mini_bars(d, x, y, w, h, ps, col):
+    n = len(ps); bw = max(2, (w-(n-1))//n); m = max(ps)
+    for i, p in enumerate(ps):
+        bh = max(1, round(p/m*h)); bx = x+i*(bw+1)
+        d.rectangle([bx, y+h-bh, bx+bw-1, y+h], fill=col); d.line([(bx, y+h-bh), (bx+bw-1, y+h-bh)], fill=dark(col, .7))
+    d.line([(x-1, y+h+1), (x+w, y+h+1)], fill=INK)
+
+def mini_curve(d, f, a, b, ym, x, y, w, h, col):
+    X = lambda t: x+(t-a)/(b-a)*w; Y = lambda v: y+h-min(v, ym)/ym*h
+    d.line([(x-1, y+h+1), (x+w, y+h+1)], fill=INK)
+    curve(d, f, a, b, X, Y, col, w=2, fill_to=(a, b), fill_col=light(col, .7))
+
+def binom(n, p): return [math.comb(n, k)*p**k*(1-p)**(n-k) for k in range(n+1)]
+def pois(l, K): return [math.exp(-l)*l**k/math.factorial(k) for k in range(K)]
+def gam(x, k): return 0 if x <= 0 else math.exp((k-1)*math.log(x)-x-math.lgamma(k))
+def beta(x, a, b): return 0 if not 0 < x < 1 else math.exp((a-1)*math.log(x)+(b-1)*math.log(1-x)+math.lgamma(a+b)-math.lgamma(a)-math.lgamma(b))
+
+ORG, TEAL = (214, 104, 50), (24, 128, 120)
+def ill_dict(d, c, box):
+    x0, y0, x1, y1 = box
+    text(d, (x0+8, y0+6), '이산 세계와 연속 세계', F11B, dark(c, .7))
+    L = (x0+8, y0+24, x0+132, y1-8); R = (x0+148, y0+24, x1-8, y1-8)
+    d.rectangle(L, fill=light(ORG, .85), outline=light(ORG, .4)); d.rectangle(R, fill=light(TEAL, .85), outline=light(TEAL, .4))
+    text(d, (L[0]+4, L[1]+3), '이산 · 막대', F9, dark(ORG, .6)); text(d, (R[0]+4, R[1]+3), '연속 · 곡선', F9, dark(TEAL, .6))
+    cw, chh = 56, 30
+    disc = [('베르누이', [.3, .7]), ('이항', binom(8, .5)), ('포아송', pois(2.5, 9)), ('기하', [.35*.65**k for k in range(8)])]
+    cont = [('정규', lambda t: phi(t), -3.2, 3.2, .42), ('지수', lambda t: math.exp(-t), 0, 4.5, 1.05),
+            ('감마', lambda t: gam(t, 3), 0, 9, .3), ('베타', lambda t: beta(t, 2, 5), 0, 1, 2.6)]
+    for k, (nm, ps) in enumerate(disc):
+        cx, cy = L[0]+6+(k % 2)*(cw+4), L[1]+16+(k//2)*(chh+16)
+        mini_bars(d, cx, cy, cw-8, chh-8, ps, ORG); text(d, (cx, cy+chh-4), nm, F9, INK)
+    for k, (nm, f, a, b, ym) in enumerate(cont):
+        cx, cy = R[0]+6+(k % 2)*(cw+4), R[1]+16+(k//2)*(chh+16)
+        mini_curve(d, f, a, b, ym, cx, cy, cw-8, chh-8, TEAL); text(d, (cx, cy+chh-4), nm, F9, INK)
+    # 이항 → 정규 화살표 (n이 커지면)
+    ax0, ay, ax1 = L[2]-6, L[1]+30, R[0]+4
+    for xx in range(ax0, ax1-4, 4): d.line([(xx, ay), (xx+1, ay)], fill=(207, 58, 40))
+    d.polygon([(ax1, ay), (ax1-5, ay-3), (ax1-5, ay+3)], fill=(207, 58, 40))
+    text(d, ((ax0+ax1)//2, ay-13), 'n↑', F9, (207, 58, 40), 'ma')
+
+def ill_site(d, c, box):
+    x0, y0, x1, y1 = box
+    text(d, (x0+8, y0+6), '막대가 모여 곡선이 되고, 곡선은 표가 된다', F11B, dark(c, .7))
+    # 이항(20, .5) 막대 위에 정규 곡선
+    gx0, gy0, gx1, gy1 = x0+10, y0+30, x0+150, y1-12
+    d.rectangle([gx0-4, gy0-6, gx1+4, gy1+6], fill=WHITE, outline=RULE)
+    ps = binom(20, .5); m = max(ps); n = len(ps); bw = (gx1-gx0)//n
+    for k, p in enumerate(ps):
+        bh = round(p/m*(gy1-gy0-6)); bx = gx0+k*bw
+        d.rectangle([bx, gy1-bh, bx+bw-2, gy1], fill=light(ORG, .35))
+    sd = math.sqrt(5)
+    X = lambda t: gx0+(t+.5)*bw; Y = lambda v: gy1-v/(phi(0)/sd)*(gy1-gy0-6)
+    curve(d, lambda t: phi((t-10)/sd)/sd, 0, 20, X, Y, TEAL, w=2)
+    d.line([(gx0-2, gy1+1), (gx1+2, gy1+1)], fill=INK)
+    # 화살표
+    ax0, ax1, ay = gx1+8, gx1+26, (gy0+gy1)//2
+    d.rectangle([ax0, ay-2, ax1-6, ay+1], fill=INK); d.polygon([(ax1, ay), (ax1-7, ay-6), (ax1-7, ay+6)], fill=INK)
+    # 분포표 한 조각
+    tx0, ty0 = ax1+6, gy0-2
+    hdr = ['', '.05', '.06']; rows = [('1.8', '.9678', '.9686'), ('1.9', '.9744', '.9750'), ('2.0', '.9798', '.9803')]
+    cw = [18, 30, 30]; rh = 16
+    d.rectangle([tx0, ty0, tx0+sum(cw), ty0+rh*4], fill=WHITE, outline=INK)
+    for j, hv in enumerate(hdr): text(d, (tx0+sum(cw[:j])+cw[j]//2, ty0+3), hv, F9, MUT, 'ma')
+    for i, r in enumerate(rows):
+        yy = ty0+rh*(i+1)
+        for j, v in enumerate(r):
+            xx = tx0+sum(cw[:j])
+            if (i, j) == (1, 2): d.rectangle([xx+1, yy+1, xx+cw[j]-1, yy+rh-1], fill=(23, 137, 79))
+            text(d, (xx+cw[j]//2, yy+3), v, F9, WHITE if (i, j) == (1, 2) else (MUT if j == 0 else INK), 'ma')
+    text(d, (tx0+sum(cw)//2, ty0+rh*4+5), '분포표', F9, dark(c, .7), 'ma')
+
 CH = {
+ 'dict': dict(no='1편', title='확률분포 딕셔너리', col='#2f7d74', ill=ill_dict, who='sia_explain', out='part1', tag='확률분포 연구실',
+           say='막대는 셀 수 있는 값,\n곡선은 잴 수 있는 값!',
+           pts=[('분포 21종을 한 지도에', '이산 8종 · 연속 13종\n3D로 돌려 보는 관계도'), ('이어지는 길', 'n이 커지면 이항 → 정규\n특별한 경우·근사 화살표'), ('분포마다 한 장', '모양·평균·분산\n어디에 쓰는지')]),
+ 'site': dict(no='표지', title='확률분포 딕셔너리와 분포표 연구실', col='#3f5f8f', ill=ill_site, who='doc_front', out='cover', tag='확률분포 연구실',
+           say='지도로 보고, 표로 읽고,\n검정까지 이어 봅니다.',
+           pts=[('1편 확률분포 딕셔너리', '분포 21종의 관계를\n3D 지도로 본다'), ('2편 분포표 읽기', 'Z · t · χ² · F 표와\n자유도 부록'), ('해석의 함정', '1종·2종 오류\n표의 기준도 뚫린다')]),
  'z': dict(no='1장', title='Z분포 — 표준정규분포표', col='#17894f', ill=ill_z, who='asst_report',
            say='1.9 줄과 .06 열이 만나면\n0.9750이에요!',
            pts=[('Z = (X − μ) / σ', '어떤 정규분포든\n한 장의 표로 읽는다'), ('숫자 = 왼쪽 넓이', '줄은 앞 두 자리(1.9)\n열은 끝자리(.06)'), ('95% 구간 → 0.975', '양쪽 꼬리 2.5%씩\n왼쪽 넓이 0.975 → ±1.96')]),
@@ -254,7 +331,7 @@ def make(key, spec):
     pbox(d, 12, 11, 12+d.textlength(spec['no'], font=F11B)+14, 33, WHITE, shadow=False)
     text(d, (19, 16), spec['no'], F11B, dark(c, .7))
     text(d, (12+d.textlength(spec['no'], font=F11B)+24, 13), spec['title'], F14, WHITE)
-    text(d, (W-14, 17), '분포표 읽기 연구실', F9, light(c, .7), 'ra')
+    text(d, (W-14, 17), spec.get('tag', '분포표 읽기 연구실'), F9, light(c, .7), 'ra')
     # 그림 영역
     box = (6, 46, 286, 176); pbox(d, *box, PANEL)
     spec['ill'](d, c, box)
@@ -274,6 +351,8 @@ def make(key, spec):
     text(d, (bx1, H-10), '글 · 안상선 ((주)M-Robo 대표)', F9, MUT, 'ra')
     out = im.resize((W*S, H*S), Image.NEAREST).convert('RGB')
     out.save(ROOT/'assets'/('info_%s.png' % key), optimize=True)
-    out.save(ROOT/'thumbs'/('part2.webp' if key == 'hub' else 'ch_%s.webp' % key), quality=90)
+    name = spec.get('out') or ('part2' if key == 'hub' else 'ch_%s' % key)
+    out.save(ROOT/'thumbs'/('%s.webp' % name), quality=90)
+    if name in ('cover', 'part1'): out.save(ROOT/'thumbs'/('%s.png' % name))  # 메신저 미리보기용(og:image는 PNG가 안전)
 for k, v in CH.items(): make(k, v)
 print('ok', list(CH))
