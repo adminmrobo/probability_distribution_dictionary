@@ -314,6 +314,7 @@ footer ul{padding-left:20px}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第 3 章 卡方分布 — 偏差汇总的分数">
 <meta name="dc.title" content="第 3 章 卡方分布 — 偏差汇总的分数">
@@ -367,7 +368,7 @@ footer ul{padding-left:20px}
   <p class="maplink"><a href="dictionary.html#chisq">在第 1 篇 3D 关系地图中查看卡方分布 →</a></p>
   <div class="pair">
     <div><div class="tl">用日常来比喻</div>掷骰子 60 次，期望每个点数出现 10 次，实际次数却不同。把每个点数的“偏离程度”平方后全部加总，就是卡方分数。分数过大时，就判断“这颗骰子不公平”。</div>
-    <div><div class="tr">统计上</div>서로 독립인 표준정규 Z를 k개 제곱해 더하면 <b>χ²(k) = Z₁² + … + Z<sub>k</sub>²</b>입니다. 평균은 k, 분산은 2k. 적합도·독립성 검정, 모분산의 신뢰구간에 씁니다. 표본분산과는 (n − 1)s²/σ² ~ χ²(n − 1)로 이어집니다.</div>
+    <div><div class="tr">统计上</div>把k个相互独立的标准正态变量Z的平方相加，得到<b>χ²(k) = Z₁² + … + Z<sub>k</sub>²</b>。均值为k，方差为2k。用于拟合优度检验、独立性检验，以及总体方差的置信区间。与样本方差的关系为(n − 1)s²/σ² ~ χ²(n − 1)。</div>
   </div>
   <div class="ez" data-dlg="c"></div>
   <h3>绘制卡方分布看看</h3>

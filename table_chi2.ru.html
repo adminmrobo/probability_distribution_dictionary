@@ -314,6 +314,7 @@ footer ul{padding-left:20px}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="Глава 3 Распределение хи-квадрат — накопленные отклонения">
 <meta name="dc.title" content="Глава 3 Распределение хи-квадрат — накопленные отклонения">
@@ -367,7 +368,7 @@ footer ul{padding-left:20px}
   <p class="maplink"><a href="dictionary.html#chisq">Посмотреть распределение хи-квадрат на 3D-карте связей, часть 1 →</a></p>
   <div class="pair">
     <div><div class="tl">В быту</div>Вы бросили кубик 60 раз, ожидая по 10 выпадений каждой грани, но фактические числа отличаются. Сумма квадратов «отклонения» по каждой грани — это и есть хи-квадрат. Если сумма слишком велика, мы говорим: «кубик не честный».</div>
-    <div><div class="tr">В статистике</div>서로 독립인 표준정규 Z를 k개 제곱해 더하면 <b>χ²(k) = Z₁² + … + Z<sub>k</sub>²</b>입니다. 평균은 k, 분산은 2k. 적합도·독립성 검정, 모분산의 신뢰구간에 씁니다. 표본분산과는 (n − 1)s²/σ² ~ χ²(n − 1)로 이어집니다.</div>
+    <div><div class="tr">В статистике</div>Если сложить квадраты k независимых стандартных нормальных величин Z, получается <b>χ²(k) = Z₁² + … + Z<sub>k</sub>²</b>. Среднее равно k, дисперсия равна 2k. Распределение используют в критериях согласия и независимости и для доверительных интервалов дисперсии. Выборочная дисперсия связана с ним соотношением (n − 1)s²/σ² ~ χ²(n − 1).</div>
   </div>
   <div class="ez" data-dlg="c"></div>
   <h3>Посмотрите на распределение хи-квадрат</h3>

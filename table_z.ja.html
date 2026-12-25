@@ -314,6 +314,7 @@ footer ul{padding-left:20px}
 </style>
 <!-- px-fix v1 --><style id="px-fix">img{image-rendering:auto!important}</style><script id="px-fix-js">(function(){var R=window.ResizeObserver;function f(i){var n=i.naturalWidth,w=i.getBoundingClientRect().width;if(!n||!w)return;var s=w*(window.devicePixelRatio||1)/n;i.style.setProperty("image-rendering",s>=1.95?"pixelated":"auto","important")}var ro=R?new R(function(es){es.forEach(function(e){f(e.target)})}):null;function a(i){if(i.__px)return;i.__px=1;i.addEventListener("load",function(){f(i)});if(ro)ro.observe(i);f(i)}function all(r){(r||document).querySelectorAll&&(r||document).querySelectorAll("img").forEach(a)}function go(){all();if(window.MutationObserver)new MutationObserver(function(ms){ms.forEach(function(m){m.addedNodes.forEach(function(n){if(n.nodeType!==1)return;if(n.tagName==="IMG")a(n);else all(n)})})}).observe(document.documentElement,{childList:true,subtree:true});window.addEventListener("resize",function(){document.querySelectorAll("img").forEach(f)})}if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",go);else go()})();</script><!-- /px-fix -->
 
+
 <!-- lab-kg:head -->
 <meta name="citation_title" content="第1章 Z分布 — 標準正規分布表">
 <meta name="dc.title" content="第1章 Z分布 — 標準正規分布表">
@@ -511,7 +512,7 @@ const DLG={
     ["doc","doc_think","だからt分布は裾が厚いんです。自由度を増やしながら1.96に近づいていくのを、ご自分の目で確かめてください。"],
     ["sia","sia_signal","再生ボタンを押すと、自由度1から∞まで順番に動きます。"]],
  c:[["doc","doc_think","カイ二乗は0から始まり、右に長く伸びた形です。左と右がまったく似ていないんですね。"],
-    ["sia","sia_doze","(yawn) That's thirty-five lines of numbers… oh, got it. The 0.95 column is the 5% left tail."]],
+    ["sia","sia_doze","(하품) 숫자가 서른다섯 줄이나… 아, 확인했습니다. 0.95 열은 왼쪽 꼬리 5%예요."]],
  f:[["asst","asst_smile","F表はαごとに1枚ずつあります。上が分子、左が分母です。"],
     ["fly","fly_point","分子と分母を入れ替えて読むと、まったく別の数字になるんだね。(5, 10)は3.33、(10, 5)は4.74。"]],
  df:[["robo","robo_coin","3人で割り勘なら自由度3でしょう！なぜ1つ引くんですか？"],
@@ -520,7 +521,7 @@ const DLG={
      ["doc","doc_judge","まとめます。自由度とは、データの数から推定に使った値の数を引いたものです。"]],
  trap:[["robo","robo_happy","p値が0.001だよ！境界線をずっと超えた。これは100％本物だ！"],
        ["fly","fly_arms","効果がなくても、千回に1回はそういう結果が出るよ。君は何回実験したの？"],
-       ["robo","robo_blush","…Looked at about twenty metrics, didn't you."],
+       ["robo","robo_blush","…지표를 한 스무 개쯤 봤나."],
        ["doc","doc_judge","だからこの章が必要なんです。表は境界を決めるだけで、間違わないようにしてはくれません。"]],
  comic:[["robo","robo_blush","右上の図、私じゃないですか！博士、私の画面にはそろばんの玉しか映っていませんよ。"],
         ["fly","fly_arms","覚え方：<b>Yは正解、Ŷは判定</b>。両者が違えば誤りだよ。Y = 0なのにŶ = 1なら第1種、Y = 1なのにŶ = 0なら第2種。"],
